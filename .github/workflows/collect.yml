@@ -1,0 +1,31 @@
+# Collects data from ehs.eestihoki.ee every 10 minutes and sends it to Supabase.
+# Needs: repository variable SUPABASE_URL and secret SUPABASE_SECRET_KEY
+# (Settings → Secrets and variables → Actions).
+name: Collect ehs data
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: One collection pass
+        env:
+          SOURCE: ehs
+          COLLECT_ONCE: "1"
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          CHROME_PATH: /usr/bin/google-chrome
+          CHROME_NO_SANDBOX: "1"
+          TZ: Europe/Tallinn
+        run: ruby server/server.rb

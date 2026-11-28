@@ -1,0 +1,61 @@
+{
+  "tvUrl": "https://www.eestihoki.tv/",
+  "intervals": {
+    "live": 30,
+    "idle": 300,
+    "tables": 600,
+    "reportLive": 20
+  },
+  "leagues": [
+    {
+      "id": 21573,
+      "group": "adult",
+      "et": "Unibet Hokiliiga",
+      "en": "Unibet Hockey League",
+      "ru": "Unibet Хоккейная лига"
+    },
+    {
+      "id": 21609,
+      "group": "adult",
+      "et": "Naiste Hokiliiga",
+      "en": "Women's Hockey League",
+      "ru": "Женская лига"
+    },
+    {
+      "id": 21589,
+      "group": "youth",
+      "et": "U19",
+      "en": "U19",
+      "ru": "U19"
+    },
+    {
+      "id": 21594,
+      "group": "youth",
+      "et": "U16",
+      "en": "U16",
+      "ru": "U16"
+    }
+  ],
+  "ehs": {
+    "base": "https://ehs.eestihoki.ee",
+    "liveInterval": 45,
+    "report": "/statistika/maengu-aruanne/?gameId=%s&divisionId=%s",
+    "aliases": {
+      "eesti-unibet-reg": 21573,
+      "eesti-naiste-reg": 21609
+    },
+    "pages": {
+      "21573": "/",
+      "21609": "/statistika/naiste-hokiliiga/",
+      "21589": "/statistika/noored/?divisionId=21589",
+      "21594": "/statistika/noored/?divisionId=21594"
+    },
+    "team": "/statistika/meeskond/?teamId=%s&divisionId=%s"
+  },
+  "points": {
+    "win": 2,
+    "otWin": 2,
+    "otLoss": 1,
+    "loss": 0
+  }
+}

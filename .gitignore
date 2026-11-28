@@ -1,0 +1,7 @@
+data/
+data-*/
+.env
+settings.env
+logs/
+.claude/
+.DS_Store

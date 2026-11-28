@@ -1,0 +1,55 @@
+/* Демо-данные: снимок с ehs.eestihoki.ee от 28.11.2026.
+ * Используются, только пока в config.js не указан apiKey. */
+(function () {
+  const ST = {
+    21573: [[57444,"Viru Sputnik",6,5,1,0,0,22,12,12],[57443,"Narva PSK",8,5,0,1,2,35,24,11],[57453,"Tartu Välk 494",6,3,0,0,3,24,23,6],[57440,"HC Everest",7,2,0,0,5,22,29,4],[57442,"HC Vipers",7,1,0,0,6,25,40,2]],
+    21589: [[57841,"Narva PSK",4,3,0,0,1,42,14,6],[57844,"HC Everest",2,2,0,0,0,28,11,4],[57842,"HC Vipers",2,2,0,0,0,15,5,4],[65005,"Tornaado / Viru Sputnik",2,0,0,0,2,7,28,0],[57909,"HC Panter",4,0,0,0,4,11,45,0]],
+    21594: [[57955,"HC Vipers",5,5,0,0,0,53,5,10],[57956,"SK Viru Sputnik",6,4,0,0,2,49,28,8],[57953,"HC Panter",5,3,0,0,2,16,17,6],[57954,"HK Tornaado",4,2,0,0,2,25,19,4],[57952,"Narva PSK",3,0,0,0,3,4,25,0],[72609,"HC Everest",5,0,0,0,5,8,61,0]],
+    21609: [[52881,"HK Roosa Panter",9,6,0,0,3,30,16,12],[52879,"HC Everest",9,6,0,0,3,45,34,12],[52882,"HK Säde",7,3,0,0,4,30,21,6],[52880,"HC Grizzlyz",6,2,0,0,4,16,20,4],[57437,"HC Wolferines",7,2,0,0,5,21,51,4]]
+  };
+  const SC = {
+    21573: [["5eddf580","08.11.2026","14:55","Tondiraba jäähall, Hall 1",57442,"HC Vipers",57453,"Tartu Välk 494",3,4,4,0,"(1:0,1:3,1:1)"],["b05501a7","15.11.2026","16:00","Kohtla-Järve jäähall",57440,"HC Everest",57443,"Narva PSK",4,5,4,0,"(1:2,3:1,0:2)"],["8b418384","21.11.2026","16:00","Kohtla-Järve jäähall",57444,"Viru Sputnik",57440,"HC Everest",5,0,4,0,"(2:0,1:0,2:0)"],["0c01b6c7","22.11.2026","16:30","Narva jäähall",57443,"Narva PSK",57442,"HC Vipers",6,2,4,0,"(1:1,4:1,1:0)"],["ea7432ee","28.11.2026","16:30","Narva jäähall",57443,"Narva PSK",57444,"Viru Sputnik",3,4,4,1,"(0:1,2:0,1:2,0:1)"],["e87f9f24","28.11.2026","16:35","Tondiraba jäähall, Hall 1",57442,"HC Vipers",57440,"HC Everest",6,5,3,0,"(2:2,4:1,0:2)"],["c2c25d17","05.12.2026","16:00","Kohtla-Järve jäähall",57440,"HC Everest",57453,"Tartu Välk 494",null,null,0,0,""],["79900ca5","05.12.2026","16:35","Tondiraba jäähall, Hall 1",57442,"HC Vipers",57444,"Viru Sputnik",null,null,0,0,""],["29a8d7b1","06.12.2026","16:00","Kohtla-Järve jäähall",57444,"Viru Sputnik",57453,"Tartu Välk 494",null,null,0,0,""],["fd043b5c","06.12.2026","16:30","Narva jäähall",57443,"Narva PSK",57440,"HC Everest",null,null,0,0,""],["25a470c2","12.12.2026","16:00","Kohtla-Järve jäähall",57440,"HC Everest",57444,"Viru Sputnik",null,null,0,0,""],["7664c53d","12.12.2026","16:35","Tondiraba jäähall, Hall 1",57442,"HC Vipers",57453,"Tartu Välk 494",null,null,0,0,""]],
+    21589: [["d88a9d8b","25.10.2026","14:30","Kohtla-Järve jäähall",65005,"Tornaado / Viru Sputnik",57841,"Narva PSK",4,14,4,0,"(1:4,1:3,2:7)"],["79b917e0","08.11.2026","13:30","Haabersti jäähall, A hall",57909,"HC Panter",57841,"Narva PSK",0,10,4,0,"(0:3,0:2,0:5)"],["d5ec1d2f","24.11.2026","19:00","Tondiraba jäähall, Hall 1",57842,"HC Vipers",57909,"HC Panter",8,0,4,0,"(3:0,4:0,1:0)"],["797c5956","29.11.2026","12:30","Kohtla-Järve jäähall",57844,"HC Everest",57841,"Narva PSK",null,null,0,0,""],["4854ad0c","29.11.2026","14:30","Haabersti jäähall, A hall",57909,"HC Panter",57842,"HC Vipers",null,null,0,0,""],["7aebc4b1","13.12.2026","12:30","Kohtla-Järve jäähall",57844,"HC Everest",57909,"HC Panter",null,null,0,0,""]],
+    21594: [["ca6e6b94","22.11.2026","12:30","Kohtla-Järve jäähall",57956,"SK Viru Sputnik",72609,"HC Everest",17,4,4,0,"(3:1,5:0,9:3)"],["cf9b3b7a","26.11.2026","17:30","Haabersti jäähall, A hall",57953,"HC Panter",72609,"HC Everest",5,0,4,0,""],["3d24cc74","28.11.2026","12:30","Kohtla-Järve jäähall",72609,"HC Everest",57954,"HK Tornaado",1,14,4,0,"(0:2,0:6,1:6)"],["cd7b1458","05.12.2026","12:30","Kohtla-Järve jäähall",57956,"SK Viru Sputnik",57954,"HK Tornaado",null,null,0,0,""],["6bc99155","06.12.2026","12:30","Kohtla-Järve jäähall",57956,"SK Viru Sputnik",57952,"Narva PSK",null,null,0,0,""],["14eda737","12.12.2026","10:30","Kohtla-Järve jäähall",72609,"HC Everest",57954,"HK Tornaado",null,null,0,0,""]],
+    21609: [["acbb28ad","21.11.2026","20:30","Haabersti jäähall, A hall",52880,"HC Grizzlyz",52881,"HK Roosa Panter",1,0,4,0,"(0:0,1:0,0:0)"],["c7a5dd24","28.11.2026","18:00","Astri Arena",52882,"HK Säde",52880,"HC Grizzlyz",3,2,4,0,"(1:0,2:2,0:0)"],["a702cff6","28.11.2026","18:30","Haabersti jäähall, A hall",52881,"HK Roosa Panter",52879,"HC Everest",5,4,4,0,"(2:1,1:2,2:1)"],["e670ad4f","05.12.2026","18:00","Astri Arena",52882,"HK Säde",57437,"HC Wolferines",null,null,0,0,""],["3e9e8d42","05.12.2026","18:30","Haabersti jäähall, A hall",52881,"HK Roosa Panter",52880,"HC Grizzlyz",null,null,0,0,""],["5dd9e3f3","12.12.2026","12:30","Kohtla-Järve jäähall",52879,"HC Everest",52882,"HK Säde",null,null,0,0,""]]
+  };
+  const LD = [[8,"Pavel","Plesnev","NPSK","F",8,7,10,17,12,8],[87,"Jegor","Nevzorov","NPSK","F",7,7,6,13,11,6],[97,"Georgi","Vassiljev","NPSK","F",7,5,7,12,10,4],[16,"Otar","Sakhokia","Välk 494","F",6,4,8,12,11,0],[12,"Ilja","Grigorjev","Vipers","F",7,5,5,10,5,0],[87,"Maksim","Tsaltsev","Viru Sputnik","F",6,7,2,9,6,0],[7,"Hubert","Szarzynski","Everest","D",7,4,5,9,5,2],[10,"Jegor","Romanov","Viru Sputnik","F",6,5,3,8,7,10],[77,"Vassili","Titarenko","Välk 494","F",6,5,3,8,7,2],[77,"Nikita","Filippenko","Vipers","F",7,3,5,8,3,2]];
+  const GK = [[82,"Sergei","Andrejev","Viru Sputnik",6,144,8,1.6,94.4,1]];
+
+  const P = s => { const [n, f, l] = s.split("|"); return { playerJerseyNr: +n, playerFirstname: f, playerLastname: l }; };
+  const fp = a => a.map(s => { const [n, f, l, pos, line, g, as, pim] = s.split("|"); return { playerJerseyNr: n, playerFirstname: f, playerLastname: l, position: pos, lineupLine: +line, goals: +g, assists: +as, penaltyMinutes: +pim }; });
+  const gl = a => a.map(([t, per, sc, a1, a2, ns, str]) => ({ gameTimeFormatted: t, gameTimePeriod: per, scoredBy: P(sc), assistBy: a1 ? P(a1) : null, assist2By: a2 ? P(a2) : null, newScore: ns, gameStrength: str }));
+  const pn = a => a.map(([t, per, o, off, len]) => ({ gameTimeFormatted: t, gameTimePeriod: per, offender: P(o), offence: off, penaltyLength: len }));
+  const REPORT = {
+    gameData: { homeTeamLongname: "Viru Sputnik", awayTeamLongname: "Narva PSK", homeTeamScore: 2, awayTeamScore: 1, gameStatus: 4, startTime: "16:01", endTime: "19:19", scheduledDate: { value: "2026-10-03" }, location: { longname: "Kohtla-Järve jäähall" }, divisionLongname: "Unibet Hokiliiga", attendance: null },
+    homeGoals: gl([["18:05","1","87|Maksim|Tsaltsev","95|Aleks|Morozov","17|Andrei|Rae","1:1","EQ"],["47:28","3","87|Maksim|Tsaltsev",null,null,"2:1","EQ"]]),
+    awayGoals: gl([["08:59","1","97|Georgi|Vassiljev","21|Max|Välja","9|Stepan|Ukhan","0:1","EQ"]]),
+    homePenalties: pn([["03:01","1","44|Igor|Smirnov","CROSS",120],["04:26","1","5|Pavel|Prokopenko","ROUGH",120],["34:49","2","17|Andrei|Rae","TRIP",120],["49:18","3","5|Pavel|Prokopenko","ROUGH",120],["53:38","3","86|Andrei|Rozinko","SLASH",120]]),
+    awayPenalties: pn([["03:43","1","34|Kristofer|Neltsas","SLASH",120],["49:18","3","37|Daniil|Savosto","HOLD",120],["49:18","3","27|Saveli|Sergejev","ROUGH",120],["53:38","3","21|Max|Välja","FIGHT",300],["53:38","3","21|Max|Välja","GA-MI",1200]]),
+    homeFieldPlayers: fp(["5|Pavel|Prokopenko|RD|2|0|0|4","8|Nikita|Tsyganov|LD|1|0|0|0","10|Jegor|Romanov|RF|1|0|0|0","13|Nikita|Tailakov|LF|3|0|0|0","17|Andrei|Rae|LF|2|0|1|2","19|Matvei|Ziltsov|LF|4|0|0|0","30|Denis|Antonov|LD|4|0|0|0","34|Jan|Lukats|C|3|0|0|0","44|Igor|Smirnov|LD|3|0|0|2","71|Nazar|Punko|RD|3|0|0|0","77|Andrejs|Kostjuks|RD|1|0|0|0","86|Andrei|Rozinko|LF|1|0|0|2","87|Maksim|Tsaltsev|RF|2|2|0|0","88|Ivan|Bolhov|RF|3|0|0|0","91|Maksim|Turovski|C|1|0|0|0","95|Aleks|Morozov|C|2|0|1|0"]),
+    awayFieldPlayers: fp(["8|Pavel|Plesnev|RF|1|0|0|0","9|Stepan|Ukhan|LD|1|0|1|0","10|Ivan|Loginov|LD|4|0|0|0","13|Nikita|Minin|RF|3|0|0|0","15|Martin|Anohhin|LF|2|0|0|0","16|Daniil|Vasiliev|LD|3|0|0|0","17|Aleksandr|Kuznetsov|LF|3|0|0|0","21|Max|Välja|LF|1|0|1|45","23|Aleksandr|Smirnov|RD|3|0|0|0","27|Saveli|Sergejev|RD|2|0|0|2","34|Kristofer|Neltsas|LD|2|0|0|2","37|Daniil|Savosto|RF|2|0|0|2","40|Leo|Neltsas|C|4|0|0|0","41|Aleksandr|Titov|C|2|0|0|0","71|Vladislav|Kaplenko|C|3|0|0|0","77|Maksim|Anohhin|RD|1|0|0|0","78|Mark|Berezonov|LF|4|0|0|0","79|Aleksandr|Rabotinski|RF|4|0|0|0","97|Georgi|Vassiljev|C|1|1|0|0"]),
+    homeGoalKeepers: [{ playerJerseyNr: "82", playerFirstname: "Sergei", playerLastname: "Andrejev", saves: 38, shotsAgainst: 39, savePercentage: "97.4", playingTime: 3600 }, { playerJerseyNr: "20", playerFirstname: "Mark", playerLastname: "Teor", saves: 0, shotsAgainst: 0, savePercentage: "0", playingTime: 0 }],
+    awayGoalKeepers: [{ playerJerseyNr: "30", playerFirstname: "Dmitri", playerLastname: "Rovda", saves: 28, shotsAgainst: 30, savePercentage: "93.3", playingTime: 3554 }, { playerJerseyNr: "29", playerFirstname: "Noah", playerLastname: "Nothlev", saves: 0, shotsAgainst: 0, savePercentage: "0", playingTime: 0 }],
+    homeTeamStats: { shotsOnGoal: 30, penaltyMinutes: 10, powerplayGoals: 0, powerplayOpportunities: 1 },
+    awayTeamStats: { shotsOnGoal: 39, penaltyMinutes: 51, powerplayGoals: 0, powerplayOpportunities: 4 }
+  };
+
+  const standings = d => (ST[d] || []).map((r, i) => ({ id: r[0], tableRank: i + 1, teamLongname: r[1], gamesPlayed: r[2], gamesWon: r[3], gamesWonInOt: r[4], gamesLostInOt: r[5], gamesLost: r[6], goalsFor: r[7], goalsAgainst: r[8], goalDifference: r[7] - r[8], points: r[9] }));
+  const schedule = d => (SC[d] || []).map(r => {
+    const pr = r[12] ? r[12].replace(/[()]/g, "").split(",") : [];
+    const live = r[10] > 0 && r[10] < 4;
+    return { id: r[0], divisionId: d, scheduledDate: { value: r[1] }, scheduledTime: r[2], location: { longname: r[3] }, homeTeamId: r[4], homeTeamLongName: r[5], awayTeamId: r[6], awayTeamLongName: r[7], homeTeamScore: r[8], awayTeamScore: r[9], gameStatus: r[10], isOvertime: r[11] === 1, isShootOut: r[11] === 2, periodResults: r[12], periodResults1: pr[0] || "", periodResults2: pr[1] || "", periodResults3: pr[2] || "", periodResultsOT: pr[3] || "", liveTime: live ? 2950 : 0, labels: live ? ["LIVE"] : [] };
+  });
+  const leaders = () => LD.map(r => ({ playerJerseyNr: r[0], playerFirstname: r[1], playerLastname: r[2], teamShortname: r[3], position: r[4], gamesPlayed: r[5], goals: r[6], assists: r[7], points: r[8], plusMinus: r[9], penaltyMinutes: r[10] }));
+  const goalies = () => GK.map(r => ({ playerJerseyNr: r[0], playerFirstname: r[1], playerLastname: r[2], teamShortname: r[3], gamesPlayed: r[4], shotsAgainst: r[5], goalsAgainst: r[6], goalsAgainstAverage: r[7], savePercentage: r[8], shutOuts: r[9] }));
+
+  window.DEMO_API = function (svc, p) {
+    const d = +p.divisionId, ok = data => ({ statusId: 1, statusMsg: "Ok", data });
+    if (svc === "Standings") return ok({ rows: d === 21573 ? standings(d) : standings(d) });
+    if (svc === "Schedule") return ok({ rows: schedule(d) });
+    if (svc === "LeaderFieldPlayers") return ok({ rows: d === 21573 ? leaders() : [] });
+    if (svc === "LeaderGoalkeepers") return ok({ rows: d === 21573 ? goalies() : [] });
+    if (svc === "GetGameReport") return ok(REPORT);
+    return { statusId: -8, statusMsg: "No data", data: null };
+  };
+})();
