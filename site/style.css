@@ -166,3 +166,31 @@ dialog::backdrop{background:rgba(5,12,20,.7)}
 .privacy p{margin:0 0 12px;max-width:68ch}
 
 .brand{min-width:0;flex:1 1 auto}.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lang{flex:none}
+
+/* logos, player links, profile */
+.lg{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin:0 8px 0 0;flex:none}
+.lg.ini{display:inline-grid;place-items:center;border-radius:50%;background:light-dark(#e8f1fa,#1a3350);color:var(--blue2);font:700 10px Inter,sans-serif}
+.gm .h .lg{margin:0 0 0 8px}
+.gc-row .tn{display:flex;align-items:center;min-width:0}
+.big-lg{width:44px;height:44px;margin:0 10px}
+.g-score .tm{display:flex;align-items:center;gap:0}.g-score .tm:first-child{justify-content:flex-end}
+.tteam .big-lg{margin-left:0}
+.tlink{display:inline-flex;align-items:center}
+.plink{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.plink:hover{color:var(--blue2);text-decoration-color:currentColor}
+.pl .chip{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:inherit;font-size:14px;color:inherit;cursor:pointer}
+.pl .chip:hover{border-color:var(--blue2)}
+.pl .chip i{font-style:normal;color:var(--mute);margin-right:4px}.pl .chip em{font-style:normal;color:var(--blue2);font-weight:600;margin-left:4px}
+.back{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;min-height:36px;padding:0 12px;margin-bottom:10px;font-weight:600;cursor:pointer}
+.pnum{font:700 64px/1 "Roboto Condensed",sans-serif;color:#4fb3e8;margin:6px 0 2px}
+.pinfo,.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.pinfo div,.pstats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.pinfo b,.pstats b{font:700 24px "Roboto Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.pinfo span,.pstats span{font-size:12px;color:var(--mute)}
+
+/* notification bells */
+.lhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.lhead h1{margin:0}
+.bell{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.bell svg{width:18px;height:18px}
+.bell.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.g-head .bell{background:rgba(255,255,255,.1);border-color:#22405f;color:#fff}.g-head .bell.on{background:var(--blue);border-color:var(--blue)}

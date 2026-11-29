@@ -1,0 +1,15 @@
+{
+  "name": "Hokiweb",
+  "short_name": "Hokiweb",
+  "description": "Eesti hoki tulemused, tabelid, koosseisud ja teavitused / Estonian hockey results, standings, lineups and notifications",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1b2b",
+  "theme_color": "#0072ce",
+  "lang": "et",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

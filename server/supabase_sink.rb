@@ -85,15 +85,15 @@ module Trim
     when /\AStandings-/
       ok("rows" => Array(d["rows"]).map { |r| pick(r, %w[id tableRank teamLongname gamesPlayed gamesWon gamesWonInOt gamesLostInOt gamesLost goalsFor goalsAgainst goalDifference points]) })
     when /\ALeaderFieldPlayers-/
-      ok("rows" => Array(d["rows"]).first(40).map { |r| pick(r, %w[playerJerseyNr playerFirstname playerLastname teamShortname position gamesPlayed goals assists points plusMinus penaltyMinutes]) })
+      ok("rows" => Array(d["rows"]).first(40).map { |r| pick(r, %w[id teamId playerJerseyNr playerFirstname playerLastname teamShortname position gamesPlayed goals assists points plusMinus penaltyMinutes]) })
     when /\ALeaderGoalkeepers-/
-      ok("rows" => Array(d["rows"]).first(20).map { |r| pick(r, %w[playerJerseyNr playerFirstname playerLastname teamShortname gamesPlayed shotsAgainst goalsAgainst goalsAgainstAverage savePercentage shutOuts]) })
+      ok("rows" => Array(d["rows"]).first(20).map { |r| pick(r, %w[id teamId playerJerseyNr playerFirstname playerLastname teamShortname gamesPlayed shotsAgainst goalsAgainst goalsAgainstAverage savePercentage shutOuts]) })
     when /\AGetGameReport-/
       gd = d["gameData"] || {}
       goal = ->(x) { pick(x, %w[gameTimeFormatted gameTimePeriod newScore gameStrength isEmptyNet isPenaltyShot]).merge("scoredBy" => player(x["scoredBy"]), "assistBy" => player(x["assistBy"]), "assist2By" => player(x["assist2By"])) }
       pen = ->(x) { pick(x, %w[gameTimeFormatted gameTimePeriod offence penaltyLength]).merge("offender" => player(x["offender"])) }
-      fp = ->(x) { pick(x, %w[playerJerseyNr playerFirstname playerLastname position lineupLine goals assists penaltyMinutes]) }
-      gk = ->(x) { pick(x, %w[playerJerseyNr playerFirstname playerLastname position shotsAgainst saves savePercentage]) }
+      fp = ->(x) { pick(x, %w[id playerJerseyNr playerFirstname playerLastname position lineupLine goals assists penaltyMinutes]) }
+      gk = ->(x) { pick(x, %w[id playerJerseyNr playerFirstname playerLastname position shotsAgainst saves savePercentage]) }
       ts = ->(x) { pick(x || {}, %w[shotsOnGoal penaltyMinutes powerplayGoals powerplayOpportunities]) }
       ok("gameData" => pick(gd, %w[id homeTeamLongname awayTeamLongname homeTeamScore awayTeamScore gameStatus]).merge("location" => { "longname" => gd.dig("location", "longname") }),
          "homeGoals" => Array(d["homeGoals"]).map(&goal), "awayGoals" => Array(d["awayGoals"]).map(&goal),
@@ -103,9 +103,9 @@ module Trim
          "homeTeamStats" => ts.(d["homeTeamStats"]), "awayTeamStats" => ts.(d["awayTeamStats"]))
     when /\AGetTeamDetails-/
       ok("teamData" => pick(d["teamData"], %w[id teamLongname]),
-         "teamRoster" => Array(d["teamRoster"]).map { |p| pick(p, %w[playerJerseyNr playerFirstname playerLastname position nation]).merge("birthdate" => { "value" => p.dig("birthdate", "value").to_s[0, 4] }) },
-         "playerStats" => Array(d["playerStats"]).map { |r| pick(r, %w[playerJerseyNr playerFirstname playerLastname gamesPlayed goals assists points plusMinus penaltyMinutes]) },
-         "goalkeeperStats" => Array(d["goalkeeperStats"]).map { |r| pick(r, %w[playerFirstname playerLastname gamesPlayed shotsAgainst savePercentage goalsAgainstAverage]) },
+         "teamRoster" => Array(d["teamRoster"]).map { |p| pick(p, %w[id playerJerseyNr playerFirstname playerLastname position nation]).merge("birthdate" => { "value" => p.dig("birthdate", "value").to_s[0, 4] }) },
+         "playerStats" => Array(d["playerStats"]).map { |r| pick(r, %w[id playerJerseyNr playerFirstname playerLastname gamesPlayed goals assists points plusMinus penaltyMinutes powerplayGoals shorthandedGoals gameWinningGoals]) },
+         "goalkeeperStats" => Array(d["goalkeeperStats"]).map { |r| pick(r, %w[id playerJerseyNr playerFirstname playerLastname gamesPlayed shotsAgainst goalsAgainst savePercentage goalsAgainstAverage]) },
          "games" => Array(d["games"]).map { |g| pick(g, %w[id isHomeGame opponentTeamLongname scheduledTime status score gameVictoryState isOvertime isShootout]).merge("scheduledDate" => { "value" => g.dig("scheduledDate", "value") }) })
     end
   end

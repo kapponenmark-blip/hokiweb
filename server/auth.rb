@@ -103,7 +103,7 @@ module Auth
     admin = nxt.start_with?("/admin")
     <<~HTML
       <!DOCTYPE html><html lang="et"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>Eesti hoki — sisselogimine</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2218%22 fill=%22%230072ce%22/%3E%3Cellipse cx=%2220%22 cy=%2224%22 rx=%228%22 ry=%223.5%22 fill=%22white%22/%3E%3C/svg%3E">
+      <title>Hokiweb — sisselogimine</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2218%22 fill=%22%230072ce%22/%3E%3Cellipse cx=%2220%22 cy=%2224%22 rx=%228%22 ry=%223.5%22 fill=%22white%22/%3E%3C/svg%3E">
       <style>
       :root{color-scheme:light dark}*{box-sizing:border-box}
       body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1b2b;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif;padding:16px}
@@ -117,7 +117,7 @@ module Auth
       </style></head><body>
       <form method="post" action="/login">
         <input type="hidden" name="next" value="#{CGI.escapeHTML(nxt)}">
-        <h1>#{admin ? 'Sekretär · Secretary' : 'Eesti hoki'}</h1>
+        <h1>#{admin ? 'Sekretär · Secretary' : 'Hokiweb'}</h1>
         <p>#{admin ? 'Logi sisse · Sign in' : 'Sisesta parool · Enter password'}</p>
         #{error ? (admin ? '<p class="err">Vale kasutajanimi või parool · Wrong username or password</p>' : '<p class="err">Vale parool · Wrong password</p>') : ''}
         #{admin ? '<input name="username" autocomplete="username" required autofocus placeholder="Kasutajanimi · Username" aria-label="Kasutajanimi / Username">' : ''}

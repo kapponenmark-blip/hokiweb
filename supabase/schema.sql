@@ -94,3 +94,9 @@ end $$;
 
 -- ---------- the secretary: put the e-mail of the user you created in Authentication → Users ----------
 -- insert into public.admins (email) values ('secretary@example.com');
+
+-- ---------- push notifications (added later; see also supabase/functions/notify) ----------
+-- Applied in the project as migrations: teams_coach, push_notifications, push_welcome_and_init,
+-- notify_hook_not_callable. Tables push_subs and push_config; functions push_public_key(),
+-- push_subscribe(), push_unsubscribe(); triggers on games, kv (Schedule-*) and push_subs call
+-- the Edge Function "notify" through pg_net with the secret from push_config.

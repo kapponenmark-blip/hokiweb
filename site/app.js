@@ -4,7 +4,7 @@ let DEMO = false;
 
 /* ---------- i18n ---------- */
 const T = {
-  et: { brand: "Eesti hoki", today: "Täna ja live", next: "Järgmised mängud", loading: "Laadin…", tabTable: "Tabel", tabSchedule: "Ajakava", tabStats: "Statistika",
+  et: { brand: "Hokiweb", today: "Täna ja live", next: "Järgmised mängud", loading: "Laadin…", tabTable: "Tabel", tabSchedule: "Ajakava", tabStats: "Statistika",
     source: "Andmed", streams: "Otseülekanded", adult: "Täiskasvanud", youth: "Noored", cup: "Turniirid", own: "Oma protokollid",
     team: "Meeskond", gp: "M", w: "V", otw: "VL", otl: "KL", l: "K", goals: "Väravad", diff: "+/-", pts: "P",
     legend: "M – mänge, V – võit, VL – võit lisaajal/karistusvisetega, KL – kaotus lisaajal, K – kaotus, P – punktid",
@@ -18,11 +18,15 @@ const T = {
     updated: "Uuendatud", emptyNet: "tühi värav", pen: "karistusvise",
     demo: "Demorežiim: näidisandmed seisuga 28.11.2026. Server töötab näidisallikaga; päris andmed tulevad pärast andmeallika ühendamist.",
     privacy: "Privaatsus ja andmed", privContact: "Küsimuste korral kirjuta:",
-    privText: "<p>See on mittetulunduslik fänniprojekt, mis koondab Eesti hoki tulemused, tabelid ja koosseisud ühte kohta eesti ja inglise keeles.</p><p>Liigade andmed pärinevad saidilt <a href=\"https://ehs.eestihoki.ee/\">ehs.eestihoki.ee</a> (Eesti Jäähokiliit, hockeydata) ja neid kasutatakse Eesti Jäähokiliidu loal. Otseülekanded on saadaval saidil <a href=\"https://www.eestihoki.tv/\">eestihoki.tv</a>.</p><p>Sait ei kogu külastajate isikuandmeid ega kasuta jälgimisküpsiseid. Mängijate nimed ja statistika on avalikud võistlusandmed.</p><p>Kui oled andmete omanik või soovid, et mõni andmestik või kogu sait eemaldataks, kirjuta meile – teeme seda viivitamata.</p>",
-    coach: "Peatreener",
+    privText: "<p>Hokiweb on mittetulunduslik fänniprojekt, mis koondab Eesti hoki tulemused, tabelid ja koosseisud ühte kohta eesti ja inglise keeles.</p><p>Liigade andmed pärinevad saidilt <a href=\"https://ehs.eestihoki.ee/\">ehs.eestihoki.ee</a> (Eesti Jäähokiliit, hockeydata) ja neid kasutatakse Eesti Jäähokiliidu loal. Otseülekanded on saadaval saidil <a href=\"https://www.eestihoki.tv/\">eestihoki.tv</a>.</p><p>Sait ei kogu külastajate isikuandmeid ega kasuta jälgimisküpsiseid. Mängijate nimed ja statistika on avalikud võistlusandmed.</p><p>Kui oled andmete omanik või soovid, et mõni andmestik või kogu sait eemaldataks, kirjuta meile – teeme seda viivitamata.</p>",
+    bellOn: "Teavita", bellOff: "Lülita teavitused välja", bellActive: "Teavitused sees", notifTitle: "Teavitused",
+    iosHint: "<p>iPhone'is töötavad teavitused ainult avakuvale lisatud rakenduses.</p><p>1. Vajuta Safaris nuppu <b>Jaga</b> (ruut noolega).<br>2. Vali <b>Lisa avakuvale</b>.<br>3. Ava Hokiweb avakuvalt ja vajuta kellukest uuesti.</p><p>Vajalik on iOS 16.4 või uuem.</p>",
+    noPush: "<p>See brauser ei toeta teavitusi. Proovi Chrome'i, Edge'i, Firefoxi või Safarit (iPhone'is avakuvalt).</p>", pushDenied: "<p>Teavitused on keelatud. Luba need brauseri või telefoni seadetes (Seaded → Teavitused → Hokiweb) ja proovi uuesti.</p>", pushError: "<p>Teavituste sisselülitamine ei õnnestunud.</p>",
+    coach: "Peatreener", posG: "Väravavaht", posD: "Kaitsja", posF: "Ründaja", position: "Positsioon", seasonStats: "Hooaja statistika", playerNoData: "Mängija andmed pole veel saadaval.", noStats: "Statistika puudub.",
+    ga: "LV", ppg: "ÜV", shg: "VV", gwg: "VVV",
     roster: "Koosseis", born: "Sünd.", nation: "Riik", defenders: "Kaitsjad", forwards: "Ründajad", gamesT: "Mängud", vs: "vs", at: "@", W: "V", L: "K", admin: "Sekretäri sisselogimine", teamNoData: "Meeskonna andmed puuduvad.",
     demoGame: "Demo: kõik mängud avavad sama näidisprotokolli (Viru Sputnik – Narva PSK, 03.10.2026)." },
-en: { brand: "Estonian hockey", today: "Today & live", next: "Upcoming games", loading: "Loading…", tabTable: "Standings", tabSchedule: "Schedule", tabStats: "Stats",
+en: { brand: "Hokiweb", today: "Today & live", next: "Upcoming games", loading: "Loading…", tabTable: "Standings", tabSchedule: "Schedule", tabStats: "Stats",
   source: "Data", streams: "Live streams", adult: "Senior", youth: "Youth", cup: "Tournaments", own: "Own reports",
   team: "Team", gp: "GP", w: "W", otw: "OTW", otl: "OTL", l: "L", goals: "Goals", diff: "+/-", pts: "PTS",
   legend: "GP – games played, W – wins, OTW – overtime/shootout wins, OTL – overtime losses, L – losses, PTS – points",
@@ -36,8 +40,12 @@ en: { brand: "Estonian hockey", today: "Today & live", next: "Upcoming games", l
   updated: "Updated", emptyNet: "empty net", pen: "penalty shot",
   demo: "Demo mode: sample data as of 28.11.2026. The server runs on the demo source; live data appears once a data source is connected.",
   privacy: "Privacy and data", privContact: "For any questions write to:",
-  privText: "<p>This is a non-commercial fan project that brings Estonian hockey results, standings and lineups together in one place, in Estonian and English.</p><p>League data comes from <a href=\"https://ehs.eestihoki.ee/\">ehs.eestihoki.ee</a> (Estonian Ice Hockey Federation, hockeydata) and is used with the permission of the Estonian Ice Hockey Federation. Live streams are available at <a href=\"https://www.eestihoki.tv/\">eestihoki.tv</a>.</p><p>The site does not collect visitors' personal data and uses no tracking cookies. Player names and statistics are public competition data.</p><p>If you own the data or want any data set or the whole site removed, write to us – we will do it right away.</p>",
-  coach: "Head coach",
+  privText: "<p>Hokiweb is a non-commercial fan project that brings Estonian hockey results, standings and lineups together in one place, in Estonian and English.</p><p>League data comes from <a href=\"https://ehs.eestihoki.ee/\">ehs.eestihoki.ee</a> (Estonian Ice Hockey Federation, hockeydata) and is used with the permission of the Estonian Ice Hockey Federation. Live streams are available at <a href=\"https://www.eestihoki.tv/\">eestihoki.tv</a>.</p><p>The site does not collect visitors' personal data and uses no tracking cookies. Player names and statistics are public competition data.</p><p>If you own the data or want any data set or the whole site removed, write to us – we will do it right away.</p>",
+  bellOn: "Notify me", bellOff: "Turn notifications off", bellActive: "Notifications on", notifTitle: "Notifications",
+  iosHint: "<p>On iPhone notifications work only in the app added to the Home Screen.</p><p>1. In Safari tap <b>Share</b> (the square with an arrow).<br>2. Choose <b>Add to Home Screen</b>.<br>3. Open Hokiweb from the Home Screen and tap the bell again.</p><p>iOS 16.4 or newer is needed.</p>",
+  noPush: "<p>This browser does not support notifications. Try Chrome, Edge, Firefox or Safari (on iPhone from the Home Screen).</p>", pushDenied: "<p>Notifications are blocked. Allow them in the browser or phone settings (Settings → Notifications → Hokiweb) and try again.</p>", pushError: "<p>Could not turn notifications on.</p>",
+  coach: "Head coach", posG: "Goaltender", posD: "Defenceman", posF: "Forward", position: "Position", seasonStats: "Season stats", playerNoData: "Player data is not available yet.", noStats: "No stats.",
+  ga: "GA", ppg: "PPG", shg: "SHG", gwg: "GWG",
   roster: "Roster", born: "Born", nation: "Nat.", defenders: "Defence", forwards: "Forwards", gamesT: "Games", vs: "vs", at: "@", W: "W", L: "L", admin: "Secretary login", teamNoData: "No team data.",
   demoGame: "Demo: every game opens the same sample game sheet (Viru Sputnik – Narva PSK, 03.10.2026)." }
 };
@@ -52,6 +60,11 @@ const t = k => (T[lang] && T[lang][k]) || T.et[k] || k;
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const $ = s => document.querySelector(s);
 const lname = l => l[lang] || l.et;
+// team logo: collected logos for ehs teams, initials for own teams
+const logo = (id, name, cls) => /^\d+$/.test(String(id || ""))
+  ? `<img class="lg ${cls || ""}" src="logos/${esc(id)}.png" alt="" loading="lazy" onerror="this.remove()">`
+  : `<span class="lg ini ${cls || ""}" aria-hidden="true">${esc(String(name || "?").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase())}</span>`;
+const plink = (pid, teamId, text) => pid ? `<button type="button" class="plink" data-player="${esc(pid)}" data-pteam="${esc(teamId)}">${text}</button>` : text;
 
 /* ---------- API: data.js reads Supabase and answers in the old shapes ---------- */
 async function api(svc, params) {
@@ -120,8 +133,8 @@ function gameCard(g) {
   const status = live ? `<span class="badge live">${esc(liveLabel(g))}</span>` : fin ? `<span class="badge fin">${t("final")}${esc(suffix(g))}</span>` : `<span>${esc(shortDay(dKey(g)))} ${esc(g.scheduledTime)}</span>`;
   return `<div class="gc${live ? " live" : ""}" role="button" tabindex="0" data-game="${esc(g.id)}" data-div="${esc(g.divisionId)}">
     <div class="gc-top"><span>${esc(l ? lname(l) : "")}</span>${status}</div>
-    <div class="gc-row${hl ? " lose" : ""}"><span>${esc(g.homeTeamLongName)}</span><span class="score">${has ? esc(hs) : ""}</span></div>
-    <div class="gc-row${al ? " lose" : ""}"><span>${esc(g.awayTeamLongName)}</span><span class="score">${has ? esc(as) : ""}</span></div>
+    <div class="gc-row${hl ? " lose" : ""}"><span class="tn">${logo(g.homeTeamId, g.homeTeamLongName)}${esc(g.homeTeamLongName)}</span><span class="score">${has ? esc(hs) : ""}</span></div>
+    <div class="gc-row${al ? " lose" : ""}"><span class="tn">${logo(g.awayTeamId, g.awayTeamLongName)}${esc(g.awayTeamLongName)}</span><span class="score">${has ? esc(as) : ""}</span></div>
     <div class="gc-foot"><span>${esc((g.location && g.location.longname) || "")}</span>${tvLink(g)}</div></div>`;
 }
 function renderStrip() {
@@ -149,14 +162,14 @@ async function renderTable() {
     <thead><tr><th class="t">#</th><th class="t">${t("team")}</th><th>${t("gp")}</th><th>${t("w")}</th><th>${t("otw")}</th><th>${t("otl")}</th><th>${t("l")}</th><th class="hide-s">${t("goals")}</th><th>${t("diff")}</th><th>${t("pts")}</th></tr></thead>
     <tbody>${list.map(x => {
       const d = (+x.goalsFor || 0) - (+x.goalsAgainst || 0);
-      return `<tr><td class="t"><span class="rank">${esc(x.tableRank)}</span></td><td class="t"><button type="button" class="tlink" data-team="${esc(x.id)}">${esc(x.teamLongname)}</button></td><td>${esc(x.gamesPlayed)}</td><td>${esc(x.gamesWon)}</td><td>${esc(x.gamesWonInOt)}</td><td>${esc(x.gamesLostInOt)}</td><td>${esc(x.gamesLost)}</td><td class="hide-s">${esc(x.goalsFor)}:${esc(x.goalsAgainst)}</td><td>${d > 0 ? "+" + d : d}</td><td class="pts">${esc(x.points)}</td></tr>`;
+      return `<tr><td class="t"><span class="rank">${esc(x.tableRank)}</span></td><td class="t"><button type="button" class="tlink" data-team="${esc(x.id)}">${logo(x.id, x.teamLongname)}${esc(x.teamLongname)}</button></td><td>${esc(x.gamesPlayed)}</td><td>${esc(x.gamesWon)}</td><td>${esc(x.gamesWonInOt)}</td><td>${esc(x.gamesLostInOt)}</td><td>${esc(x.gamesLost)}</td><td class="hide-s">${esc(x.goalsFor)}:${esc(x.goalsAgainst)}</td><td>${d > 0 ? "+" + d : d}</td><td class="pts">${esc(x.points)}</td></tr>`;
     }).join("")}</tbody></table></div><p class="legend">${t("legend")}</p>`;
 }
 function schedRow(g) {
   const live = isLive(g), fin = isFinal(g);
   const res = live || fin ? `${esc(g.homeTeamScore)}:${esc(g.awayTeamScore)}<small>${live ? esc(liveLabel(g)) : t("final") + esc(suffix(g))}</small>` : `<small>–</small>`;
   return `<div class="gm${live ? " live" : ""}" role="button" tabindex="0" data-game="${esc(g.id)}" data-div="${esc(g.divisionId || S.league)}">
-    <span class="time">${esc(g.scheduledTime)}</span><span class="h">${esc(g.homeTeamLongName)}</span><span class="res">${res}</span><span class="a">${esc(g.awayTeamLongName)}</span>
+    <span class="time">${esc(g.scheduledTime)}</span><span class="h">${esc(g.homeTeamLongName)}${logo(g.homeTeamId, g.homeTeamLongName)}</span><span class="res">${res}</span><span class="a">${logo(g.awayTeamId, g.awayTeamLongName)}${esc(g.awayTeamLongName)}</span>
     ${tvLink(g, "tvs") || "<span></span>"}<span class="loc">${esc((g.location && g.location.longname) || "")}</span></div>`;
 }
 async function renderSchedule() {
@@ -177,7 +190,7 @@ async function renderSchedule() {
 async function renderStats() {
   const [fp, gk] = await Promise.all([api("LeaderFieldPlayers", { divisionId: S.league }).catch(() => null), api("LeaderGoalkeepers", { divisionId: S.league }).catch(() => null)]);
   const p = rows(fp).slice(0, 20), g = rows(gk).filter(x => +x.shotsAgainst > 0).slice(0, 12);
-  const nm = x => `${esc(x.playerFirstname)} ${esc(x.playerLastname)}`;
+  const nm = x => plink(x.id, x.teamId, `${esc(x.playerFirstname)} ${esc(x.playerLastname)}`);
   const tp = p.length ? `<table><thead><tr><th class="t">${t("player")}</th><th class="t hide-s">${t("team")}</th><th>${t("gp")}</th><th>${t("g")}</th><th>${t("a")}</th><th>${t("p")}</th><th class="hide-s">${t("pm")}</th><th>${t("pim")}</th></tr></thead><tbody>
     ${p.map(x => `<tr><td class="t">${nm(x)}<div class="note">#${esc(x.playerJerseyNr)} · ${esc(x.teamShortname)}</div></td><td class="t hide-s">${esc(x.teamShortname)}</td><td>${esc(x.gamesPlayed)}</td><td>${esc(x.goals)}</td><td>${esc(x.assists)}</td><td class="pts">${esc(x.points)}</td><td class="hide-s">${esc(x.plusMinus)}</td><td>${esc(x.penaltyMinutes)}</td></tr>`).join("")}</tbody></table>` : `<p class="err">${t("noData")}</p>`;
   const tg = g.length ? `<table><thead><tr><th class="t">${t("player")}</th><th>${t("gp")}</th><th class="hide-s">${t("sa")}</th><th>${t("sv")}</th><th>${t("gaa")}</th><th>${t("so")}</th></tr></thead><tbody>
@@ -188,6 +201,7 @@ let viewToken = 0;
 async function renderLeague() {
   const l = leagueById(S.league);
   $("#leagueTitle").textContent = l ? lname(l) : "";
+  $("#leagueBell").innerHTML = l ? bellBtn("league", l.id) : "";
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
   const my = ++viewToken, v = $("#view");
   if (!v.innerHTML) v.innerHTML = `<p class="err">${t("loading")}</p>`;
@@ -200,13 +214,14 @@ async function renderLeague() {
 /* ---------- game sheet ---------- */
 const G = { id: null, div: null, timer: null };
 const pName = p => p ? `${esc(p.playerFirstname)} ${esc(p.playerLastname)}` : "";
-function lineup(fp, gk) {
+function lineup(fp, gk, teamId) {
   const lines = {};
   (fp || []).forEach(p => { const k = +p.lineupLine || 0; (lines[k] = lines[k] || { d: [], f: [] })[/D$/.test(p.position) ? "d" : "f"].push(p); });
-  const chip = p => `<span><i>${esc(p.playerJerseyNr)}</i>${esc(p.playerLastname)}${+p.goals || +p.assists ? `<em>${esc(p.goals)}+${esc(p.assists)}</em>` : ""}</span>`;
+  const chip = p => p.id && teamId != null ? `<button type="button" class="chip" data-player="${esc(p.id)}" data-pteam="${esc(teamId)}"><i>${esc(p.playerJerseyNr)}</i>${esc(p.playerLastname)}${+p.goals || +p.assists ? `<em>${esc(p.goals)}+${esc(p.assists)}</em>` : ""}</button>`
+    : `<span><i>${esc(p.playerJerseyNr)}</i>${esc(p.playerLastname)}${+p.goals || +p.assists ? `<em>${esc(p.goals)}+${esc(p.assists)}</em>` : ""}</span>`;
   const order = { LD: 0, RD: 1, LF: 0, C: 1, RF: 2 };
   const srt = a => a.sort((x, y) => (order[x.position] ?? 5) - (order[y.position] ?? 5));
-  let h = `<div class="ln"><b>${t("gk")}</b><div class="pl">${(gk || []).map(p => `<span><i>${esc(p.playerJerseyNr)}</i>${esc(p.playerLastname)}${+p.shotsAgainst ? `<em>${esc(p.savePercentage)}%</em>` : ""}</span>`).join("")}</div></div>`;
+  let h = `<div class="ln"><b>${t("gk")}</b><div class="pl">${(gk || []).map(p => { const inner = `<i>${esc(p.playerJerseyNr)}</i>${esc(p.playerLastname)}${+p.shotsAgainst ? `<em>${esc(p.savePercentage)}%</em>` : ""}`; return p.id && teamId != null ? `<button type="button" class="chip" data-player="${esc(p.id)}" data-pteam="${esc(teamId)}">${inner}</button>` : `<span>${inner}</span>`; }).join("")}</div></div>`;
   Object.keys(lines).sort((a, b) => (+a || 9) - (+b || 9)).forEach(k => {
     const L = lines[k];
     h += `<div class="ln"><b>${+k ? esc(k) + ". " + t("line") : "—"}</b><div class="pl">${srt(L.d).map(chip).join("")}${srt(L.f).map(chip).join("")}</div></div>`;
@@ -240,7 +255,7 @@ function sheet(d, g) {
   const tv = `<a class="tv" href="${esc(C.tvUrl)}" target="_blank" rel="noopener">${tvIcon}${live ? t("watchLive") : gd.gameStatus === 4 ? t("replay") : t("watch")}</a>`;
   const started = gd.gameStatus > 0;
   return `<div class="g-head"><div class="g-meta">${meta}</div>
-    <div class="g-score"><div class="tm" id="gTitle">${esc(gd.homeTeamLongname || sg.homeTeamLongName)}</div><div class="big">${started ? esc(gd.homeTeamScore) + ":" + esc(gd.awayTeamScore) : "–:–"}</div><div class="tm">${esc(gd.awayTeamLongname || sg.awayTeamLongName)}</div></div>
+    <div class="g-score"><div class="tm" id="gTitle">${logo(sg.homeTeamId, gd.homeTeamLongname || sg.homeTeamLongName, "big-lg")}${esc(gd.homeTeamLongname || sg.homeTeamLongName)}</div><div class="big">${started ? esc(gd.homeTeamScore) + ":" + esc(gd.awayTeamScore) : "–:–"}</div><div class="tm">${esc(gd.awayTeamLongname || sg.awayTeamLongName)}${logo(sg.awayTeamId, gd.awayTeamLongname || sg.awayTeamLongName, "big-lg")}</div></div>
     <div class="g-per">${status}${per.map(x => `<span>${esc(x)}</span>`).join("")}</div>${tv}</div>
     ${DEMO && !sg.manual ? `<div class="g-sec note">${t("demoGame")}</div>` : ""}
     ${started ? `<div class="g-sec"><h3>${t("goalsH")}</h3>${events(d, "Goals")}</div>
@@ -249,8 +264,8 @@ function sheet(d, g) {
       <div>${esc(hs.penaltyMinutes)}</div><div>${t("pimT")}</div><div>${esc(as.penaltyMinutes)}</div>
       <div>${esc(hs.powerplayGoals)}/${esc(hs.powerplayOpportunities)}</div><div>${t("pp")}</div><div>${esc(as.powerplayGoals)}/${esc(as.powerplayOpportunities)}</div></div></div>` : ""}
     <div class="g-sec"><h3>${t("lineups")}</h3>${(d.homeFieldPlayers || []).length || (d.awayFieldPlayers || []).length ? `<div class="lineups">
-      <div><h4>${esc(gd.homeTeamLongname)}</h4>${lineup(d.homeFieldPlayers, d.homeGoalKeepers)}</div>
-      <div><h4>${esc(gd.awayTeamLongname)}</h4>${lineup(d.awayFieldPlayers, d.awayGoalKeepers)}</div></div>` : `<p class="note">${t("noReport")}</p>`}</div>
+      <div><h4>${esc(gd.homeTeamLongname)}</h4>${lineup(d.homeFieldPlayers, d.homeGoalKeepers, sg.homeTeamId)}</div>
+      <div><h4>${esc(gd.awayTeamLongname)}</h4>${lineup(d.awayFieldPlayers, d.awayGoalKeepers, sg.awayTeamId)}</div></div>` : `<p class="note">${t("noReport")}</p>`}</div>
     ${started ? `<div class="g-sec"><h3>${t("pens")}</h3>${events(d, "Penalties")}</div>` : ""}`;
 }
 const findGame = (id, div) => (S.sched[div] || []).find(g => String(g.id) === String(id));
@@ -280,13 +295,13 @@ function teamView() {
     const R = d.teamRoster || [];
     const grp = [["gk", R.filter(p => p.position === "G")], ["defenders", R.filter(isDef)], ["forwards", R.filter(p => p.position !== "G" && !isDef(p))]];
     body = grp.filter(g => g[1].length).map(([k, list]) => `<h3>${t(k)}</h3><div class="card scroll"><table><thead><tr><th class="t">#</th><th class="t">${t("player")}</th><th>${t("born")}</th><th>${t("nation")}</th></tr></thead><tbody>
-      ${list.slice().sort((a, b) => (+a.playerJerseyNr || 999) - (+b.playerJerseyNr || 999)).map(p => `<tr><td class="t">${esc(p.playerJerseyNr)}</td><td class="t">${esc(p.playerFirstname)} ${esc(p.playerLastname)}</td><td>${esc(((p.birthdate && p.birthdate.value) || "").slice(0, 4))}</td><td>${esc(p.nation)}</td></tr>`).join("")}</tbody></table></div>`).join("") || `<p class="note">${t("noData")}</p>`;
+      ${list.slice().sort((a, b) => (+a.playerJerseyNr || 999) - (+b.playerJerseyNr || 999)).map(p => `<tr><td class="t">${esc(p.playerJerseyNr)}</td><td class="t">${plink(p.id, TM.id, `${esc(p.playerFirstname)} ${esc(p.playerLastname)}`)}</td><td>${esc(((p.birthdate && p.birthdate.value) || "").slice(0, 4))}</td><td>${esc(p.nation)}</td></tr>`).join("")}</tbody></table></div>`).join("") || `<p class="note">${t("noData")}</p>`;
   } else if (TM.tab === "stats") {
     const P = (d.playerStats || []).slice().sort((a, b) => b.points - a.points || b.goals - a.goals), G = (d.goalkeeperStats || []).filter(x => +x.gamesPlayed > 0);
     body = (P.length ? `<div class="card scroll"><table><thead><tr><th class="t">${t("player")}</th><th>${t("gp")}</th><th>${t("g")}</th><th>${t("a")}</th><th>${t("p")}</th><th class="hide-s">${t("pm")}</th><th>${t("pim")}</th></tr></thead><tbody>
-      ${P.map(x => `<tr><td class="t">${esc(x.playerFirstname)} ${esc(x.playerLastname)} <span class="note">#${esc(x.playerJerseyNr)}</span></td><td>${esc(x.gamesPlayed)}</td><td>${esc(x.goals)}</td><td>${esc(x.assists)}</td><td class="pts">${esc(x.points)}</td><td class="hide-s">${esc(x.plusMinus)}</td><td>${esc(x.penaltyMinutes)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="note">${t("noData")}</p>`)
+      ${P.map(x => `<tr><td class="t">${plink(x.id, TM.id, `${esc(x.playerFirstname)} ${esc(x.playerLastname)}`)} <span class="note">#${esc(x.playerJerseyNr)}</span></td><td>${esc(x.gamesPlayed)}</td><td>${esc(x.goals)}</td><td>${esc(x.assists)}</td><td class="pts">${esc(x.points)}</td><td class="hide-s">${esc(x.plusMinus)}</td><td>${esc(x.penaltyMinutes)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="note">${t("noData")}</p>`)
       + (G.length ? `<h3>${t("goalies")}</h3><div class="card scroll"><table><thead><tr><th class="t">${t("player")}</th><th>${t("gp")}</th><th>${t("sa")}</th><th>${t("sv")}</th><th>${t("gaa")}</th></tr></thead><tbody>
-      ${G.map(x => `<tr><td class="t">${esc(x.playerFirstname)} ${esc(x.playerLastname)}</td><td>${esc(x.gamesPlayed)}</td><td>${esc(x.shotsAgainst)}</td><td class="pts">${esc(x.savePercentage)}</td><td>${esc(x.goalsAgainstAverage)}</td></tr>`).join("")}</tbody></table></div>` : "");
+      ${G.map(x => `<tr><td class="t">${plink(x.id, TM.id, `${esc(x.playerFirstname)} ${esc(x.playerLastname)}`)}</td><td>${esc(x.gamesPlayed)}</td><td>${esc(x.shotsAgainst)}</td><td class="pts">${esc(x.savePercentage)}</td><td>${esc(x.goalsAgainstAverage)}</td></tr>`).join("")}</tbody></table></div>` : "");
   } else {
     const list = d.games || [];
     body = list.length ? `<div class="card">${list.map(g => `<div class="gm tg" role="button" tabindex="0" data-game="${esc(g.id)}" data-div="${esc(TM.div)}">
@@ -294,8 +309,34 @@ function teamView() {
       <span class="h">${g.isHomeGame ? t("vs") : t("at")} ${esc(g.opponentTeamLongname)}</span>
       <span class="res">${+g.status > 0 ? esc(g.score || "–") : "–"}${wl(g)}</span></div>`).join("")}</div>` : `<p class="note">${t("noGames")}</p>`;
   }
-  return `<div class="g-head"><div class="g-meta">${esc(lg ? lname(lg) : "")}</div><div class="tteam" id="gTitle">${esc(td.teamLongname || "")}</div>${td.coach ? `<div class="g-meta" style="margin:8px 0 0">${t("coach")}: ${esc(td.coach)}</div>` : ""}</div>
+  return `<div class="g-head"><div class="g-meta">${esc(lg ? lname(lg) : "")}</div><div class="tteam" id="gTitle">${logo(TM.id, td.teamLongname, "big-lg")}${esc(td.teamLongname || "")}</div>${td.coach ? `<div class="g-meta" style="margin:8px 0 0">${t("coach")}: ${esc(td.coach)}</div>` : ""}<div style="margin-top:12px">${bellBtn("team", TM.div + ":" + TM.id)}</div></div>
     <div class="g-sec"><div class="tabs" role="tablist">${tabs}</div>${body}</div>`;
+}
+/* ---------- player profile ---------- */
+const PL = { id: null };
+const posName = p => p === "G" ? t("posG") : /D$/.test(p || "") ? t("posD") : p ? t("posF") : "";
+async function openPlayer(pid, teamId, div) {
+  const fromTeam = TM.id && String(TM.id) === String(teamId) ? { ...TM } : null;
+  PL.id = pid; clearTimeout(G.timer); G.id = null;
+  $("#gBody").innerHTML = `<div class="g-head"><div class="g-meta">${t("loading")}</div></div>`;
+  const dlg = $("#game"); if (!dlg.open) dlg.showModal();
+  let p = null; try { p = await window.DATA.player(div, teamId, pid); } catch (e) { p = null; }
+  if (PL.id !== pid) return;
+  const lg = leagueById(div);
+  const back = fromTeam ? `<button type="button" class="back" data-backteam="${esc(teamId)}">‹ ${esc(p ? p.team : "")}</button>` : "";
+  if (!p) { $("#gBody").innerHTML = `<div class="g-head">${back}<div class="g-meta">${t("playerNoData")}</div></div>`; return; }
+  const sk = p.skater, gk = p.goalie;
+  const cell = (v, l) => `<div><b>${esc(v == null || v === "" ? "–" : v)}</b><span>${l}</span></div>`;
+  const stats = gk ? `<div class="pstats">${cell(gk.gamesPlayed, t("gp"))}${cell(gk.shotsAgainst, t("sa"))}${cell(gk.goalsAgainst, t("ga"))}${cell(gk.savePercentage, t("sv"))}${cell(gk.goalsAgainstAverage, t("gaa"))}${gk.shutOuts != null ? cell(gk.shutOuts, t("so")) : ""}</div>`
+    : sk ? `<div class="pstats">${cell(sk.gamesPlayed, t("gp"))}${cell(sk.goals, t("g"))}${cell(sk.assists, t("a"))}${cell(sk.points, t("p"))}${sk.plusMinus !== "" && sk.plusMinus != null ? cell(sk.plusMinus, t("pm")) : ""}${cell(sk.penaltyMinutes, t("pim"))}${sk.powerplayGoals != null ? cell(sk.powerplayGoals, t("ppg")) : ""}${sk.shorthandedGoals != null ? cell(sk.shorthandedGoals, t("shg")) : ""}${sk.gameWinningGoals != null ? cell(sk.gameWinningGoals, t("gwg")) : ""}</div>`
+    : `<p class="note">${t("noStats")}</p>`;
+  $("#gBody").innerHTML = `<div class="g-head">${back}
+      <div class="g-meta">${logo(teamId, p.team)} ${esc(p.team)} · ${esc(lg ? lname(lg) : "")}</div>
+      <div class="pnum">${esc(p.nr)}</div>
+      <div class="tteam" id="gTitle">${esc(p.first)} ${esc(p.last)}</div>
+      <div class="g-meta" style="margin-top:6px">${esc(posName(p.pos))}</div></div>
+    <div class="g-sec"><div class="pinfo">${cell(p.born, t("born"))}${cell(p.nation, t("nation"))}${cell(posName(p.pos), t("position"))}</div></div>
+    <div class="g-sec"><h3>${t("seasonStats")}</h3>${stats}</div>`;
 }
 async function openTeam(id, div) {
   Object.assign(TM, { id, div, tab: "roster", data: null });
@@ -311,6 +352,52 @@ function openGame(id, div) {
   $("#gBody").innerHTML = `<div class="g-head"><div class="g-meta">${t("loading")}</div></div>`;
   const dlg = $("#game"); if (!dlg.open) dlg.showModal();
   loadGame();
+}
+
+/* ---------- notifications: bells next to leagues and teams ---------- */
+const PUSH = { prefs: (() => { try { return JSON.parse(localStorage.getItem("eh-push")) || { leagues: [], teams: [] }; } catch (e) { return { leagues: [], teams: [] }; } })() };
+const bellIcon = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 21h4"/></svg>`;
+const bellOn = (kind, key) => (kind === "league" ? PUSH.prefs.leagues : PUSH.prefs.teams).map(String).includes(String(key));
+const bellBtn = (kind, key) => { const on = bellOn(kind, key); return `<button type="button" class="bell${on ? " on" : ""}" data-bell="${kind}" data-key="${esc(key)}" aria-pressed="${on}" title="${esc(t(on ? "bellOff" : "bellOn"))}">${bellIcon(on)}<span>${t(on ? "bellActive" : "bellOn")}</span></button>`; };
+const standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function pushHelp(msg) {
+  TM.id = null; G.id = null; PL.id = null; clearTimeout(G.timer);
+  $("#gBody").innerHTML = `<div class="g-head"><div class="tteam" id="gTitle">${t("notifTitle")}</div></div><div class="g-sec privacy">${msg}</div>`;
+  if (!$("#game").open) $("#game").showModal();
+}
+const b64u = s => { const p = "=".repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); };
+async function savePush(sub) {
+  try { localStorage.setItem("eh-push", JSON.stringify(PUSH.prefs)); } catch (e) {}
+  const j = sub.toJSON();
+  const r = await window.DATA.client.rpc("push_subscribe", { p_endpoint: j.endpoint, p_keys: j.keys, p_leagues: PUSH.prefs.leagues.map(Number), p_teams: PUSH.prefs.teams, p_lang: lang });
+  if (r.error) throw new Error(r.error.message);
+}
+async function toggleBell(kind, key) {
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+    return pushHelp(isIOS() && !standalone() ? t("iosHint") : t("noPush"));
+  }
+  try {
+    if (Notification.permission === "default") await Notification.requestPermission();
+    if (Notification.permission !== "granted") return pushHelp(t("pushDenied"));
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      const k = await window.DATA.client.rpc("push_public_key");
+      if (k.error || !k.data) throw new Error(k.error ? k.error.message : "no key");
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(k.data) });
+    }
+    const list = kind === "league" ? PUSH.prefs.leagues : PUSH.prefs.teams;
+    const i = list.map(String).indexOf(String(key));
+    if (i >= 0) list.splice(i, 1); else list.push(kind === "league" ? +key : String(key));
+    await savePush(sub);
+  } catch (e) { pushHelp(t("pushError") + " (" + esc(e.message) + ")"); }
+  document.querySelectorAll(`[data-bell]`).forEach(b => { b.outerHTML = bellBtn(b.dataset.bell, b.dataset.key); });
+}
+// language changed: send the new language with the subscription
+async function refreshPushLang() {
+  if (!("serviceWorker" in navigator) || !(PUSH.prefs.leagues.length || PUSH.prefs.teams.length)) return;
+  try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) await savePush(sub); } catch (e) {}
 }
 
 /* ---------- refresh loop ---------- */
@@ -329,12 +416,15 @@ async function refreshAll() {
 
 /* ---------- events ---------- */
 document.addEventListener("click", e => {
-  const lb = e.target.closest("[data-lang]"); if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("eh-lang", lang); } catch (x) {} applyLang(); renderNav(); renderStrip(); renderLeague(); if ($("#game").open) { if (TM.id) $("#gBody").innerHTML = teamView(); else loadGame(); } return; }
+  const lb = e.target.closest("[data-lang]"); if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("eh-lang", lang); } catch (x) {} refreshPushLang(); applyLang(); renderNav(); renderStrip(); renderLeague(); if ($("#game").open) { if (TM.id) $("#gBody").innerHTML = teamView(); else loadGame(); } return; }
   if (e.target.closest("a.tv")) return;
   const lg = e.target.closest("[data-league]"); if (lg) { e.preventDefault(); S.league = +lg.dataset.league; S.team = ""; writeHash(); renderNav(); $("#view").innerHTML = ""; renderLeague(); return; }
   const tb = e.target.closest("[data-tab]"); if (tb) { S.tab = tb.dataset.tab; writeHash(); renderNav(); renderLeague(); return; }
   const fb = e.target.closest("[data-filter]"); if (fb) { S.filter = fb.dataset.filter; renderLeague(); return; }
   const tt = e.target.closest("[data-ttab]"); if (tt) { TM.tab = tt.dataset.ttab; $("#gBody").innerHTML = teamView(); return; }
+  const bb = e.target.closest("[data-bell]"); if (bb) { toggleBell(bb.dataset.bell, bb.dataset.key); return; }
+  const pl = e.target.closest("[data-player]"); if (pl) { openPlayer(pl.dataset.player, pl.dataset.pteam, pl.closest("#view") ? S.league : TM.id ? TM.div : (G.div || S.league)); return; }
+  const bt = e.target.closest("[data-backteam]"); if (bt) { PL.id = null; $("#gBody").innerHTML = teamView(); return; }
   const tl = e.target.closest("[data-team]"); if (tl) { openTeam(tl.dataset.team, S.league); return; }
   const gm = e.target.closest("[data-game]"); if (gm) { TM.id = null; openGame(gm.dataset.game, gm.dataset.div); return; }
 });
@@ -348,10 +438,11 @@ $("#privacyLink").addEventListener("click", e => {
   if (!$("#game").open) $("#game").showModal();
 });
 $("#game").addEventListener("click", e => { if (e.target === $("#game")) $("#game").close(); });
-$("#game").addEventListener("close", () => { clearTimeout(G.timer); TM.id = null; });
+$("#game").addEventListener("close", () => { clearTimeout(G.timer); TM.id = null; PL.id = null; });
 window.addEventListener("hashchange", () => { readHash(); renderNav(); $("#view").innerHTML = ""; renderLeague(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshAll(); });
 
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 (async function boot() {
   applyLang();
   try {
