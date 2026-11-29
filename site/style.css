@@ -280,3 +280,6 @@ dialog::backdrop{background:rgba(5,12,20,.7)}
 .g-net .sep{color:#5f7690}
 .netdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#18a957;margin-right:6px;vertical-align:1px}
 .pl .chip.innet{border-color:#18a957}
+
+/* footer: project name instead of source links (they are on the Privacy page) */
+.foot-brand{margin:0;font:700 20px "Roboto Condensed",sans-serif;color:#fff}
