@@ -15,6 +15,7 @@ const T = {
     goal: "Värav", penalty: "Karistus", shots: "Pealelöögid", lineupFor: "Mängu koosseis", of: "/", events: "Sündmused", noEvents: "Sündmusi veel pole.", confirmDelEv: "Kustutada sündmus?",
     periodF: "Kolmandik", timeInPeriod: "Aeg kolmandikus (mm:ss)", scorer: "Värava löönud", assist1: "Söödu 1", assist2: "Söödu 2", choose: "— vali —", strength: "Koosseis",
     eq: "Võrdsed koosseisud", pp: "Arvuline ülekaal", sh: "Arvuline vähemus", en: "Tühi värav", ps: "Karistusvise", player: "Mängija", offence: "Rikkumine", minutes: "Minutid", record: "Salvesta",
+    startGoalie: "Alustav väravavaht", pickGoalie: "Vali alustav väravavaht – muidu ei arvestata tõrjeid.", noGoalie: "Koosseisus pole väravavahti.",
     coach: "Peatreener", coachPh: "Ees- ja perekonnanimi", rosterT: "Koosseis", nr: "Nr", first: "Eesnimi", last: "Perekonnanimi", pos: "Pos.", line: "Viisik",
     addPlayer: "+ Lisa mängija", pasteList: "Kleebi nimekiri", applyPaste: "Lisa nimekirjast", pasteHelp: "Üks mängija rea kohta: number; eesnimi; perekonnanimi; positsioon (G, D, F); viisik. Sobib ka kopeerimine Excelist.", posG: "Väravavaht", posD: "Kaitsja", posF: "Ründaja", delPlayer: "Eemalda mängija",
     gen: "Ajakava generaator", genTitle: "Ajakava generaator", genTeams: "Meeskonnad", genCycles: "Ringe", genCycle1: "1 ring (igaüks igaühega)", genCycle2: "2 ringi (kodus ja võõrsil)", genStart: "Alguskuupäev", genEnd: "Lõppkuupäev (valikuline)", genDays: "Mängupäevad",
@@ -37,6 +38,7 @@ const T = {
     goal: "Goal", penalty: "Penalty", shots: "Shots", lineupFor: "Game lineup", of: "of", events: "Events", noEvents: "No events yet.", confirmDelEv: "Delete the event?",
     periodF: "Period", timeInPeriod: "Time in period (mm:ss)", scorer: "Scorer", assist1: "Assist 1", assist2: "Assist 2", choose: "— choose —", strength: "Strength",
     eq: "Even strength", pp: "Power play", sh: "Short-handed", en: "Empty net", ps: "Penalty shot", player: "Player", offence: "Offence", minutes: "Minutes", record: "Record",
+    startGoalie: "Starting goalie", pickGoalie: "Choose the starting goalie – otherwise saves are not counted.", noGoalie: "No goalie in the lineup.",
     coach: "Head coach", coachPh: "First and last name", rosterT: "Roster", nr: "No.", first: "First name", last: "Last name", pos: "Pos.", line: "Line",
     addPlayer: "+ Add player", pasteList: "Paste a list", applyPaste: "Add from list", pasteHelp: "One player per line: number; first name; last name; position (G, D, F); line. Copying from Excel works too.", posG: "Goalie", posD: "Defence", posF: "Forward", delPlayer: "Remove player",
     gen: "Schedule generator", genTitle: "Schedule generator", genTeams: "Teams", genCycles: "Rounds", genCycle1: "1 round (everyone plays everyone)", genCycle2: "2 rounds (home and away)", genStart: "Start date", genEnd: "End date (optional)", genDays: "Game days",
@@ -119,6 +121,7 @@ async function runOp(o) {
     case "deleteGame": chk(await sb.from("games").delete().eq("id", o.id)); break;
     case "status": { const g = game(); if ([0, 1, 4].includes(+o.status)) g.status = +o.status; if (o.period) g.period = Math.min(4, Math.max(1, +o.period)); await saveGame(g); break; }
     case "shot": { const g = game(); g.shots = Object.assign({ home: 0, away: 0 }, g.shots); g.shots[o.side] = Math.max(0, (+g.shots[o.side] || 0) + (+o.delta)); await saveGame(g); break; }
+    case "goalie": { const g = game(); g.lineup = Object.assign({}, g.lineup); g.lineup.goalie = Object.assign({}, g.lineup.goalie, { [o.side]: o.player || "" }); await saveGame(g); break; }
     case "lineup": { const g = game(); g.lineup = Object.assign({}, g.lineup, { [o.side]: o.players }); await saveGame(g); break; }
     case "addEvent": {
       const g = game(), e = o.event || {};
@@ -256,6 +259,15 @@ function vTeams() {
     <div class="card list">${list.map(x => `<button class="item" type="button" data-team="${esc(x.id)}"><span></span><span><b>${esc(x.name)}</b><br><span class="muted">${x.players.length} ${t("players")}${x.tournament && isTour(x.tournament) ? " · " + esc(leagueName(x.tournament)) : ""}</span></span><span>›</span></button>`).join("") || `<p class="muted">${t("noTeams")}</p>`}</div>`;
 }
 
+// starting goalie: chosen one, or the only goalie in the lineup
+const startGoalie = (g, side) => { const gs = lineup(g, side).filter(p => p.pos === "G"); const sel = ((g.lineup || {}).goalie || {})[side]; return gs.find(p => p.id === sel) || (gs.length === 1 ? gs[0] : null); };
+function goalieSel(g, sd) {
+  const gs = lineup(g, sd).filter(p => p.pos === "G");
+  if (!gs.length) return `<p class="muted">${t("noGoalie")}</p>`;
+  const cur = startGoalie(g, sd);
+  return `<label>${t("startGoalie")}<select data-goalie="${sd}">${cur ? "" : `<option value="">${esc(t("choose"))}</option>`}${gs.map(p => `<option value="${esc(p.id)}"${cur && cur.id === p.id ? " selected" : ""}>${esc(pname(p))}</option>`).join("")}</select></label>
+    ${cur ? "" : `<p class="err" style="margin:0">${t("pickGoalie")}</p>`}`;
+}
 function vGame() {
   const g = A.doc.games[A.game];
   if (!g) { A.view = "games"; return vGames(); }
@@ -268,6 +280,7 @@ function vGame() {
     const tm = sd === "home" ? h : a;
     return `<div class="side card"><h3>${esc(tm.name)}</h3>
       <div class="act"><button class="btn" type="button" data-ev="goal" data-side="${sd}">${t("goal")}</button><button class="btn dark" type="button" data-ev="penalty" data-side="${sd}">${t("penalty")}</button></div>
+      ${goalieSel(g, sd)}
       <div class="shots"><span class="muted">${t("shots")}</span><button type="button" data-shot="${sd}" data-d="-1" aria-label="−1">−</button><b>${g.shots[sd] || 0}</b><button type="button" data-shot="${sd}" data-d="1" aria-label="+1">+</button></div>
       <details><summary class="muted">${t("lineupFor")} (${lineup(g, sd).length} ${t("of")} ${tm.players.length})</summary><div class="ck" data-lineup="${sd}">
         ${tm.players.map(p => `<label><input type="checkbox" value="${esc(p.id)}"${lineup(g, sd).some(x => x.id === p.id) ? " checked" : ""}>${esc(pname(p))} <span class="muted">${esc(p.pos)}</span></label>`).join("")}</div></details></div>`;
@@ -492,6 +505,7 @@ function addPlayer() {
 document.addEventListener("change", e => {
   const box = e.target.closest("[data-lineup]");
   if (box) return op({ op: "lineup", id: A.game, side: box.dataset.lineup, players: [...box.querySelectorAll("input:checked")].map(i => i.value) });
+  if (e.target.matches("[data-goalie]")) return op({ op: "goalie", id: A.game, side: e.target.dataset.goalie, player: e.target.value });
   if (e.target.matches("[data-gleague]")) { A.form = Object.assign({}, A.form || {}, { league: e.target.value, home: "", away: "" }); render(); }
   if (e.target.matches("[data-gfilter],[data-tfilter]")) { A.filter = e.target.value; render(); }
 });

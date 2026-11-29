@@ -94,7 +94,13 @@ function report(g) {
   });
   const fp = (side, t) => lineup(g, side, t).filter(p => p.pos !== "G").map(p => { const s = st[p.id] || {}; return { playerJerseyNr: p.nr, playerFirstname: p.first, playerLastname: p.last, position: p.pos, lineupLine: p.line, goals: s.g || 0, assists: s.a || 0, penaltyMinutes: s.pim || 0 }; });
   const gk = (side, t) => { const opp = side === "home" ? "away" : "home"; const ga = score[opp], sa = +(g.shots || {})[opp] || 0;
-    return lineup(g, side, t).filter(p => p.pos === "G").map(p => ({ playerJerseyNr: p.nr, playerFirstname: p.first, playerLastname: p.last, position: "G", shotsAgainst: sa, saves: Math.max(sa - ga, 0), savePercentage: sa > 0 ? (100 * (sa - ga) / sa).toFixed(1) : "0" })); };
+    const gs = lineup(g, side, t).filter(p => p.pos === "G");
+    const sel = ((g.lineup || {}).goalie || {})[side];
+    const starter = gs.find(p => p.id === sel) || (gs.length === 1 ? gs[0] : null);
+    return gs.map(p => { const on = starter && p.id === starter.id;
+      return { playerJerseyNr: p.nr, playerFirstname: p.first, playerLastname: p.last, position: "G", isStartingPlayer: on ? 1 : 0,
+        shotsAgainst: on ? sa : 0, goalsAgainst: on ? ga : 0, saves: on ? Math.max(sa - ga, 0) : 0, savePercentage: on && sa > 0 ? (100 * (sa - ga) / sa).toFixed(1) : "0" }; })
+      .sort((a, b) => b.isStartingPlayer - a.isStartingPlayer); };
   const ts = side => { const opp = side === "home" ? "away" : "home"; return { shotsOnGoal: +(g.shots || {})[side] || 0, penaltyMinutes: pens[side].reduce((x, p) => x + p.penaltyLength / 60, 0),
     powerplayGoals: goals[side].filter(x => x.gameStrength === "PP").length, powerplayOpportunities: pens[opp].filter(x => x.penaltyLength <= 240).length }; };
   return ok({ gameData: { id: g.id, homeTeamLongname: h.name, awayTeamLongname: a.name, homeTeamScore: score.home, awayTeamScore: score.away, gameStatus: g.status, location: { longname: g.venue } },
