@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /print.html
+
+Sitemap: https://hokiweb.eu/sitemap.xml

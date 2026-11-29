@@ -5,3 +5,9 @@ settings.env
 logs/
 .claude/
 .DS_Store
+
+# league pages are built by tools/league_pages.rb when publishing
+site/unibet-hokiliiga/
+site/naiste-hokiliiga/
+site/u19/
+site/u16/

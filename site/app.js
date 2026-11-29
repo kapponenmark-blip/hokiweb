@@ -150,7 +150,7 @@ async function openFromHash() {
   TM.id = null; openGame(id, div);
   return true;
 }
-function writeHash() { const h = "#l" + S.league + "-" + S.tab; if (location.hash !== h) history.replaceState(null, "", h); }
+function writeHash() { const h = "#l" + S.league + "-" + S.tab; if (location.hash !== h) history.replaceState(null, "", location.pathname + location.search + h); }
 
 /* ---------- static text, nav ---------- */
 function applyLang() {
@@ -683,7 +683,8 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     return;
   }
   if (!C.leagues.length) return;
-  S.league = C.leagues[0].id;
+  const pageLeague = +document.documentElement.dataset.pageLeague; // league pages (/unibet-hokiliiga/ …) open their league
+  S.league = leagueById(pageLeague) ? pageLeague : C.leagues[0].id;
   const deep = /^#g/.test(location.hash);
   readHash(); applyLang(); renderNav(); if (!deep) renderLeague(); refreshAll();
   if (deep) openFromHash();
