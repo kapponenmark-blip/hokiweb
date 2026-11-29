@@ -5,7 +5,7 @@ import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2.49.1";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-const SUBJECT = "https://kapponenmark-blip.github.io/hokiweb/";
+const SUBJECT = "https://hokiweb.eu/";
 const LEAGUES: Record<string, { et: string; en: string }> = {
   "21573": { et: "Unibet Hokiliiga", en: "Unibet Hockey League" },
   "21609": { et: "Naiste Hokiliiga", en: "Women's Hockey League" },
