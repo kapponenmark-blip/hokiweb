@@ -27,6 +27,7 @@ tourShots: [["console", "Live-protokoll ja väravavahi vahetus"], ["roster", "Ko
 tourCta: "Küsi pakkumist", tourMail: "Kirjuta meile:", tourSubject: "Turniir Hokiwebis", getApp: "Lisa telefoni", promo: "Korraldad turniiri? Live-protokollid, koosseisud ja ajakava generaator Hokiwebis.", promoBtn: "Loe lähemalt",
 groupN: "Alagrupp", noGroup: "Ilma alagrupita", tabPlayoff: "Play-off", winnerOf: "Võitja:", sponsors: "Toetajad", pdf: "Protokoll (PDF)",
 stR16: "1/8-finaal", stQF: "Veerandfinaal", stSF: "Poolfinaal", stF: "Finaal", st3P: "Pronksimäng",
+inNetNow: "Väravas praegu", emptyNetNow: "Tühi värav",
 share: "Jaga", copied: "Link kopeeritud", h2h: "Omavahelised mängud", h2hNone: "Sel hooajal pole meeskonnad veel omavahel kohtunud.", h2hGames: "mängu", search: "Otsing", searchPh: "Mängija või meeskond", searchHint: "Kirjuta vähemalt kaks tähte – otsime kõigist liigadest.", searchNone: "Midagi ei leitud.", teamsH: "Meeskonnad", playersH: "Mängijad",
 notifyFor: "Teavita:", thisGame: "See mäng", themeDark: "Tume teema", themeLight: "Hele teema",
 install: "Lisa telefoni", appTitle: "Hokiweb rakendus", appSub: "Tasuta, ilma App Store'i ja Google Playta – lisa sait avakuvale.", installNow: "Paigalda Hokiweb",
@@ -65,6 +66,7 @@ tourShots: [["console", "Live game sheet and goalie change"], ["roster", "Roster
 tourCta: "Ask for an offer", tourMail: "Write to us:", tourSubject: "Tournament on Hokiweb", getApp: "Get the app", promo: "Running a tournament? Live game sheets, rosters and a schedule generator on Hokiweb.", promoBtn: "Learn more",
 groupN: "Group", noGroup: "No group", tabPlayoff: "Playoffs", winnerOf: "Winner:", sponsors: "Sponsors", pdf: "Game sheet (PDF)",
 stR16: "Round of 16", stQF: "Quarterfinal", stSF: "Semifinal", stF: "Final", st3P: "Bronze game",
+inNetNow: "In goal now", emptyNetNow: "Empty net",
 share: "Share", copied: "Link copied", h2h: "Head-to-head", h2hNone: "The teams have not met yet this season.", h2hGames: "games", search: "Search", searchPh: "Player or team", searchHint: "Type at least two letters – we search every league.", searchNone: "Nothing found.", teamsH: "Teams", playersH: "Players",
 notifyFor: "Notify:", thisGame: "This game", themeDark: "Dark theme", themeLight: "Light theme",
 install: "Get the app", appTitle: "Hokiweb app", appSub: "Free, no App Store or Google Play – add the site to your Home Screen.", installNow: "Install Hokiweb",
@@ -315,7 +317,7 @@ function lineup(fp, gk, teamId) {
     : `<span><i>${esc(p.playerJerseyNr)}</i>${esc(p.playerLastname)}${+p.goals || +p.assists ? `<em>${esc(p.goals)}+${esc(p.assists)}</em>` : ""}</span>`;
   const order = { LD: 0, RD: 1, LF: 0, C: 1, RF: 2 };
   const srt = a => a.sort((x, y) => (order[x.position] ?? 5) - (order[y.position] ?? 5));
-  let h = `<div class="ln"><b>${t("gk")}</b><div class="pl">${(gk || []).map(p => { const inner = `<i>${esc(p.playerJerseyNr)}</i>${esc(p.playerLastname)}${+p.shotsAgainst ? `<em>${esc(p.savePercentage)}%</em>` : ""}`; return p.id && teamId != null ? `<button type="button" class="chip" data-player="${esc(p.id)}" data-pteam="${esc(teamId)}">${inner}</button>` : `<span>${inner}</span>`; }).join("")}</div></div>`;
+  let h = `<div class="ln"><b>${t("gk")}</b><div class="pl">${(gk || []).map(p => { const inner = `${+p.inNet ? `<span class="netdot" title="${esc(t("inNetNow"))}"></span>` : ""}<i>${esc(p.playerJerseyNr)}</i>${esc(p.playerLastname)}${+p.shotsAgainst ? `<em>${esc(p.savePercentage)}%</em>` : ""}`; return p.id && teamId != null ? `<button type="button" class="chip${+p.inNet ? " innet" : ""}" data-player="${esc(p.id)}" data-pteam="${esc(teamId)}">${inner}</button>` : `<span>${inner}</span>`; }).join("")}</div></div>`;
   Object.keys(lines).sort((a, b) => (+a || 9) - (+b || 9)).forEach(k => {
     const L = lines[k];
     h += `<div class="ln"><b>${+k ? esc(k) + ". " + t("line") : "—"}</b><div class="pl">${srt(L.d).map(chip).join("")}${srt(L.f).map(chip).join("")}</div></div>`;
@@ -350,7 +352,7 @@ function sheet(d, g) {
   const started = gd.gameStatus > 0;
   return `<div class="g-head"><div class="g-meta">${meta}</div>
     <div class="g-score"><div class="tm" id="gTitle">${logo(sg.homeTeamId, gd.homeTeamLongname || sg.homeTeamLongName, "big-lg")}${esc(gd.homeTeamLongname || sg.homeTeamLongName)}</div><div class="big">${started ? esc(gd.homeTeamScore) + ":" + esc(gd.awayTeamScore) : "–:–"}</div><div class="tm">${esc(gd.awayTeamLongname || sg.awayTeamLongName)}${logo(sg.awayTeamId, gd.awayTeamLongname || sg.awayTeamLongName, "big-lg")}</div></div>
-    <div class="g-per">${status}${per.map(x => `<span>${esc(x)}</span>`).join("")}</div><div class="g-acts">${tv}${G.id ? `<button type="button" class="tv share" data-share="1">${shareIcon}<span>${t("share")}</span></button>${lg && lg.source === "manual" ? `<a class="tv share" href="print.html#g${esc(sg.divisionId || G.div)}-${encodeURIComponent(G.id)}" target="_blank" rel="noopener">${pdfIcon}<span>${t("pdf")}</span></a>` : ""}` : ""}</div>
+    <div class="g-per">${status}${per.map(x => `<span>${esc(x)}</span>`).join("")}</div>${live && gd.inNet ? netLine(gd.inNet, sg) : ""}<div class="g-acts">${tv}${G.id ? `<button type="button" class="tv share" data-share="1">${shareIcon}<span>${t("share")}</span></button>${lg && lg.source === "manual" ? `<a class="tv share" href="print.html#g${esc(sg.divisionId || G.div)}-${encodeURIComponent(G.id)}" target="_blank" rel="noopener">${pdfIcon}<span>${t("pdf")}</span></a>` : ""}` : ""}</div>
     ${G.id ? (() => { const dv = sg.divisionId || G.div; return `<div class="g-bells"><span>${t("notifyFor")}</span>${gd.gameStatus !== 4 ? bellBtn("game", G.id, t("thisGame")) : ""}${sg.homeTeamId != null ? bellBtn("team", dv + ":" + sg.homeTeamId, sg.homeTeamLongName || gd.homeTeamLongname) : ""}${sg.awayTeamId != null ? bellBtn("team", dv + ":" + sg.awayTeamId, sg.awayTeamLongName || gd.awayTeamLongname) : ""}</div>`; })() : ""}</div>
     ${DEMO && !sg.manual ? `<div class="g-sec note">${t("demoGame")}</div>` : ""}
     ${started ? `<div class="g-sec"><h3>${t("goalsH")}</h3>${events(d, "Goals")}</div>
@@ -364,6 +366,12 @@ function sheet(d, g) {
     ${started ? `<div class="g-sec"><h3>${t("pens")}</h3>${events(d, "Penalties")}</div>` : ""}
     ${h2h(sg)}
     ${lg && lg.sponsors && lg.sponsors.length ? `<div class="g-sec sponsors">${sponsorStrip(lg)}</div>` : ""}`;
+}
+const netIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 20V8l3-4h12l3 4v12M3 8h18M7 4v16M17 4v16M3 14h18"/></svg>';
+function netLine(n, sg) {
+  const one = (x, teamId) => !x ? `<span class="nt">–</span>` : x.empty ? `<span class="nt empty">${t("emptyNetNow")}</span>`
+    : `<button type="button" class="nt" data-player="${esc(x.id)}" data-pteam="${esc(teamId)}"><i>#${esc(x.nr)}</i> ${esc(x.first)} ${esc(x.last)}</button>`;
+  return `<div class="g-net"><span class="nl">${netIcon}${t("inNetNow")}</span><div class="nr">${one(n.home, sg.homeTeamId)}<span class="sep">·</span>${one(n.away, sg.awayTeamId)}</div></div>`;
 }
 const pdfIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 2h9l5 5v15H6z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M14 2v6h6M9 13h6M9 17h6"/></svg>';
 /* ---------- head-to-head: the two teams' other games this season ---------- */
