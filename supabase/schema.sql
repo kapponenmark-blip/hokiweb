@@ -105,3 +105,11 @@ end $$;
 -- push_subscribe(endpoint, keys, leagues, teams, lang, games text[] default '{}');
 -- the Edge Function source is in supabase/functions/notify/index.ts.
 alter table public.push_subs add column if not exists games text[] not null default '{}';
+
+-- Groups, playoffs, officials, tournament design, per-tournament secretaries
+-- (migration tournament_secretaries_playoff_branding):
+--   teams.grp, games.stage ('QF:1', 'SF:2', 'F:1', '3P:1' …), games.officials,
+--   tournaments.logo / color / sponsors, table secretaries(email, tournament),
+--   can_edit(tournament) and my_role(); write policies use can_edit;
+--   public storage bucket "brand" (folder = tournament id).
+-- Secretary sign-ins are created by the Edge Function supabase/functions/secretaries.

@@ -49,7 +49,7 @@ async function send(ev: Ev) {
     const score = `${ev.home} ${ev.hs}:${ev.as} ${ev.away}`;
     const title = ev.kind === "goal" ? `🚨 ${t.goal} ${score}` : ev.kind === "start" ? `🏒 ${t.start}: ${ev.home} – ${ev.away}` : `${t.final}: ${score}${ev.ot ? " " + t.ot : ""}`;
     const body = [ln, ev.extra].filter(Boolean).join(" · ");
-    const ok = await push(s, { title, body, tag: `g-${ev.gameId}`, url: `./#l${ev.div}-schedule` });
+    const ok = await push(s, { title, body, tag: `g-${ev.gameId}`, url: `./#g${ev.div}-${encodeURIComponent(ev.gameId)}` });
     if (ok) sent++;
   }
   return sent;

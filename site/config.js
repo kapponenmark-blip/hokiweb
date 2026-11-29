@@ -2,7 +2,7 @@
 window.CONFIG = {
   supabaseUrl: "https://rznoiubjbcjivrzveumr.supabase.co",
   supabaseKey: "sb_publishable_dt8HduGuZBNI8lZLp4nsjA_5amE3AC4", // publishable key: read-only for visitors
-  contactEmail: "",                 // shown on the Privacy page, e.g. "info@example.com"
+  contactEmail: "infohokiweb@gmail.com",                 // shown on the Privacy page, e.g. "info@example.com"
   tvUrl: "https://www.eestihoki.tv/",
   defaultLang: "et",                // "et" or "en"
   refreshLive: 30,                  // seconds — redraw while games are live

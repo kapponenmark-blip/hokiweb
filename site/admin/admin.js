@@ -15,6 +15,10 @@ const T = {
     goal: "Värav", penalty: "Karistus", shots: "Pealelöögid", lineupFor: "Mängu koosseis", of: "/", events: "Sündmused", noEvents: "Sündmusi veel pole.", confirmDelEv: "Kustutada sündmus?",
     periodF: "Kolmandik", timeInPeriod: "Aeg kolmandikus (mm:ss)", scorer: "Värava löönud", assist1: "Söödu 1", assist2: "Söödu 2", choose: "— vali —", strength: "Koosseis",
     eq: "Võrdsed koosseisud", pp: "Arvuline ülekaal", sh: "Arvuline vähemus", en: "Tühi värav", ps: "Karistusvise", player: "Mängija", offence: "Rikkumine", minutes: "Minutid", record: "Salvesta",
+    group: "Alagrupp", groupPh: "nt A", stage: "Etapp", stageNone: "Põhiturniir / alagrupp", stR16: "1/8-finaal", stQF: "Veerandfinaal", stSF: "Poolfinaal", stF: "Finaal", st3P: "Pronksimäng", officials: "Kohtunikud", officialsPh: "Peakohtunik, joonekohtunikud", pdf: "Protokoll (PDF)",
+    byGroup: "Igaüks igaühega alagrupi sees", poTitle: "Play-off", poTeams: "Play-off meeskondi", poSeed: "Paigutus tabeli järgi (alagruppide puhul ristamisi)", poDate: "Kuupäev", poMake: "Näita paare", poSave: "Salvesta play-off mängud", poNext: "Loo järgmine ring", poNotDone: "Praeguse ringi kõik mängud pole veel lõppenud (või mõni lõppes viigiga).", poDone: "Play-off on valmis – finaal on mängitud.", poExists: "Play-off on juba alustatud:", poNeed: "Play-off jaoks on vaja vähemalt kahte meeskonda tabelis.", poSaved: "Play-off mängud salvestatud.",
+    brand: "Turniiri kujundus", color: "Turniiri värv", logo: "Logo", upload: "Laadi pilt üles", removeImg: "Eemalda", sponsors: "Toetajad", spName: "Nimi", spUrl: "Veebileht (https://…)", addSponsor: "+ Lisa toetaja", brandHelp: "Logo ja toetajad on näha turniiri lehel ja mängude protokollides. Pilt kuni 1 MB (PNG, JPG, WEBP).", uploadErr: "Pildi üleslaadimine ei õnnestunud.",
+    secs: "Sekretärid", secsHelp: "Sekretär saab sisse logida ja hallata ainult seda turniiri: meeskonnad, mängud, protokollid.", secEmail: "E-post", secPw: "Parool (vähemalt 8 märki, uuele kasutajale)", secAdd: "Lisa sekretär", secNone: "Sekretäre pole.", secRemove: "Eemalda", confirmSecRemove: "Eemaldada sekretär sellest turniirist?", secAdded: "Sekretär lisatud.", secCreated: "Uus kasutaja loodud – anna sekretärile e-post ja parool.",
     gChange: "Väravavahi vahetus", inNet: "Väravas", emptyNet: "Tühi värav (väravavaht välja)", newGoalie: "Uus väravavaht / tühi värav", goalieEv: "Väravavaht", netEmpty: "tühi värav", gChangeHelp: "Pealelöögid ja lastud väravad arvestatakse sellele väravavahile, kes on parajasti väravas.",
     startGoalie: "Alustav väravavaht", pickGoalie: "Vali alustav väravavaht – muidu ei arvestata tõrjeid.", noGoalie: "Koosseisus pole väravavahti.",
     coach: "Peatreener", coachPh: "Ees- ja perekonnanimi", rosterT: "Koosseis", nr: "Nr", first: "Eesnimi", last: "Perekonnanimi", pos: "Pos.", line: "Viisik",
@@ -24,7 +28,7 @@ const T = {
     genNeed2: "Vali vähemalt kaks meeskonda.", genNoSlots: "Valitud päevadel ja kellaaegadel pole ühtegi vaba aega.", genUnplaced: "Kõik mängud ei mahtunud lõppkuupäevaks:", genGames: "mängu", genSaved: "Mängud salvestatud.", genExisting: "Turniiril on juba mänge – uued lisatakse olemasolevatele.",
     wd: ["E", "T", "K", "N", "R", "L", "P"],
     signIn: "Logi sisse", email: "E-post", password: "Parool", wrongLogin: "Vale e-post või parool.", notAdmin: "Sellel kasutajal pole sekretäri õigusi.",
-    err: { teamInUse: "Meeskond osaleb mängudes – kustuta enne mängud.", bothTeams: "Vali kaks erinevat meeskonda.", badTime: "Vale aeg (mm:ss).", noScorer: "Vali värava löönud mängija.", gameNotFound: "Mängu ei leitud.", name: "Sisesta nimi.", unknownOp: "Tundmatu toiming.", badSide: "Vale pool." } },
+    err: { teamInUse: "Meeskond osaleb mängudes – kustuta enne mängud.", bothTeams: "Vali kaks erinevat meeskonda.", badTime: "Vale aeg (mm:ss).", noScorer: "Vali värava löönud mängija.", gameNotFound: "Mängu ei leitud.", name: "Sisesta nimi.", unknownOp: "Tundmatu toiming.", badSide: "Vale pool.", badEmail: "Vale e-posti aadress.", shortPassword: "Uuel kasutajal peab olema parool (vähemalt 8 märki).", badTournament: "Turniiri ei leitud." } },
   en: { secretary: "Secretary", tournaments: "Tournaments", games: "Games", teams: "Teams", site: "Site", logout: "Log out", loading: "Loading…",
     newTournament: "New tournament", editTournament: "Edit tournament", nameEt: "Name in Estonian", nameEn: "Name in English (optional)", create: "Create", save: "Save", cancel: "Cancel", back: "Back",
     noTournaments: "No tournaments yet.", teamsN: "teams", gamesN: "games", deleteTournament: "Delete tournament", confirmDelTour: "Delete the tournament with its teams and games?",
@@ -39,6 +43,10 @@ const T = {
     goal: "Goal", penalty: "Penalty", shots: "Shots", lineupFor: "Game lineup", of: "of", events: "Events", noEvents: "No events yet.", confirmDelEv: "Delete the event?",
     periodF: "Period", timeInPeriod: "Time in period (mm:ss)", scorer: "Scorer", assist1: "Assist 1", assist2: "Assist 2", choose: "— choose —", strength: "Strength",
     eq: "Even strength", pp: "Power play", sh: "Short-handed", en: "Empty net", ps: "Penalty shot", player: "Player", offence: "Offence", minutes: "Minutes", record: "Record",
+    group: "Group", groupPh: "e.g. A", stage: "Stage", stageNone: "Regular / group stage", stR16: "Round of 16", stQF: "Quarterfinal", stSF: "Semifinal", stF: "Final", st3P: "Bronze game", officials: "Officials", officialsPh: "Referee, linesmen", pdf: "Game sheet (PDF)",
+    byGroup: "Round robin inside each group", poTitle: "Playoffs", poTeams: "Playoff teams", poSeed: "Seeded by the standings (crossed between groups)", poDate: "Date", poMake: "Show pairs", poSave: "Save playoff games", poNext: "Create next round", poNotDone: "Not all games of the current round are finished yet (or one ended in a tie).", poDone: "The playoffs are complete – the final has been played.", poExists: "The playoffs have started:", poNeed: "The playoffs need at least two teams in the standings.", poSaved: "Playoff games saved.",
+    brand: "Tournament design", color: "Tournament colour", logo: "Logo", upload: "Upload image", removeImg: "Remove", sponsors: "Sponsors", spName: "Name", spUrl: "Website (https://…)", addSponsor: "+ Add sponsor", brandHelp: "The logo and sponsors show on the tournament page and in the game sheets. Image up to 1 MB (PNG, JPG, WEBP).", uploadErr: "The image could not be uploaded.",
+    secs: "Secretaries", secsHelp: "A secretary can sign in and manage only this tournament: teams, games, game sheets.", secEmail: "E-mail", secPw: "Password (at least 8 characters, for a new user)", secAdd: "Add secretary", secNone: "No secretaries.", secRemove: "Remove", confirmSecRemove: "Remove the secretary from this tournament?", secAdded: "Secretary added.", secCreated: "New user created – give the secretary the e-mail and password.",
     gChange: "Goalie change", inNet: "In goal", emptyNet: "Empty net (goalie pulled)", newGoalie: "New goalie / empty net", goalieEv: "Goalie", netEmpty: "empty net", gChangeHelp: "Shots and goals against are counted for the goalie who is in goal at that moment.",
     startGoalie: "Starting goalie", pickGoalie: "Choose the starting goalie – otherwise saves are not counted.", noGoalie: "No goalie in the lineup.",
     coach: "Head coach", coachPh: "First and last name", rosterT: "Roster", nr: "No.", first: "First name", last: "Last name", pos: "Pos.", line: "Line",
@@ -48,7 +56,7 @@ const T = {
     genNeed2: "Choose at least two teams.", genNoSlots: "There are no free time slots on the chosen days and times.", genUnplaced: "Not all games fit before the end date:", genGames: "games", genSaved: "Games saved.", genExisting: "The tournament already has games – new ones are added to them.",
     wd: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
     signIn: "Sign in", email: "E-mail", password: "Password", wrongLogin: "Wrong e-mail or password.", notAdmin: "This user has no secretary rights.",
-    err: { teamInUse: "The team plays in games – delete the games first.", bothTeams: "Choose two different teams.", badTime: "Wrong time (mm:ss).", noScorer: "Choose the scorer.", gameNotFound: "Game not found.", name: "Enter a name.", unknownOp: "Unknown operation.", badSide: "Wrong side." } }
+    err: { teamInUse: "The team plays in games – delete the games first.", bothTeams: "Choose two different teams.", badTime: "Wrong time (mm:ss).", noScorer: "Choose the scorer.", gameNotFound: "Game not found.", name: "Enter a name.", unknownOp: "Unknown operation.", badSide: "Wrong side.", badEmail: "Wrong e-mail address.", shortPassword: "A new user needs a password (at least 8 characters).", badTournament: "Tournament not found." } }
 };
 const OFF = {
   et: { TRIP: "Jalaga tõkestamine", HOOK: "Kepiga haakimine", SLASH: "Kepiga löömine", ROUGH: "Jõhkrus", CROSS: "Tõukamine kepiga", HOLD: "Kinnihoidmine", INTRF: "Segamine", "HI-ST": "Kõrge kepp", BOARD: "Vastu piiret", CHARG: "Rünnak", ELBOW: "Küünarnukk", DELAY: "Mängu viivitamine", "TOO-M": "Liiga palju mängijaid", UNSPO: "Ebasportlik käitumine", FIGHT: "Kaklus", MISC: "Distsiplinaarkaristus", "GA-MI": "Mängust eemaldamine" },
@@ -77,14 +85,17 @@ async function load() {
   const [t, tm, g] = await Promise.all([sb.from("tournaments").select("*").order("created_at"), sb.from("teams").select("*"), sb.from("games").select("*")]);
   const tours = chk(t), teams = chk(tm), games = chk(g);
   A.doc = {
-    tournaments: Object.fromEntries(tours.map(x => [String(x.id), { id: String(x.id), et: x.et, en: x.en || "", created: Date.parse(x.created_at) }])),
-    teams: Object.fromEntries(teams.map(x => [x.id, { id: x.id, name: x.name, tournament: x.tournament == null ? "" : String(x.tournament), coach: x.coach || "", players: x.players || [] }])),
-    games: Object.fromEntries(games.map(x => [x.id, { id: x.id, league: x.league, date: x.date, time: x.time, venue: x.venue || "", home: x.home, away: x.away, periodLength: x.period_length, status: x.status, period: x.period, shots: x.shots || { home: 0, away: 0 }, lineup: x.lineup || {}, events: x.events || [] }]))
+    tournaments: Object.fromEntries(tours.filter(x => mayEdit(x.id)).map(x => [String(x.id), { id: String(x.id), et: x.et, en: x.en || "", created: Date.parse(x.created_at), logo: x.logo || "", color: x.color || "", sponsors: Array.isArray(x.sponsors) ? x.sponsors : [] }])),
+    teams: Object.fromEntries(teams.filter(x => A.role.admin || mayEdit(x.tournament)).map(x => [x.id, { id: x.id, name: x.name, tournament: x.tournament == null ? "" : String(x.tournament), coach: x.coach || "", grp: x.grp || "", players: x.players || [] }])),
+    games: Object.fromEntries(games.filter(x => A.role.admin || mayEdit(x.league)).map(x => [x.id, { id: x.id, league: x.league, stage: x.stage || "", officials: x.officials || "", date: x.date, time: x.time, venue: x.venue || "", home: x.home, away: x.away, periodLength: x.period_length, status: x.status, period: x.period, shots: x.shots || { home: 0, away: 0 }, lineup: x.lineup || {}, events: x.events || [] }]))
   };
-  A.leagues = C.leagues.concat(tours.map(x => ({ id: x.id, et: x.et, en: x.en || x.et })));
+  A.leagues = (A.role.admin ? C.leagues : []).concat(tours.filter(x => mayEdit(x.id)).map(x => ({ id: x.id, et: x.et, en: x.en || x.et })));
 }
 
-const gameRow = g => ({ id: g.id, league: +g.league, date: g.date, time: g.time, venue: g.venue, home: g.home, away: g.away, period_length: +g.periodLength || 20, status: g.status, period: g.period, shots: g.shots, lineup: g.lineup, events: g.events, updated_at: new Date().toISOString() });
+// role: admin sees everything; a secretary only the tournaments given to them
+A.role = { admin: false, tournaments: [] };
+const mayEdit = id => A.role.admin || (id != null && id !== "" && A.role.tournaments.map(String).includes(String(id)));
+const gameRow = g => ({ id: g.id, stage: g.stage || null, officials: g.officials || null, league: +g.league, date: g.date, time: g.time, venue: g.venue, home: g.home, away: g.away, period_length: +g.periodLength || 20, status: g.status, period: g.period, shots: g.shots, lineup: g.lineup, events: g.events, updated_at: new Date().toISOString() });
 async function saveGame(g) { chk(await sb.from("games").upsert(gameRow(g))); }
 
 async function runOp(o) {
@@ -93,8 +104,15 @@ async function runOp(o) {
   switch (o.op) {
     case "saveTournament": {
       const et = String(o.tournament.et || "").trim().slice(0, 60); if (!et) fail("name");
-      const id = o.tournament.id || String(Math.max(900000, ...Object.keys(D.tournaments).map(Number)) + 1);
-      chk(await sb.from("tournaments").upsert({ id: +id, et, en: String(o.tournament.en || "").trim().slice(0, 60) || null }));
+      const tr = o.tournament, en = String(tr.en || "").trim().slice(0, 60) || null;
+      if (tr.id) {
+        const sp = (tr.sponsors || []).map(x => ({ name: String(x.name || "").trim().slice(0, 60), url: /^https?:\/\//i.test(x.url || "") ? String(x.url).trim().slice(0, 300) : "", logo: /^https:\/\//.test(x.logo || "") ? x.logo : "" })).filter(x => x.name || x.logo).slice(0, 12);
+        chk(await sb.from("tournaments").update({ et, en, color: /^#[0-9a-f]{6}$/i.test(tr.color || "") ? tr.color : null, logo: /^https:\/\//.test(tr.logo || "") ? tr.logo : null, sponsors: sp }).eq("id", +tr.id));
+      } else {
+        const { data: all } = await sb.from("tournaments").select("id");
+        const id = Math.max(900000, ...(all || []).map(x => +x.id)) + 1;
+        chk(await sb.from("tournaments").insert({ id, et, en }));
+      }
       break;
     }
     case "deleteTournament":
@@ -106,7 +124,8 @@ async function runOp(o) {
       const tm = o.team;
       const players = (tm.players || []).map(p => ({ id: p.id || rid("p-"), nr: String(p.nr || "").slice(0, 3), first: String(p.first || "").slice(0, 40), last: String(p.last || "").slice(0, 40), pos: String(p.pos || "F").toUpperCase().slice(0, 2), line: +p.line || 0 }));
       const tour = tm.tournament && D.tournaments[tm.tournament] ? +tm.tournament : null;
-      chk(await sb.from("teams").upsert({ id: tm.id || rid("t-"), name: String(tm.name || "").trim().slice(0, 60), tournament: tour, coach: String(tm.coach || "").trim().slice(0, 80) || null, players }));
+      if (!A.role.admin && !tour) fail("badTournament");
+      chk(await sb.from("teams").upsert({ id: tm.id || rid("t-"), name: String(tm.name || "").trim().slice(0, 60), tournament: tour, coach: String(tm.coach || "").trim().slice(0, 80) || null, grp: String(tm.grp || "").trim().toUpperCase().slice(0, 3) || null, players }));
       break;
     }
     case "deleteTeam":
@@ -117,7 +136,7 @@ async function runOp(o) {
       const g = o.game;
       if (!D.teams[g.home] || !D.teams[g.away] || g.home === g.away) fail("bothTeams");
       const old = (g.id && D.games[g.id]) || { events: [], status: 0, period: 1, shots: { home: 0, away: 0 }, lineup: {} };
-      await saveGame(Object.assign({}, old, { id: g.id || rid("m-"), league: g.league, date: g.date, time: String(g.time).slice(0, 5), venue: String(g.venue || "").slice(0, 80), home: g.home, away: g.away, periodLength: Math.min(30, Math.max(5, +g.periodLength || 20)) }));
+      await saveGame(Object.assign({}, old, { id: g.id || rid("m-"), league: g.league, date: g.date, time: String(g.time).slice(0, 5), venue: String(g.venue || "").slice(0, 80), home: g.home, away: g.away, periodLength: Math.min(30, Math.max(5, +g.periodLength || 20)), stage: /^(R16|QF|SF|F|3P):\d{1,2}$/.test(g.stage || "") ? g.stage : "", officials: String(g.officials || "").trim().slice(0, 160) }));
       break;
     }
     case "deleteGame": chk(await sb.from("games").delete().eq("id", o.id)); break;
@@ -171,8 +190,9 @@ async function start() {
   const { data } = await sb.auth.getSession();
   A.user = data.session ? data.session.user : null;
   if (A.user) {
-    const r = await sb.rpc("is_admin");
-    if (r.error || !r.data) { await sb.auth.signOut(); A.user = null; A.err = t("notAdmin"); }
+    const r = await sb.rpc("my_role");
+    A.role = r.data && !r.error ? { admin: !!r.data.admin, tournaments: r.data.tournaments || [] } : { admin: false, tournaments: [] };
+    if (!A.role.admin && !A.role.tournaments.length) { await sb.auth.signOut(); A.user = null; A.err = t("notAdmin"); }
   }
   if (A.user) await load();
   render();
@@ -202,12 +222,12 @@ function vTournaments() {
   const f = A.editTour;
   const list = tours();
   return `<h2>${t("tournaments")}</h2>
-  <form id="tourForm" class="card"><h3>${f ? t("editTournament") : t("newTournament")}</h3><div class="row">
+  ${f || A.role.admin ? `<form id="tourForm" class="card"><h3>${f ? t("editTournament") : t("newTournament")}</h3><div class="row">
     <label>${t("nameEt")}<input name="et" required value="${esc(f ? f.et : "")}"></label>
     <label>${t("nameEn")}<input name="en" value="${esc(f ? f.en : "")}"></label>
     <button class="btn" type="submit">${f ? t("save") : t("create")}</button>
-    ${f ? `<button class="btn ghost" type="button" data-act="cancelTour">${t("cancel")}</button><button class="btn red" type="button" data-act="deleteTour" style="margin-left:auto">${t("deleteTournament")}</button>` : ""}
-  </div></form>
+    ${f ? `<button class="btn ghost" type="button" data-act="cancelTour">${t("cancel")}</button>${A.role.admin ? `<button class="btn red" type="button" data-act="deleteTour" style="margin-left:auto">${t("deleteTournament")}</button>` : ""}` : ""}
+  </div>${f && f.id ? brandForm(f) : ""}</form>${f && f.id && A.role.admin ? secsPanel(f) : ""}` : ""}
   <div class="card list">${list.length ? list.map(tr => {
     const nt = allTeams().filter(x => String(x.tournament) === String(tr.id)).length, ng = Object.values(A.doc.games).filter(g => String(g.league) === String(tr.id)).length;
     return `<div class="item" style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)">
@@ -216,6 +236,52 @@ function vTournaments() {
   }).join("") : `<p class="muted">${t("noTournaments")}</p>`}</div>`;
 }
 
+function brandForm(f) {
+  const img = (url, key) => url ? `<img src="${esc(url)}" alt="" class="bimg"><button class="btn ghost" type="button" data-rmimg="${key}">${t("removeImg")}</button>` : "";
+  return `<h3 style="margin-top:18px">${t("brand")}</h3><p class="muted" style="margin:0 0 8px">${t("brandHelp")}</p>
+    <div class="row" style="align-items:end">
+      <label style="flex:0 0 160px">${t("color")}<input type="color" data-tc="color" value="${esc(/^#[0-9a-f]{6}$/i.test(f.color || "") ? f.color : "#0072ce")}" style="min-height:44px;padding:4px"></label>
+      <div style="flex:1 1 260px"><span class="muted">${t("logo")}</span><div class="row" style="align-items:center">${img(f.logo, "logo")}<label class="btn ghost upl">${t("upload")}<input type="file" accept="image/png,image/jpeg,image/webp" data-upload="logo" hidden></label></div></div>
+    </div>
+    <h3 style="margin-top:14px">${t("sponsors")}</h3>
+    ${(f.sponsors || []).map((x, i) => `<div class="row sprow" style="align-items:end">
+      <label>${t("spName")}<input data-sp="${i}" data-spf="name" value="${esc(x.name || "")}"></label>
+      <label>${t("spUrl")}<input data-sp="${i}" data-spf="url" value="${esc(x.url || "")}" inputmode="url"></label>
+      <div class="row" style="flex:0 0 auto;align-items:center">${img(x.logo, "sp" + i)}<label class="btn ghost upl">${t("upload")}<input type="file" accept="image/png,image/jpeg,image/webp" data-upload="sp" data-si="${i}" hidden></label>
+      <button class="x" type="button" data-delsp="${i}" aria-label="×">×</button></div></div>`).join("")}
+    <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-act="addSponsor">${t("addSponsor")}</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn" type="submit">${t("save")}</button></div>`;
+}
+function secsPanel(f) {
+  const S = A.secs && A.secs.tour === f.id ? A.secs : null;
+  if (!S) { loadSecs(f.id); return `<div class="card"><h3>${t("secs")}</h3><p class="muted">${t("loading")}</p></div>`; }
+  return `<div class="card"><h3>${t("secs")}</h3><p class="muted" style="margin:0 0 8px">${t("secsHelp")}</p>
+    ${S.msg ? `<div class="err" style="background:#e3f4e8;color:#0d4a22">${esc(S.msg)}</div>` : ""}
+    ${S.list.length ? S.list.map(x => `<div class="row" style="align-items:center;border-bottom:1px solid var(--line);padding:6px 0"><span style="flex:1">${esc(x.email)}</span><button class="btn ghost" type="button" data-rmsec="${esc(x.email)}" style="color:var(--red)">${t("secRemove")}</button></div>`).join("") : `<p class="muted">${t("secNone")}</p>`}
+    <form id="secForm" class="row" style="margin-top:10px;align-items:end">
+      <label>${t("secEmail")}<input type="email" name="email" required autocomplete="off"></label>
+      <label>${t("secPw")}<input type="text" name="password" minlength="8" autocomplete="new-password"></label>
+      <button class="btn" type="submit">${t("secAdd")}</button></form></div>`;
+}
+async function secsCall(body) {
+  const r = await sb.functions.invoke("secretaries", { body });
+  if (r.error) { let m = r.error.message; try { const j = await r.error.context.json(); m = j.error || m; } catch (e) {} throw new Error(m); }
+  return r.data;
+}
+async function loadSecs(tour) {
+  try { const r = await secsCall({ action: "list", tournament: +tour }); A.secs = { tour, list: r.list || [], msg: "" }; }
+  catch (e) { A.secs = { tour, list: [], msg: "" }; A.err = errText(e.message); }
+  render();
+}
+// image upload into the public "brand" bucket, folder = tournament id
+async function uploadImg(file, tour) {
+  if (!file || file.size > 1048576 || !/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error(t("uploadErr"));
+  const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  const path = `${tour}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+  const r = await sb.storage.from("brand").upload(path, file, { contentType: file.type, upsert: false });
+  if (r.error) throw new Error(t("uploadErr") + " " + r.error.message);
+  return sb.storage.from("brand").getPublicUrl(path).data.publicUrl;
+}
 function vGames() {
   const f = A.form || {};
   const league = f.league || A.filter || (A.leagues[0] && A.leagues[0].id);
@@ -232,6 +298,8 @@ function vGames() {
       <label>${t("home")}<select name="home">${opts(tl, f.home)}</select></label>
       <label>${t("away")}<select name="away">${opts(tl, f.away || (tl[1] && tl[1].id))}</select></label>
       <label>${t("periodLen")}<select name="periodLength">${[20, 15, 12, 10].map(n => `<option${+f.periodLength === n ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+      ${(() => { const cur = f.stage || ""; const o = [["", t("stageNone")]]; ["R16:8", "QF:4", "SF:2", "F:1", "3P:1"].forEach(x => { const [k, n] = x.split(":"); for (let i = 1; i <= +n; i++) o.push([k + ":" + i, t("st" + k) + (+n > 1 ? " " + i : "")]); }); return `<label>${t("stage")}<select name="stage">${o.map(([v, l]) => `<option value="${v}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`; })()}
+      <label style="flex:2 1 260px">${t("officials")}<input name="officials" value="${esc(f.officials || "")}" placeholder="${esc(t("officialsPh"))}"></label>
       <button class="btn" type="submit">${f.id ? t("save") : t("create")}</button>`}
       ${f.id ? `<button class="btn ghost" type="button" data-act="cancelForm">${t("cancel")}</button>` : ""}
     </form>
@@ -239,13 +307,13 @@ function vGames() {
   <div class="row" style="margin-bottom:10px"><label style="flex:0 1 320px">${t("league")}<select data-gfilter><option value="">${t("allLeagues")}</option>${leagueOpts(A.filter)}</select></label></div>
   <div class="card list">${games.length ? games.map(g => { const s = score(g); return `<button class="item" type="button" data-open="${esc(g.id)}">
       <span class="muted">${esc(g.date)}<br>${esc(g.time)}</span>
-      <span><b>${esc(team(g.home).name)} – ${esc(team(g.away).name)}</b><br><span class="muted">${esc(leagueName(g.league))}${g.venue ? " · " + esc(g.venue) : ""}</span></span>
+      <span><b>${esc(team(g.home).name)} – ${esc(team(g.away).name)}</b><br><span class="muted">${esc(leagueName(g.league))}${g.stage ? " · " + esc(stageLabel(g.stage)) : ""}${g.venue ? " · " + esc(g.venue) : ""}</span></span>
       <span>${g.status ? `<b>${s.home}:${s.away}</b> ` : ""}${statusChip(g)}</span></button>`; }).join("") : `<p class="muted">${t("noGames")}</p>`}</div>`;
 }
 
 function vTeams() {
   const tm = A.editTeam;
-  const tourOpts = sel => `<option value="">${esc(t("noTournament"))}</option>` + tours().map(tr => `<option value="${esc(tr.id)}"${String(tr.id) === String(sel) ? " selected" : ""}>${esc(tourName(tr))}</option>`).join("");
+  const tourOpts = sel => (A.role.admin ? `<option value="">${esc(t("noTournament"))}</option>` : "") + tours().map(tr => `<option value="${esc(tr.id)}"${String(tr.id) === String(sel) ? " selected" : ""}>${esc(tourName(tr))}</option>`).join("");
   if (tm) {
     const posSel = (p, i) => { const cur = /^[GD]$/.test(p.pos || "") ? p.pos : "F"; return `<select data-pi="${i}" data-pf="pos" aria-label="${esc(t("pos"))}">${["G", "D", "F"].map(v => `<option value="${v}"${cur === v ? " selected" : ""}>${v} · ${esc(t("pos" + v))}</option>`).join("")}</select>`; };
     const lineSel = (p, i) => `<select data-pi="${i}" data-pf="line" aria-label="${esc(t("line"))}"><option value="0">—</option>${[1, 2, 3, 4].map(n => `<option value="${n}"${+p.line === n ? " selected" : ""}>${n}</option>`).join("")}</select>`;
@@ -258,7 +326,8 @@ function vTeams() {
     return `<h2>${tm.id ? t("team") : t("newTeam")}</h2><form id="teamForm" class="card"><div class="row">
       <label>${t("teamName")}<input name="name" data-tf="name" required value="${esc(tm.name || "")}"></label>
       <label>${t("tournament")}<select name="tournament" data-tf="tournament">${tourOpts(tm.tournament)}</select></label>
-      <label>${t("coach")}<input name="coach" data-tf="coach" value="${esc(tm.coach || "")}" placeholder="${esc(t("coachPh"))}"></label></div>
+      <label>${t("coach")}<input name="coach" data-tf="coach" value="${esc(tm.coach || "")}" placeholder="${esc(t("coachPh"))}"></label>
+      <label style="flex:0 0 120px">${t("group")}<input name="grp" data-tf="grp" maxlength="3" value="${esc(tm.grp || "")}" placeholder="${esc(t("groupPh"))}"></label></div>
       <h3 style="margin-top:16px">${t("rosterT")} <span class="muted">(${(tm.players || []).length})</span></h3>
       <div class="roster"><table><thead><tr><th>${t("nr")}</th><th>${t("first")}</th><th>${t("last")}</th><th>${t("pos")}</th><th>${t("line")}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-act="addPlayer">${t("addPlayer")}</button><button class="btn ghost" type="button" data-act="togglePaste">${t("pasteList")}</button></div>
@@ -271,7 +340,7 @@ function vTeams() {
   return `<h2>${t("teams")}</h2><div class="row" style="margin-bottom:12px;align-items:end">
       <label style="flex:0 1 320px">${t("tournament")}<select data-tfilter><option value="">${t("allLeagues")}</option><option value="-"${A.filter === "-" ? " selected" : ""}>${esc(t("noTournament"))}</option>${tours().map(tr => `<option value="${esc(tr.id)}"${String(tr.id) === String(A.filter) ? " selected" : ""}>${esc(tourName(tr))}</option>`).join("")}</select></label>
       <button class="btn" type="button" data-act="newTeam">${t("addTeam")}</button></div>
-    <div class="card list">${list.map(x => `<button class="item" type="button" data-team="${esc(x.id)}"><span></span><span><b>${esc(x.name)}</b><br><span class="muted">${x.players.length} ${t("players")}${x.tournament && isTour(x.tournament) ? " · " + esc(leagueName(x.tournament)) : ""}</span></span><span>›</span></button>`).join("") || `<p class="muted">${t("noTeams")}</p>`}</div>`;
+    <div class="card list">${list.map(x => `<button class="item" type="button" data-team="${esc(x.id)}"><span></span><span><b>${esc(x.name)}</b><br><span class="muted">${x.players.length} ${t("players")}${x.grp ? " · " + t("group") + " " + esc(x.grp) : ""}${x.tournament && isTour(x.tournament) ? " · " + esc(leagueName(x.tournament)) : ""}</span></span><span>›</span></button>`).join("") || `<p class="muted">${t("noTeams")}</p>`}</div>`;
 }
 
 // starting goalie: chosen one, or the only goalie in the lineup
@@ -332,6 +401,7 @@ function vGame() {
   return `<div class="row" style="margin-bottom:10px"><button class="btn ghost" type="button" data-view="games">${t("allGames")}</button>
       <button class="btn ghost" type="button" data-act="editGame">${t("edit")}</button>
       <a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="../#l${esc(g.league)}-schedule" target="_blank">${t("onSite")}</a>
+      <a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="../print.html#g${esc(g.league)}-${encodeURIComponent(g.id)}" target="_blank">${t("pdf")}</a>
       <button class="btn ghost" type="button" data-act="deleteGame" style="margin-left:auto;color:var(--red)">${t("deleteGame")}</button></div>
     <div class="board"><div class="muted" style="color:#9fb3c8">${esc(leagueName(g.league))} · ${esc(g.date)} ${esc(g.time)}${g.venue ? " · " + esc(g.venue) : ""}</div>
       <div class="sc"><div class="tm" style="text-align:right">${esc(h.name)}</div><div class="big">${s.home}:${s.away}</div><div class="tm" style="text-align:left">${esc(a.name)}</div></div>
@@ -365,6 +435,7 @@ function vGen() {
     <h3>${t("genTeams")}</h3>
     ${teams.length < 2 ? `<p class="muted">${t("needTeams")}</p>` : `<div class="ck">${teams.map(x => `<label><input type="checkbox" name="team" value="${esc(x.id)}"${v.teams.includes(x.id) ? " checked" : ""}>${esc(x.name)}</label>`).join("")}</div>`}
     <div class="row" style="margin-top:12px">
+      ${teams.some(x => x.grp) ? `<label style="flex:0 0 auto;flex-direction:row;display:flex;gap:8px;align-items:center"><input type="checkbox" name="byGroup" style="width:20px"${v.byGroup !== false ? " checked" : ""}>${t("byGroup")}</label>` : ""}
       <label>${t("genCycles")}<select name="cycles"><option value="1"${+v.cycles === 1 ? " selected" : ""}>${t("genCycle1")}</option><option value="2"${+v.cycles === 2 ? " selected" : ""}>${t("genCycle2")}</option></select></label>
       <label>${t("genStart")}<input type="date" name="start" required value="${esc(v.start)}"></label>
       <label>${t("genEnd")}<input type="date" name="end" value="${esc(v.end)}"></label>
@@ -388,9 +459,98 @@ function vGen() {
     ${pv.unplaced ? `<p class="err">${t("genUnplaced")} ${pv.unplaced}</p>` : ""}
     <div class="roster"><table><thead><tr><th>${t("date")}</th><th>${t("time")}</th><th>${t("venue")}</th><th>${t("home")}</th><th>${t("away")}</th></tr></thead><tbody>
     ${pv.games.map(g => `<tr><td>${esc(g.date)}</td><td>${esc(g.time)}</td><td>${esc(g.venue)}</td><td>${esc(team(g.home).name)}</td><td>${esc(team(g.away).name)}</td></tr>`).join("")}</tbody></table></div>
-    ${pv.games.length ? `<div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="genSave">${t("genSave")}</button></div>` : ""}</div>` : ""}`;
+    ${pv.games.length ? `<div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="genSave">${t("genSave")}</button></div>` : ""}</div>` : ""}
+  ${poCard(G)}`;
 }
 
+/* ---------- playoffs: seeded bracket from the standings, next round from the winners ---------- */
+const PO = ["R16", "QF", "SF", "F"];
+const stageLabel = st => { const [k, n] = String(st || "").split(":"); return t("st" + k) + (n && k !== "F" && k !== "3P" ? " " + n : ""); };
+const winnerOf = g => { if (!g || g.status !== 4) return null; const s = score(g); return s.home > s.away ? g.home : s.away > s.home ? g.away : null; };
+const loserOf = g => { const w = winnerOf(g); return w ? (w === g.home ? g.away : g.home) : null; };
+// standings of the regular / group games: [[group, [teamId…]]…]
+function poTable(tour) {
+  const tab = {};
+  allTeams().filter(x => String(x.tournament) === String(tour)).forEach(x => { tab[x.id] = { id: x.id, grp: x.grp || "", p: 0, gd: 0, gf: 0 }; });
+  Object.values(A.doc.games).filter(g => String(g.league) === String(tour) && g.status === 4 && !g.stage).forEach(g => {
+    const s = score(g), ot = g.events.some(e => e.type === "goal" && e.period === 4) || g.period === 4;
+    [[g.home, s.home, s.away], [g.away, s.away, s.home]].forEach(([id, f, a]) => { const x = tab[id]; if (!x) return; x.gf += f; x.gd += f - a; x.p += f > a ? 2 : (f < a && ot ? 1 : 0); });
+  });
+  const by = {}; Object.values(tab).forEach(x => (by[x.grp] = by[x.grp] || []).push(x));
+  return Object.keys(by).sort().map(k => [k, by[k].sort((a, b) => b.p - a.p || b.gd - a.gd || b.gf - a.gf).map(x => x.id)]);
+}
+const SEED = { 2: [1, 2], 4: [1, 4, 2, 3], 8: [1, 8, 4, 5, 2, 7, 3, 6], 16: [1, 16, 8, 9, 4, 13, 5, 12, 2, 15, 7, 10, 3, 14, 6, 11] };
+function poPairs(tour, n) {
+  const tb = poTable(tour);
+  const seeds = []; // groups interleaved by place: A1, B1, A2, B2 … gives crossed pairs
+  for (let r = 0; seeds.length < n && tb.some(([, l]) => l[r]); r++) tb.forEach(([, l]) => { if (l[r] && seeds.length < n) seeds.push(l[r]); });
+  if (seeds.length < n) return null;
+  const order = SEED[n], st = { 2: "F", 4: "SF", 8: "QF", 16: "R16" }[n], out = [];
+  for (let i = 0; i < n / 2; i++) out.push({ stage: st + ":" + (i + 1), home: seeds[order[2 * i] - 1], away: seeds[order[2 * i + 1] - 1] });
+  return out;
+}
+function poState(tour) {
+  const po = Object.values(A.doc.games).filter(g => String(g.league) === String(tour) && g.stage);
+  if (!po.length) return { started: false };
+  const cur = PO.slice().reverse().find(k => po.some(g => g.stage.startsWith(k + ":")));
+  const games = po.filter(g => g.stage.startsWith(cur + ":"));
+  const slot = s => +s.split(":")[1];
+  const last = n => { const l = games.filter(g => slot(g.stage) === n).sort((a, b) => dsort(a).localeCompare(dsort(b))); return l[l.length - 1]; };
+  const nSlots = Math.max(...games.map(g => slot(g.stage)));
+  const done = Array.from({ length: nSlots }, (_, i) => winnerOf(last(i + 1))).every(Boolean);
+  if (cur === "F") return { started: true, cur, done, final: true };
+  const next = PO[PO.indexOf(cur) + 1], pairs = [];
+  if (done) {
+    for (let i = 1; i <= nSlots / 2; i++) pairs.push({ stage: next + ":" + i, home: winnerOf(last(2 * i - 1)), away: winnerOf(last(2 * i)) });
+    if (cur === "SF") pairs.push({ stage: "3P:1", home: loserOf(last(1)), away: loserOf(last(2)) });
+  }
+  return { started: true, cur, done, pairs };
+}
+function poCard(G) {
+  const tour = G.tour, teams = allTeams().filter(x => String(x.tournament) === String(tour));
+  const P = G.po || { n: [16, 8, 4, 2].find(k => k <= teams.length) || 2, date: todayIso(), first: "12:00", slot: 90, rinks: (G.form && G.form.rinks) || "" };
+  const st = poState(tour);
+  let body = "";
+  if (st.started && st.final && st.done) body = `<p class="muted">${t("poDone")}</p>`;
+  else if (st.started && !st.done) body = `<p class="muted">${t("poExists")} ${esc(t("st" + st.cur))}. ${t("poNotDone")}</p>`;
+  const fields = `<div class="row" style="margin-top:8px">
+      ${st.started ? "" : `<label>${t("poTeams")}<select name="n">${[2, 4, 8, 16].filter(k => k <= teams.length).map(k => `<option${+P.n === k ? " selected" : ""}>${k}</option>`).join("")}</select></label>`}
+      <label>${t("poDate")}<input type="date" name="date" required value="${esc(P.date)}"></label>
+      <label>${t("genFirst")}<input type="time" name="first" required value="${esc(P.first)}"></label>
+      <label>${t("genSlot")}<input type="number" name="slot" min="30" max="240" step="5" required value="${esc(P.slot)}"></label>
+      <label style="flex:2 1 220px">${t("genRinks")}<input name="rinks" required value="${esc(P.rinks)}" placeholder="${esc(t("genRinksPh"))}"></label></div>`;
+  const pv = G.poPreview;
+  return `<form id="poForm" class="card"><h3>${t("poTitle")}</h3>${st.started ? "" : `<p class="muted" style="margin:0">${t("poSeed")}</p>`}${body}
+    ${(!st.started || (st.done && !st.final)) ? fields + `<div class="row" style="margin-top:12px"><button class="btn" type="submit">${st.started ? t("poNext") : t("poMake")}</button></div>` : ""}
+    ${pv ? `<div class="roster" style="margin-top:12px"><table><thead><tr><th>${t("stage")}</th><th>${t("date")}</th><th>${t("time")}</th><th>${t("venue")}</th><th>${t("home")}</th><th>${t("away")}</th></tr></thead><tbody>
+      ${pv.map(g => `<tr><td>${esc(stageLabel(g.stage))}</td><td>${esc(g.date)}</td><td>${esc(g.time)}</td><td>${esc(g.venue)}</td><td>${esc(team(g.home).name)}</td><td>${esc(team(g.away).name)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="poSave">${t("poSave")}</button></div>` : ""}</form>`;
+}
+function poPreview(form) {
+  const fd = new FormData(form), G = A.gen;
+  const P = G.po = { n: +fd.get("n") || (G.po && G.po.n) || 4, date: fd.get("date"), first: fd.get("first"), slot: +fd.get("slot") || 90, rinks: String(fd.get("rinks") || "") };
+  A.err = ""; G.poPreview = null;
+  const st = poState(G.tour);
+  const pairs = st.started ? (st.done && !st.final ? st.pairs : null) : poPairs(G.tour, P.n);
+  if (!pairs || !pairs.length) { A.err = st.started ? t("poNotDone") : t("poNeed"); return render(); }
+  const rinks = P.rinks.split(",").map(x => x.trim()).filter(Boolean); if (!rinks.length) { A.err = t("genNoSlots"); return render(); }
+  const [h0, m0] = String(P.first).split(":").map(Number);
+  // bronze game before the final; games share the time slots across the rinks
+  const ordered = pairs.slice().sort((a, b) => (a.stage.startsWith("3P") ? -1 : 0) - (b.stage.startsWith("3P") ? -1 : 0));
+  G.poPreview = ordered.map((p, i) => { const m = h0 * 60 + m0 + Math.floor(i / rinks.length) * P.slot; return Object.assign({ date: isoToEt(P.date), time: String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"), venue: rinks[i % rinks.length] }, p); });
+  render();
+}
+async function poSave() {
+  const G = A.gen;
+  try {
+    const pl = (G.form && G.form.periodLength) || 20;
+    const rows = G.poPreview.map(g => ({ id: rid("m-"), league: +G.tour, date: g.date, time: g.time, venue: g.venue, home: g.home, away: g.away, stage: g.stage, period_length: pl,
+      status: 0, period: 1, shots: { home: 0, away: 0 }, lineup: {}, events: [], updated_at: new Date().toISOString() }));
+    chk(await sb.from("games").insert(rows));
+    await load(); G.poPreview = null; G.msg = t("poSaved") + " (" + rows.length + ")";
+  } catch (e) { A.err = errText(e.message); }
+  render();
+}
 function roundRobin(ids, cycles) {
   const arr = ids.slice(); if (arr.length % 2) arr.push(null);
   const n = arr.length, rounds = [];
@@ -412,14 +572,20 @@ function roundRobin(ids, cycles) {
 function genPreview(form) {
   const fd = new FormData(form);
   const v = { teams: fd.getAll("team"), cycles: +fd.get("cycles"), start: fd.get("start"), end: fd.get("end"), days: fd.getAll("day").map(Number), first: fd.get("first"), last: fd.get("last"),
-    slot: +fd.get("slot"), rinks: String(fd.get("rinks")), maxDay: +fd.get("maxDay"), periodLength: +fd.get("periodLength") };
+    slot: +fd.get("slot"), rinks: String(fd.get("rinks")), maxDay: +fd.get("maxDay"), periodLength: +fd.get("periodLength"), byGroup: !!fd.get("byGroup") };
   A.gen.form = v; A.gen.msg = ""; A.gen.preview = null; A.err = "";
   const rinks = v.rinks.split(",").map(x => x.trim()).filter(Boolean);
   const toMin = x => { const [h, m] = String(x).split(":").map(Number); return h * 60 + m; };
   const times = []; for (let m = toMin(v.first); m <= toMin(v.last); m += Math.max(15, v.slot)) times.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"));
   if (v.teams.length < 2) { A.err = t("genNeed2"); return render(); }
   if (!rinks.length || !times.length || !v.days.length) { A.err = t("genNoSlots"); return render(); }
-  const rounds = roundRobin(v.teams, v.cycles);
+  let rounds;
+  const grpOf = id => (team(id).grp || "");
+  const grps = [...new Set(v.teams.map(grpOf))];
+  if (v.byGroup && grps.length > 1) { // each group plays inside itself; rounds of all groups run side by side
+    const per = grps.map(gr => roundRobin(v.teams.filter(id => grpOf(id) === gr), v.cycles));
+    rounds = []; for (let i = 0; i < Math.max(...per.map(p => p.length)); i++) rounds.push(per.flatMap(p => p[i] || []));
+  } else rounds = roundRobin(v.teams, v.cycles);
   const start = new Date(v.start + "T12:00:00"), end = v.end ? new Date(v.end + "T12:00:00") : null;
   const busy = {}, perDay = {}, used = {}, out = [];
   let unplaced = 0;
@@ -489,13 +655,18 @@ document.addEventListener("click", async e => {
   }
   if (d.tgen) { A.view = "gen"; A.gen = { tour: d.tgen, preview: null, msg: "" }; render(); window.scrollTo(0, 0); return; }
   if (d.act === "genSave") { await genSave(); return; }
+  if (d.act === "poSave") { await poSave(); return; }
+  if (d.act === "addSponsor") { (A.editTour.sponsors = A.editTour.sponsors || []).push({ name: "", url: "", logo: "" }); render(); return; }
+  if (d.delsp != null) { A.editTour.sponsors.splice(+d.delsp, 1); render(); return; }
+  if (d.rmimg) { if (d.rmimg === "logo") A.editTour.logo = ""; else A.editTour.sponsors[+d.rmimg.slice(2)].logo = ""; render(); return; }
+  if (d.rmsec) { if (confirm(t("confirmSecRemove"))) { try { await secsCall({ action: "remove", tournament: +A.editTour.id, email: d.rmsec }); A.secs = null; } catch (x) { A.err = errText(x.message); render(); } render(); } return; }
   if (d.act === "logout") { await sb.auth.signOut(); A.user = null; render(); return; }
   if (d.alang) { lang = d.alang; try { localStorage.setItem("eh-admin-lang", lang); } catch (x) {} render(); }
   else if (d.view) { A.view = d.view; A.form = null; A.editTeam = null; A.editTour = null; A.err = ""; if (d.view !== "game") A.filter = ""; render(); }
   else if (d.open) { A.view = "game"; A.game = d.open; A.form = null; render(); }
   else if (d.tteams) { A.view = "teams"; A.filter = d.tteams; A.editTeam = null; render(); }
   else if (d.tgames) { A.view = "games"; A.filter = d.tgames; A.form = null; render(); }
-  else if (d.tedit) { A.editTour = Object.assign({}, A.doc.tournaments[d.tedit]); render(); window.scrollTo(0, 0); }
+  else if (d.tedit) { A.editTour = JSON.parse(JSON.stringify(A.doc.tournaments[d.tedit])); A.secs = null; render(); window.scrollTo(0, 0); }
   else if (d.act === "cancelTour") { A.editTour = null; render(); }
   else if (d.act === "deleteTour") { if (confirm(t("confirmDelTour")) && await op({ op: "deleteTournament", id: A.editTour.id })) { A.editTour = null; render(); } }
   else if (d.team) { A.editTeam = JSON.parse(JSON.stringify(team(d.team))); render(); }
@@ -517,6 +688,9 @@ document.addEventListener("input", e => {
   const el = e.target;
   if (el.dataset.pi != null && A.editTeam) { const p = A.editTeam.players[+el.dataset.pi]; if (p) p[el.dataset.pf] = el.dataset.pf === "line" ? +el.value : el.value; }
   else if (el.dataset.tf && A.editTeam) A.editTeam[el.dataset.tf] = el.value;
+  else if (el.dataset.sp != null && A.editTour) A.editTour.sponsors[+el.dataset.sp][el.dataset.spf] = el.value;
+  else if (el.dataset.tc && A.editTour) A.editTour.color = el.value;
+  else if (el.closest && el.closest("#tourForm") && A.editTour && (el.name === "et" || el.name === "en")) A.editTour[el.name] = el.value;
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.dataset && e.target.dataset.pi != null && e.target.tagName === "INPUT") { e.preventDefault(); addPlayer(); }
@@ -531,6 +705,12 @@ function addPlayer() {
 document.addEventListener("change", e => {
   const box = e.target.closest("[data-lineup]");
   if (box) return op({ op: "lineup", id: A.game, side: box.dataset.lineup, players: [...box.querySelectorAll("input:checked")].map(i => i.value) });
+  if (e.target.matches("[data-upload]") && A.editTour) {
+    const el = e.target, file = el.files && el.files[0];
+    uploadImg(file, A.editTour.id).then(url => { if (el.dataset.upload === "logo") A.editTour.logo = url; else A.editTour.sponsors[+el.dataset.si].logo = url; A.err = ""; render(); })
+      .catch(x => { A.err = x.message; render(); });
+    return;
+  }
   if (e.target.matches("[data-goalie]")) return op({ op: "goalie", id: A.game, side: e.target.dataset.goalie, player: e.target.value });
   if (e.target.matches("[data-gleague]")) { A.form = Object.assign({}, A.form || {}, { league: e.target.value, home: "", away: "" }); render(); }
   if (e.target.matches("[data-gfilter],[data-tfilter]")) { A.filter = e.target.value; render(); }
@@ -544,13 +724,18 @@ document.addEventListener("submit", async e => {
     if (r.error) { A.err = t("wrongLogin"); render(); return; }
     return start();
   } else if (e.target.id === "tourForm") {
-    if (await op({ op: "saveTournament", tournament: { id: A.editTour ? A.editTour.id : "", et: f.et, en: f.en } })) { A.editTour = null; render(); }
+    if (await op({ op: "saveTournament", tournament: Object.assign({}, A.editTour || {}, { id: A.editTour ? A.editTour.id : "", et: f.et, en: f.en }) })) { A.editTour = null; render(); }
+  } else if (e.target.id === "secForm") {
+    try { const r = await secsCall({ action: "add", tournament: +A.editTour.id, email: f.email, password: f.password || "" }); A.secs = null; await loadSecs(A.editTour.id); A.secs.msg = r.created ? t("secCreated") : t("secAdded"); A.err = ""; } catch (x) { A.err = errText(x.message); }
+    render();
+  } else if (e.target.id === "poForm") {
+    poPreview(e.target);
   } else if (e.target.id === "gameForm") {
-    const ok = await op({ op: "saveGame", game: { id: (A.form && A.form.id) || "", league: f.league, date: isoToEt(f.date), time: f.time, venue: f.venue, home: f.home, away: f.away, periodLength: f.periodLength } });
+    const ok = await op({ op: "saveGame", game: { id: (A.form && A.form.id) || "", league: f.league, date: isoToEt(f.date), time: f.time, venue: f.venue, home: f.home, away: f.away, periodLength: f.periodLength, stage: f.stage, officials: f.officials } });
     if (ok) { A.form = null; render(); }
   } else if (e.target.id === "teamForm") {
     const players = (A.editTeam.players || []).filter(p => String(p.first || "").trim() || String(p.last || "").trim());
-    if (await op({ op: "saveTeam", team: { id: A.editTeam.id || "", name: f.name, tournament: f.tournament || "", coach: f.coach, players } })) { A.editTeam = null; A.paste = false; render(); }
+    if (await op({ op: "saveTeam", team: { id: A.editTeam.id || "", name: f.name, tournament: f.tournament || "", coach: f.coach, grp: f.grp, players } })) { A.editTeam = null; A.paste = false; render(); }
   } else if (e.target.id === "genForm") {
     genPreview(e.target);
   } else if (e.target.id === "evForm") {

@@ -76,7 +76,7 @@ function row(g) {
     homeTeamScore: g.status > 0 ? hs : null, awayTeamScore: g.status > 0 ? as : null, gameStatus: g.status,
     isOvertime: ot, isShootOut: false, periodResults1: per[0].join(":"), periodResults2: per[1].join(":"), periodResults3: per[2].join(":"), periodResultsOT: ot ? per[3].join(":") : "",
     liveTime: live ? Math.max(last, (g.period - 1) * plen + 1) : 0, liveTimeGamePhase: live ? "P" + g.period : null,
-    labels: live ? ["LIVE"] : g.status === 4 ? ["FINISHED"] : [], manual: true };
+    labels: live ? ["LIVE"] : g.status === 4 ? ["FINISHED"] : [], manual: true, stage: g.stage || "", officials: g.officials || "" };
 }
 /* ---------- goalies: who was in net, shots and goals against each ---------- */
 // starter = chosen in the console (or the only goalie); "goalie" events change it ("" = net empty)
@@ -139,9 +139,9 @@ const gamesIn = div => Object.values(M.games).filter(g => +g.league === +div);
 function standings(div) {
   const P = Object.assign({ win: 2, otWin: 2, otLoss: 1, loss: 0 }, C.points || {});
   const tab = {};
-  const T = id => (tab[id] = tab[id] || { id, teamLongname: team(id).name, gamesPlayed: 0, gamesWon: 0, gamesWonInOt: 0, gamesLostInOt: 0, gamesLost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 });
+  const T = id => (tab[id] = tab[id] || { id, teamLongname: team(id).name, group: team(id).grp || "", gamesPlayed: 0, gamesWon: 0, gamesWonInOt: 0, gamesLostInOt: 0, gamesLost: 0, goalsFor: 0, goalsAgainst: 0, points: 0 });
   Object.values(M.teams).filter(t => +t.tournament === +div).forEach(t => T(t.id));
-  gamesIn(div).filter(g => g.status === 4).forEach(g => {
+  gamesIn(div).filter(g => g.status === 4 && !g.stage).forEach(g => {
     const r = row(g);
     [[g.home, r.homeTeamScore, r.awayTeamScore], [g.away, r.awayTeamScore, r.homeTeamScore]].forEach(([id, f, ag]) => {
       const t = T(id); t.gamesPlayed++; t.goalsFor += f; t.goalsAgainst += ag;
@@ -150,7 +150,9 @@ function standings(div) {
     });
   });
   const list = Object.values(tab).sort((x, y) => (y.points - x.points) || ((y.goalsFor - y.goalsAgainst) - (x.goalsFor - x.goalsAgainst)) || (y.goalsFor - x.goalsFor));
-  list.forEach((t, i) => { t.tableRank = i + 1; t.goalDifference = t.goalsFor - t.goalsAgainst; });
+  const rank = {};
+  list.sort((x, y) => String(x.group).localeCompare(String(y.group))); // stable: keeps points order inside a group
+  list.forEach(t => { rank[t.group] = (rank[t.group] || 0) + 1; t.tableRank = rank[t.group]; t.goalDifference = t.goalsFor - t.goalsAgainst; });
   return ok({ rows: list });
 }
 function leaders(div, teamId) {
@@ -249,8 +251,28 @@ async function player(div, teamId, playerId) {
     team: (data && data.teamData && data.teamData.teamLongname) || (s && s.teamShortname) || (g && g.teamShortname) || "",
     skater: s || null, goalie: g && +g.gamesPlayed > 0 ? g : null });
 }
+/* ---------- search: teams and players of every league (rosters from team pages) ---------- */
+let SI = null;
+async function searchIndex() {
+  if (SI) return SI;
+  const teams = [], players = [];
+  const { data } = await sb.from("kv").select("key,team:payload->data->teamData,roster:payload->data->teamRoster").like("key", "GetTeamDetails-%");
+  (data || []).forEach(r => {
+    const m = /^GetTeamDetails-(\d+)-(.+)$/.exec(r.key); if (!m || !r.team) return;
+    const div = +m[1], tid = m[2], name = r.team.teamLongname || "";
+    teams.push({ div, id: tid, name });
+    (r.roster || []).forEach(p => players.push({ div, teamId: tid, team: name, id: p.id, nr: p.playerJerseyNr, first: p.playerFirstname, last: p.playerLastname, pos: p.position }));
+  });
+  Object.values(M.teams).filter(t => t.tournament != null).forEach(t => {
+    teams.push({ div: +t.tournament, id: t.id, name: t.name });
+    (t.players || []).forEach(p => players.push({ div: +t.tournament, teamId: t.id, team: t.name, id: p.id, nr: p.nr, first: p.first, last: p.last, pos: p.pos }));
+  });
+  SI = { teams, players };
+  setTimeout(() => { SI = null; }, 10 * 60 * 1000); // rosters change rarely; refresh every 10 min
+  return SI;
+}
 function leagues() {
-  return C.leagues.concat(M.tournaments.map(t => ({ id: +t.id, group: "cup", et: t.et, en: t.en || t.et, source: "manual" })));
+  return C.leagues.concat(M.tournaments.map(t => ({ id: +t.id, group: "cup", et: t.et, en: t.en || t.et, source: "manual", logo: t.logo || "", color: t.color || "", sponsors: Array.isArray(t.sponsors) ? t.sponsors : [] })));
 }
 
 async function init() {
@@ -266,5 +288,5 @@ async function init() {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { pollKv(); loadOwn().then(emit).catch(() => {}); } });
 }
 
-window.DATA = { init, api, leagues, player, onChange: f => listeners.push(f), client: sb, own: M };
+window.DATA = { init, api, leagues, player, searchIndex, onChange: f => listeners.push(f), client: sb, own: M };
 }

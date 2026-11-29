@@ -8,9 +8,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>try{var th=localStorage.getItem("eh-theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="description" content="Eesti hoki live: tulemused, tabelid, protokollid, koosseisud ja teavitused – kõik liigad täiskasvanutest U16-ni.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hokiweb">
+<meta property="og:title" content="Hokiweb – Eesti hoki live">
+<meta property="og:description" content="Tulemused, tabelid, protokollid ja teavitused – kõik Eesti liigad ühes kohas.">
+<meta property="og:image" content="https://kapponenmark-blip.github.io/hokiweb/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0072ce">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -24,6 +33,7 @@
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 26 L24 10 M24 10 l4 0 0 4" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="27" rx="5" ry="2.2" fill="currentColor"/></svg>
       <span data-i="brand">Hokiweb</span>
     </a>
+    <button type="button" class="theme-btn" id="searchBtn" aria-label="Otsing / Search"></button>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="Teema / Theme"></button>
     <div class="lang" role="group" aria-label="Keel / Language">
       <button type="button" data-lang="et">EST</button>
@@ -53,16 +63,23 @@
         <button role="tab" data-tab="table" data-i="tabTable">Tabel</button>
         <button role="tab" data-tab="schedule" data-i="tabSchedule">Ajakava</button>
         <button role="tab" data-tab="stats" data-i="tabStats">Statistika</button>
+        <button role="tab" data-tab="playoff" data-i="tabPlayoff" hidden>Play-off</button>
       </div>
       <div id="view" class="view"></div>
+      <div id="sponsorBar" class="sponsors" hidden></div>
     </div>
   </section>
 </main>
+
+<section class="band promo">
+  <div class="wrap promo-row"><p data-i="promo">Korraldad turniiri? Live-protokollid, koosseisud ja ajakava generaator Hokiwebis.</p><button type="button" class="admin-btn" id="promoBtn" data-i="promoBtn">Loe lähemalt</button></div>
+</section>
 
 <footer class="band foot">
   <div class="wrap foot-row">
     <p><span data-i="source">Andmed</span>: <a href="https://ehs.eestihoki.ee/">ehs.eestihoki.ee</a> · hockeydata.net. <span data-i="streams">Otseülekanded</span>: <a href="https://www.eestihoki.tv/">eestihoki.tv</a></p>
     <span class="foot-links"><a class="admin-btn install-btn" href="#app" id="installLink" data-i="install">Lisa telefoni</a>
+    <a href="#about" id="aboutLink" data-i="about">Hokiweb kohta</a>
     <a href="#privacy" id="privacyLink" data-i="privacy">Privaatsus ja andmed</a>
     <a class="admin-btn" href="admin/" data-i="admin">Sekretäri sisselogimine</a></span>
   </div>
@@ -76,8 +93,8 @@
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
-<script src="config.js?v=10"></script>
-<script src="data.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="config.js?v=14"></script>
+<script src="data.js?v=14"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
