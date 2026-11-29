@@ -15,6 +15,12 @@ const T = {
     goal: "Värav", penalty: "Karistus", shots: "Pealelöögid", lineupFor: "Mängu koosseis", of: "/", events: "Sündmused", noEvents: "Sündmusi veel pole.", confirmDelEv: "Kustutada sündmus?",
     periodF: "Kolmandik", timeInPeriod: "Aeg kolmandikus (mm:ss)", scorer: "Värava löönud", assist1: "Söödu 1", assist2: "Söödu 2", choose: "— vali —", strength: "Koosseis",
     eq: "Võrdsed koosseisud", pp: "Arvuline ülekaal", sh: "Arvuline vähemus", en: "Tühi värav", ps: "Karistusvise", player: "Mängija", offence: "Rikkumine", minutes: "Minutid", record: "Salvesta",
+    coach: "Peatreener", coachPh: "Ees- ja perekonnanimi", rosterT: "Koosseis", nr: "Nr", first: "Eesnimi", last: "Perekonnanimi", pos: "Pos.", line: "Viisik",
+    addPlayer: "+ Lisa mängija", pasteList: "Kleebi nimekiri", applyPaste: "Lisa nimekirjast", pasteHelp: "Üks mängija rea kohta: number; eesnimi; perekonnanimi; positsioon (G, D, F); viisik. Sobib ka kopeerimine Excelist.", posG: "Väravavaht", posD: "Kaitsja", posF: "Ründaja", delPlayer: "Eemalda mängija",
+    gen: "Ajakava generaator", genTitle: "Ajakava generaator", genTeams: "Meeskonnad", genCycles: "Ringe", genCycle1: "1 ring (igaüks igaühega)", genCycle2: "2 ringi (kodus ja võõrsil)", genStart: "Alguskuupäev", genEnd: "Lõppkuupäev (valikuline)", genDays: "Mängupäevad",
+    genFirst: "Esimese mängu algus", genLast: "Viimase mängu algus (hiljemalt)", genSlot: "Ühe mängu aeg koos pausiga, min", genRinks: "Väljakud (komaga eraldatud)", genRinksPh: "Tondiraba 1, Tondiraba 2", genMaxDay: "Mänge meeskonnale päevas", genPreview: "Näita eelvaadet", genSave: "Salvesta kõik mängud",
+    genNeed2: "Vali vähemalt kaks meeskonda.", genNoSlots: "Valitud päevadel ja kellaaegadel pole ühtegi vaba aega.", genUnplaced: "Kõik mängud ei mahtunud lõppkuupäevaks:", genGames: "mängu", genSaved: "Mängud salvestatud.", genExisting: "Turniiril on juba mänge – uued lisatakse olemasolevatele.",
+    wd: ["E", "T", "K", "N", "R", "L", "P"],
     signIn: "Logi sisse", email: "E-post", password: "Parool", wrongLogin: "Vale e-post või parool.", notAdmin: "Sellel kasutajal pole sekretäri õigusi.",
     err: { teamInUse: "Meeskond osaleb mängudes – kustuta enne mängud.", bothTeams: "Vali kaks erinevat meeskonda.", badTime: "Vale aeg (mm:ss).", noScorer: "Vali värava löönud mängija.", gameNotFound: "Mängu ei leitud.", name: "Sisesta nimi.", unknownOp: "Tundmatu toiming.", badSide: "Vale pool." } },
   en: { secretary: "Secretary", tournaments: "Tournaments", games: "Games", teams: "Teams", site: "Site", logout: "Log out", loading: "Loading…",
@@ -31,6 +37,12 @@ const T = {
     goal: "Goal", penalty: "Penalty", shots: "Shots", lineupFor: "Game lineup", of: "of", events: "Events", noEvents: "No events yet.", confirmDelEv: "Delete the event?",
     periodF: "Period", timeInPeriod: "Time in period (mm:ss)", scorer: "Scorer", assist1: "Assist 1", assist2: "Assist 2", choose: "— choose —", strength: "Strength",
     eq: "Even strength", pp: "Power play", sh: "Short-handed", en: "Empty net", ps: "Penalty shot", player: "Player", offence: "Offence", minutes: "Minutes", record: "Record",
+    coach: "Head coach", coachPh: "First and last name", rosterT: "Roster", nr: "No.", first: "First name", last: "Last name", pos: "Pos.", line: "Line",
+    addPlayer: "+ Add player", pasteList: "Paste a list", applyPaste: "Add from list", pasteHelp: "One player per line: number; first name; last name; position (G, D, F); line. Copying from Excel works too.", posG: "Goalie", posD: "Defence", posF: "Forward", delPlayer: "Remove player",
+    gen: "Schedule generator", genTitle: "Schedule generator", genTeams: "Teams", genCycles: "Rounds", genCycle1: "1 round (everyone plays everyone)", genCycle2: "2 rounds (home and away)", genStart: "Start date", genEnd: "End date (optional)", genDays: "Game days",
+    genFirst: "First game starts", genLast: "Last game starts (latest)", genSlot: "Time per game incl. break, min", genRinks: "Rinks (comma separated)", genRinksPh: "Tondiraba 1, Tondiraba 2", genMaxDay: "Games per team per day", genPreview: "Show preview", genSave: "Save all games",
+    genNeed2: "Choose at least two teams.", genNoSlots: "There are no free time slots on the chosen days and times.", genUnplaced: "Not all games fit before the end date:", genGames: "games", genSaved: "Games saved.", genExisting: "The tournament already has games – new ones are added to them.",
+    wd: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
     signIn: "Sign in", email: "E-mail", password: "Password", wrongLogin: "Wrong e-mail or password.", notAdmin: "This user has no secretary rights.",
     err: { teamInUse: "The team plays in games – delete the games first.", bothTeams: "Choose two different teams.", badTime: "Wrong time (mm:ss).", noScorer: "Choose the scorer.", gameNotFound: "Game not found.", name: "Enter a name.", unknownOp: "Unknown operation.", badSide: "Wrong side." } }
 };
@@ -62,7 +74,7 @@ async function load() {
   const tours = chk(t), teams = chk(tm), games = chk(g);
   A.doc = {
     tournaments: Object.fromEntries(tours.map(x => [String(x.id), { id: String(x.id), et: x.et, en: x.en || "", created: Date.parse(x.created_at) }])),
-    teams: Object.fromEntries(teams.map(x => [x.id, { id: x.id, name: x.name, tournament: x.tournament == null ? "" : String(x.tournament), players: x.players || [] }])),
+    teams: Object.fromEntries(teams.map(x => [x.id, { id: x.id, name: x.name, tournament: x.tournament == null ? "" : String(x.tournament), coach: x.coach || "", players: x.players || [] }])),
     games: Object.fromEntries(games.map(x => [x.id, { id: x.id, league: x.league, date: x.date, time: x.time, venue: x.venue || "", home: x.home, away: x.away, periodLength: x.period_length, status: x.status, period: x.period, shots: x.shots || { home: 0, away: 0 }, lineup: x.lineup || {}, events: x.events || [] }]))
   };
   A.leagues = C.leagues.concat(tours.map(x => ({ id: x.id, et: x.et, en: x.en || x.et })));
@@ -90,7 +102,7 @@ async function runOp(o) {
       const tm = o.team;
       const players = (tm.players || []).map(p => ({ id: p.id || rid("p-"), nr: String(p.nr || "").slice(0, 3), first: String(p.first || "").slice(0, 40), last: String(p.last || "").slice(0, 40), pos: String(p.pos || "F").toUpperCase().slice(0, 2), line: +p.line || 0 }));
       const tour = tm.tournament && D.tournaments[tm.tournament] ? +tm.tournament : null;
-      chk(await sb.from("teams").upsert({ id: tm.id || rid("t-"), name: String(tm.name || "").trim().slice(0, 60), tournament: tour, players }));
+      chk(await sb.from("teams").upsert({ id: tm.id || rid("t-"), name: String(tm.name || "").trim().slice(0, 60), tournament: tour, coach: String(tm.coach || "").trim().slice(0, 80) || null, players }));
       break;
     }
     case "deleteTeam":
@@ -182,7 +194,7 @@ function vTournaments() {
     const nt = allTeams().filter(x => String(x.tournament) === String(tr.id)).length, ng = Object.values(A.doc.games).filter(g => String(g.league) === String(tr.id)).length;
     return `<div class="item" style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)">
       <span><b>${esc(tourName(tr))}</b><br><span class="muted">${nt} ${t("teamsN")} · ${ng} ${t("gamesN")}</span></span>
-      <span class="row"><button class="btn ghost" type="button" data-tteams="${esc(tr.id)}">${t("openTeams")}</button><button class="btn ghost" type="button" data-tgames="${esc(tr.id)}">${t("openGames")}</button><button class="btn ghost" type="button" data-tedit="${esc(tr.id)}">${t("edit")}</button></span></div>`;
+      <span class="row"><button class="btn ghost" type="button" data-tteams="${esc(tr.id)}">${t("openTeams")}</button><button class="btn ghost" type="button" data-tgames="${esc(tr.id)}">${t("openGames")}</button><button class="btn ghost" type="button" data-tgen="${esc(tr.id)}">${t("gen")}</button><button class="btn ghost" type="button" data-tedit="${esc(tr.id)}">${t("edit")}</button></span></div>`;
   }).join("") : `<p class="muted">${t("noTournaments")}</p>`}</div>`;
 }
 
@@ -217,12 +229,23 @@ function vTeams() {
   const tm = A.editTeam;
   const tourOpts = sel => `<option value="">${esc(t("noTournament"))}</option>` + tours().map(tr => `<option value="${esc(tr.id)}"${String(tr.id) === String(sel) ? " selected" : ""}>${esc(tourName(tr))}</option>`).join("");
   if (tm) {
-    const lines = (tm.players || []).map(p => [p.nr, p.first, p.last, p.pos, p.line || ""].join("; ")).join("\n");
+    const posSel = (p, i) => { const cur = /^[GD]$/.test(p.pos || "") ? p.pos : "F"; return `<select data-pi="${i}" data-pf="pos" aria-label="${esc(t("pos"))}">${["G", "D", "F"].map(v => `<option value="${v}"${cur === v ? " selected" : ""}>${v} · ${esc(t("pos" + v))}</option>`).join("")}</select>`; };
+    const lineSel = (p, i) => `<select data-pi="${i}" data-pf="line" aria-label="${esc(t("line"))}"><option value="0">—</option>${[1, 2, 3, 4].map(n => `<option value="${n}"${+p.line === n ? " selected" : ""}>${n}</option>`).join("")}</select>`;
+    const rows = (tm.players || []).map((p, i) => `<tr>
+        <td><input class="nr" data-pi="${i}" data-pf="nr" inputmode="numeric" value="${esc(p.nr)}" aria-label="${esc(t("nr"))}"></td>
+        <td><input data-pi="${i}" data-pf="first" value="${esc(p.first)}" aria-label="${esc(t("first"))}"></td>
+        <td><input data-pi="${i}" data-pf="last" value="${esc(p.last)}" aria-label="${esc(t("last"))}"></td>
+        <td>${posSel(p, i)}</td><td>${lineSel(p, i)}</td>
+        <td><button class="x" type="button" data-delp="${i}" aria-label="${esc(t("delPlayer"))}">×</button></td></tr>`).join("");
     return `<h2>${tm.id ? t("team") : t("newTeam")}</h2><form id="teamForm" class="card"><div class="row">
-      <label>${t("teamName")}<input name="name" required value="${esc(tm.name || "")}"></label>
-      <label>${t("tournament")}<select name="tournament">${tourOpts(tm.tournament)}</select></label></div>
-      <label style="margin-top:10px">${t("rosterHelp")}
-        <textarea name="roster" placeholder="30; Dmitri; Rovda; G&#10;77; Maksim; Anohhin; D; 1&#10;97; Georgi; Vassiljev; F; 1">${esc(lines)}</textarea></label>
+      <label>${t("teamName")}<input name="name" data-tf="name" required value="${esc(tm.name || "")}"></label>
+      <label>${t("tournament")}<select name="tournament" data-tf="tournament">${tourOpts(tm.tournament)}</select></label>
+      <label>${t("coach")}<input name="coach" data-tf="coach" value="${esc(tm.coach || "")}" placeholder="${esc(t("coachPh"))}"></label></div>
+      <h3 style="margin-top:16px">${t("rosterT")} <span class="muted">(${(tm.players || []).length})</span></h3>
+      <div class="roster"><table><thead><tr><th>${t("nr")}</th><th>${t("first")}</th><th>${t("last")}</th><th>${t("pos")}</th><th>${t("line")}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-act="addPlayer">${t("addPlayer")}</button><button class="btn ghost" type="button" data-act="togglePaste">${t("pasteList")}</button></div>
+      ${A.paste ? `<label style="margin-top:10px">${t("pasteHelp")}<textarea id="pasteBox" placeholder="30; Dmitri; Rovda; G&#10;77; Maksim; Anohhin; D; 1"></textarea></label>
+        <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" data-act="applyPaste">${t("applyPaste")}</button></div>` : ""}
       <div class="row" style="margin-top:10px"><button class="btn" type="submit">${t("save")}</button><button class="btn ghost" type="button" data-act="closeTeam">${t("back")}</button>
       ${tm.id ? `<button class="btn red" type="button" data-act="deleteTeam" style="margin-left:auto">${t("deleteTeam")}</button>` : ""}</div></form>`;
   }
@@ -288,6 +311,117 @@ function vGame() {
       <button class="x" type="button" data-del="${esc(e.id)}" aria-label="×">×</button></div>`).join("") : `<p class="muted">${t("noEvents")}</p>`}</div>`;
 }
 
+/* ---------- schedule generator: round robin over days, times and rinks ---------- */
+function vGen() {
+  const G = A.gen, tr = A.doc.tournaments[G.tour];
+  if (!tr) { A.view = "tournaments"; return vTournaments(); }
+  const teams = allTeams().filter(x => String(x.tournament) === String(G.tour));
+  const has = Object.values(A.doc.games).some(g => String(g.league) === String(G.tour));
+  const v = G.form || { cycles: 1, start: todayIso(), end: "", days: [5, 6], first: "10:00", last: "18:00", slot: 90, rinks: "", maxDay: 1, periodLength: 20, teams: teams.map(x => x.id) };
+  const pv = G.preview;
+  return `<div class="row" style="margin-bottom:10px"><button class="btn ghost" type="button" data-view="tournaments">‹ ${t("tournaments")}</button></div>
+  <h2>${t("genTitle")}: ${esc(tourName(tr))}</h2>
+  ${has ? `<p class="muted">${t("genExisting")}</p>` : ""}
+  <form id="genForm" class="card">
+    <h3>${t("genTeams")}</h3>
+    ${teams.length < 2 ? `<p class="muted">${t("needTeams")}</p>` : `<div class="ck">${teams.map(x => `<label><input type="checkbox" name="team" value="${esc(x.id)}"${v.teams.includes(x.id) ? " checked" : ""}>${esc(x.name)}</label>`).join("")}</div>`}
+    <div class="row" style="margin-top:12px">
+      <label>${t("genCycles")}<select name="cycles"><option value="1"${+v.cycles === 1 ? " selected" : ""}>${t("genCycle1")}</option><option value="2"${+v.cycles === 2 ? " selected" : ""}>${t("genCycle2")}</option></select></label>
+      <label>${t("genStart")}<input type="date" name="start" required value="${esc(v.start)}"></label>
+      <label>${t("genEnd")}<input type="date" name="end" value="${esc(v.end)}"></label>
+    </div>
+    <h3 style="margin-top:12px">${t("genDays")}</h3>
+    <div class="ck" style="grid-template-columns:repeat(7,minmax(0,1fr))">${T[lang].wd.map((w, i) => `<label><input type="checkbox" name="day" value="${i}"${v.days.includes(i) ? " checked" : ""}>${w}</label>`).join("")}</div>
+    <div class="row" style="margin-top:12px">
+      <label>${t("genFirst")}<input type="time" name="first" required value="${esc(v.first)}"></label>
+      <label>${t("genLast")}<input type="time" name="last" required value="${esc(v.last)}"></label>
+      <label>${t("genSlot")}<input type="number" name="slot" min="30" max="240" step="5" required value="${esc(v.slot)}"></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label style="flex:2 1 260px">${t("genRinks")}<input name="rinks" required value="${esc(v.rinks)}" placeholder="${esc(t("genRinksPh"))}"></label>
+      <label>${t("genMaxDay")}<select name="maxDay">${[1, 2, 3].map(n => `<option${+v.maxDay === n ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+      <label>${t("periodLen")}<select name="periodLength">${[20, 15, 12, 10].map(n => `<option${+v.periodLength === n ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn" type="submit">${t("genPreview")}</button></div>
+  </form>
+  ${G.msg ? `<div class="err" style="background:#e3f4e8;color:#0d4a22">${esc(G.msg)}</div>` : ""}
+  ${pv ? `<div class="card"><h3>${pv.games.length} ${t("genGames")}</h3>
+    ${pv.unplaced ? `<p class="err">${t("genUnplaced")} ${pv.unplaced}</p>` : ""}
+    <div class="roster"><table><thead><tr><th>${t("date")}</th><th>${t("time")}</th><th>${t("venue")}</th><th>${t("home")}</th><th>${t("away")}</th></tr></thead><tbody>
+    ${pv.games.map(g => `<tr><td>${esc(g.date)}</td><td>${esc(g.time)}</td><td>${esc(g.venue)}</td><td>${esc(team(g.home).name)}</td><td>${esc(team(g.away).name)}</td></tr>`).join("")}</tbody></table></div>
+    ${pv.games.length ? `<div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="genSave">${t("genSave")}</button></div>` : ""}</div>` : ""}`;
+}
+
+function roundRobin(ids, cycles) {
+  const arr = ids.slice(); if (arr.length % 2) arr.push(null);
+  const n = arr.length, rounds = [];
+  let a = arr.slice();
+  for (let r = 0; r < n - 1; r++) {
+    const games = [];
+    for (let i = 0; i < n / 2; i++) {
+      let h = a[i], w = a[n - 1 - i];
+      if (h === null || w === null) continue;
+      if ((r + i) % 2 === 1) [h, w] = [w, h]; // spread home games
+      games.push([h, w]);
+    }
+    rounds.push(games);
+    a = [a[0], a[n - 1]].concat(a.slice(1, n - 1));
+  }
+  return cycles === 2 ? rounds.concat(rounds.map(g => g.map(([h, w]) => [w, h]))) : rounds;
+}
+
+function genPreview(form) {
+  const fd = new FormData(form);
+  const v = { teams: fd.getAll("team"), cycles: +fd.get("cycles"), start: fd.get("start"), end: fd.get("end"), days: fd.getAll("day").map(Number), first: fd.get("first"), last: fd.get("last"),
+    slot: +fd.get("slot"), rinks: String(fd.get("rinks")), maxDay: +fd.get("maxDay"), periodLength: +fd.get("periodLength") };
+  A.gen.form = v; A.gen.msg = ""; A.gen.preview = null; A.err = "";
+  const rinks = v.rinks.split(",").map(x => x.trim()).filter(Boolean);
+  const toMin = x => { const [h, m] = String(x).split(":").map(Number); return h * 60 + m; };
+  const times = []; for (let m = toMin(v.first); m <= toMin(v.last); m += Math.max(15, v.slot)) times.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"));
+  if (v.teams.length < 2) { A.err = t("genNeed2"); return render(); }
+  if (!rinks.length || !times.length || !v.days.length) { A.err = t("genNoSlots"); return render(); }
+  const rounds = roundRobin(v.teams, v.cycles);
+  const start = new Date(v.start + "T12:00:00"), end = v.end ? new Date(v.end + "T12:00:00") : null;
+  const busy = {}, perDay = {}, used = {}, out = [];
+  let unplaced = 0;
+  rounds.flat().forEach(([h, w]) => {
+    let placed = false;
+    for (let d = 0; d < 366 && !placed; d++) {
+      const day = new Date(start); day.setDate(start.getDate() + d);
+      if (end && day > end) break;
+      const wd = (day.getDay() + 6) % 7; // 0 = Monday
+      if (!v.days.includes(wd)) continue;
+      const iso = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+      if ((perDay[h + iso] || 0) >= v.maxDay || (perDay[w + iso] || 0) >= v.maxDay) continue;
+      for (const tm of times) {
+        if (busy[h + iso + tm] || busy[w + iso + tm]) continue;
+        const rink = rinks.find(r => !used[iso + tm + r]);
+        if (!rink) continue;
+        used[iso + tm + rink] = busy[h + iso + tm] = busy[w + iso + tm] = true;
+        perDay[h + iso] = (perDay[h + iso] || 0) + 1; perDay[w + iso] = (perDay[w + iso] || 0) + 1;
+        out.push({ date: isoToEt(iso), sort: iso + tm, time: tm, venue: rink, home: h, away: w });
+        placed = true; break;
+      }
+    }
+    if (!placed) unplaced++;
+  });
+  out.sort((x, y) => x.sort.localeCompare(y.sort));
+  A.gen.preview = { games: out, unplaced };
+  render();
+}
+
+async function genSave() {
+  const G = A.gen, v = G.form;
+  try {
+    const rows = G.preview.games.map(g => ({ id: rid("m-"), league: +G.tour, date: g.date, time: g.time, venue: g.venue, home: g.home, away: g.away, period_length: v.periodLength || 20,
+      status: 0, period: 1, shots: { home: 0, away: 0 }, lineup: {}, events: [], updated_at: new Date().toISOString() }));
+    chk(await sb.from("games").insert(rows));
+    await load();
+    G.preview = null; G.msg = t("genSaved") + " (" + rows.length + ")";
+  } catch (e) { A.err = errText(e.message); }
+  render();
+}
+
 function render() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t(el.dataset.i); });
@@ -296,7 +430,7 @@ function render() {
   const open = [...document.querySelectorAll("details[open] [data-lineup]")].map(x => x.dataset.lineup);
   document.querySelectorAll("header [data-view], header [data-act=logout]").forEach(b => { b.hidden = !A.user; });
   if (!A.user) { $("#app").innerHTML = (A.err ? `<div class="err">${esc(A.err)}</div>` : "") + vLogin(); return; }
-  const body = A.view === "teams" ? vTeams() : A.view === "game" ? vGame() : A.view === "games" ? vGames() : vTournaments();
+  const body = A.view === "gen" ? vGen() : A.view === "teams" ? vTeams() : A.view === "game" ? vGame() : A.view === "games" ? vGames() : vTournaments();
   $("#app").innerHTML = (A.err ? `<div class="err">${esc(A.err)}</div>` : "") + body;
   open.forEach(s => { const el = document.querySelector(`[data-lineup="${s}"]`); if (el) el.closest("details").open = true; });
   const tf = $("#evForm [name=time]"); if (tf) tf.focus();
@@ -306,6 +440,16 @@ function render() {
 document.addEventListener("click", async e => {
   const b = e.target.closest("button,[data-open]"); if (!b) return;
   const d = b.dataset, g = A.doc.games[A.game];
+  if (d.act === "addPlayer") { addPlayer(); return; }
+  if (d.delp != null) { A.editTeam.players.splice(+d.delp, 1); render(); return; }
+  if (d.act === "togglePaste") { A.paste = !A.paste; render(); if (A.paste) $("#pasteBox").focus(); return; }
+  if (d.act === "applyPaste") {
+    const parsed = $("#pasteBox").value.split("\n").map(l => l.split(/[;\t]/).map(x => x.trim())).filter(x => x.length >= 2 && (x[1] || x[2]))
+      .map(([nr, first, last, pos, line]) => ({ id: "", nr: nr || "", first: first || "", last: last || "", pos: /^[GD]$/i.test(pos || "") ? pos.toUpperCase() : "F", line: +line || 0 }));
+    A.editTeam.players = (A.editTeam.players || []).filter(p => p.first || p.last).concat(parsed); A.paste = false; render(); return;
+  }
+  if (d.tgen) { A.view = "gen"; A.gen = { tour: d.tgen, preview: null, msg: "" }; render(); window.scrollTo(0, 0); return; }
+  if (d.act === "genSave") { await genSave(); return; }
   if (d.act === "logout") { await sb.auth.signOut(); A.user = null; render(); return; }
   if (d.alang) { lang = d.alang; try { localStorage.setItem("eh-admin-lang", lang); } catch (x) {} render(); }
   else if (d.view) { A.view = d.view; A.form = null; A.editTeam = null; A.editTour = null; A.err = ""; if (d.view !== "game") A.filter = ""; render(); }
@@ -329,6 +473,22 @@ document.addEventListener("click", async e => {
   else if (d.shot) op({ op: "shot", id: g.id, side: d.shot, delta: +d.d });
   else if (d.del) { if (confirm(t("confirmDelEv"))) op({ op: "deleteEvent", id: g.id, eventId: d.del }); }
 });
+// live roster editing (no re-render, keeps the cursor in place)
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.dataset.pi != null && A.editTeam) { const p = A.editTeam.players[+el.dataset.pi]; if (p) p[el.dataset.pf] = el.dataset.pf === "line" ? +el.value : el.value; }
+  else if (el.dataset.tf && A.editTeam) A.editTeam[el.dataset.tf] = el.value;
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.dataset && e.target.dataset.pi != null && e.target.tagName === "INPUT") { e.preventDefault(); addPlayer(); }
+});
+function addPlayer() {
+  const ps = A.editTeam.players = A.editTeam.players || [];
+  const last = ps[ps.length - 1];
+  ps.push({ id: "", nr: "", first: "", last: "", pos: last && last.pos !== "G" ? last.pos : "F", line: last ? +last.line || 0 : 0 });
+  render();
+  const inputs = document.querySelectorAll('input[data-pf="nr"]'); if (inputs.length) inputs[inputs.length - 1].focus();
+}
 document.addEventListener("change", e => {
   const box = e.target.closest("[data-lineup]");
   if (box) return op({ op: "lineup", id: A.game, side: box.dataset.lineup, players: [...box.querySelectorAll("input:checked")].map(i => i.value) });
@@ -349,12 +509,10 @@ document.addEventListener("submit", async e => {
     const ok = await op({ op: "saveGame", game: { id: (A.form && A.form.id) || "", league: f.league, date: isoToEt(f.date), time: f.time, venue: f.venue, home: f.home, away: f.away, periodLength: f.periodLength } });
     if (ok) { A.form = null; render(); }
   } else if (e.target.id === "teamForm") {
-    const old = A.editTeam.players || [];
-    const players = f.roster.split("\n").map(l => l.split(/[;\t]/).map(x => x.trim())).filter(x => x.length >= 3 && (x[1] || x[2])).map(([nr, first, last, pos, line]) => {
-      const prev = old.find(p => p.nr === nr && p.last === last) || old.find(p => p.first === first && p.last === last);
-      return { id: prev ? prev.id : "", nr, first, last, pos: (pos || "F").toUpperCase(), line: +line || 0 };
-    });
-    if (await op({ op: "saveTeam", team: { id: A.editTeam.id || "", name: f.name, tournament: f.tournament || "", players } })) { A.editTeam = null; render(); }
+    const players = (A.editTeam.players || []).filter(p => String(p.first || "").trim() || String(p.last || "").trim());
+    if (await op({ op: "saveTeam", team: { id: A.editTeam.id || "", name: f.name, tournament: f.tournament || "", coach: f.coach, players } })) { A.editTeam = null; A.paste = false; render(); }
+  } else if (e.target.id === "genForm") {
+    genPreview(e.target);
   } else if (e.target.id === "evForm") {
     const ev = Object.assign({ type: A.form.type, side: A.form.side }, f, { en: !!f.en, ps: !!f.ps });
     if (await op({ op: "addEvent", id: A.game, event: ev })) { A.form = null; render(); }

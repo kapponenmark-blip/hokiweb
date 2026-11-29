@@ -143,7 +143,7 @@ function teamDetails(id, div) {
     return { id: g.id, isHomeGame: home ? 1 : 0, opponentTeamLongname: team(home ? g.away : g.home).name, scheduledDate: { value: g.date }, scheduledTime: g.time, status: g.status,
       score: g.status > 0 ? my + ":" + op : "", gameVictoryState: g.status === 4 ? (my > op ? "W" : my < op ? "L" : "") : "", isOvertime: r.isOvertime ? 1 : 0 };
   });
-  return ok({ teamData: { id, teamLongname: t.name }, teamRoster: t.players.map(p => ({ playerJerseyNr: p.nr, playerFirstname: p.first, playerLastname: p.last, position: p.pos === "D" || p.pos === "G" ? p.pos : "F", nation: "" })),
+  return ok({ teamData: { id, teamLongname: t.name, coach: t.coach || "" }, teamRoster: t.players.map(p => ({ playerJerseyNr: p.nr, playerFirstname: p.first, playerLastname: p.last, position: p.pos === "D" || p.pos === "G" ? p.pos : "F", nation: "" })),
     playerStats: leaders(div, id), goalkeeperStats: [], games });
 }
 

@@ -21,7 +21,8 @@ create table if not exists public.teams (
   id         text primary key,
   name       text not null,
   tournament bigint references public.tournaments(id) on delete cascade,
-  players    jsonb not null default '[]'
+  players    jsonb not null default '[]',
+  coach      text
 );
 
 create table if not exists public.games (

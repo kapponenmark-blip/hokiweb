@@ -19,6 +19,7 @@ const T = {
     demo: "Demorežiim: näidisandmed seisuga 28.11.2026. Server töötab näidisallikaga; päris andmed tulevad pärast andmeallika ühendamist.",
     privacy: "Privaatsus ja andmed", privContact: "Küsimuste korral kirjuta:",
     privText: "<p>See on mittetulunduslik fänniprojekt, mis koondab Eesti hoki tulemused, tabelid ja koosseisud ühte kohta eesti ja inglise keeles.</p><p>Liigade andmed pärinevad saidilt <a href=\"https://ehs.eestihoki.ee/\">ehs.eestihoki.ee</a> (Eesti Jäähokiliit, hockeydata) ja neid kasutatakse Eesti Jäähokiliidu loal. Otseülekanded on saadaval saidil <a href=\"https://www.eestihoki.tv/\">eestihoki.tv</a>.</p><p>Sait ei kogu külastajate isikuandmeid ega kasuta jälgimisküpsiseid. Mängijate nimed ja statistika on avalikud võistlusandmed.</p><p>Kui oled andmete omanik või soovid, et mõni andmestik või kogu sait eemaldataks, kirjuta meile – teeme seda viivitamata.</p>",
+    coach: "Peatreener",
     roster: "Koosseis", born: "Sünd.", nation: "Riik", defenders: "Kaitsjad", forwards: "Ründajad", gamesT: "Mängud", vs: "vs", at: "@", W: "V", L: "K", admin: "Sekretäri sisselogimine", teamNoData: "Meeskonna andmed puuduvad.",
     demoGame: "Demo: kõik mängud avavad sama näidisprotokolli (Viru Sputnik – Narva PSK, 03.10.2026)." },
 en: { brand: "Estonian hockey", today: "Today & live", next: "Upcoming games", loading: "Loading…", tabTable: "Standings", tabSchedule: "Schedule", tabStats: "Stats",
@@ -36,6 +37,7 @@ en: { brand: "Estonian hockey", today: "Today & live", next: "Upcoming games", l
   demo: "Demo mode: sample data as of 28.11.2026. The server runs on the demo source; live data appears once a data source is connected.",
   privacy: "Privacy and data", privContact: "For any questions write to:",
   privText: "<p>This is a non-commercial fan project that brings Estonian hockey results, standings and lineups together in one place, in Estonian and English.</p><p>League data comes from <a href=\"https://ehs.eestihoki.ee/\">ehs.eestihoki.ee</a> (Estonian Ice Hockey Federation, hockeydata) and is used with the permission of the Estonian Ice Hockey Federation. Live streams are available at <a href=\"https://www.eestihoki.tv/\">eestihoki.tv</a>.</p><p>The site does not collect visitors' personal data and uses no tracking cookies. Player names and statistics are public competition data.</p><p>If you own the data or want any data set or the whole site removed, write to us – we will do it right away.</p>",
+  coach: "Head coach",
   roster: "Roster", born: "Born", nation: "Nat.", defenders: "Defence", forwards: "Forwards", gamesT: "Games", vs: "vs", at: "@", W: "W", L: "L", admin: "Secretary login", teamNoData: "No team data.",
   demoGame: "Demo: every game opens the same sample game sheet (Viru Sputnik – Narva PSK, 03.10.2026)." }
 };
@@ -292,7 +294,7 @@ function teamView() {
       <span class="h">${g.isHomeGame ? t("vs") : t("at")} ${esc(g.opponentTeamLongname)}</span>
       <span class="res">${+g.status > 0 ? esc(g.score || "–") : "–"}${wl(g)}</span></div>`).join("")}</div>` : `<p class="note">${t("noGames")}</p>`;
   }
-  return `<div class="g-head"><div class="g-meta">${esc(lg ? lname(lg) : "")}</div><div class="tteam" id="gTitle">${esc(td.teamLongname || "")}</div></div>
+  return `<div class="g-head"><div class="g-meta">${esc(lg ? lname(lg) : "")}</div><div class="tteam" id="gTitle">${esc(td.teamLongname || "")}</div>${td.coach ? `<div class="g-meta" style="margin:8px 0 0">${t("coach")}: ${esc(td.coach)}</div>` : ""}</div>
     <div class="g-sec"><div class="tabs" role="tablist">${tabs}</div>${body}</div>`;
 }
 async function openTeam(id, div) {

@@ -60,6 +60,7 @@ textarea{min-height:200px;font-family:ui-monospace,Menlo,monospace;font-size:14p
 .ck label{flex-direction:row;display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;min-height:36px}
 .ck input{width:20px;min-height:20px}
 @media(max-width:620px){.sides{grid-template-columns:1fr}}
+.roster{overflow-x:auto}.roster table{border-collapse:collapse;width:100%;min-width:560px}.roster th{font-size:13px;color:var(--mute);text-align:left;padding:4px 6px;font-weight:600}.roster td{padding:3px 4px;border-top:1px solid var(--line)}.roster td input,.roster td select{min-height:40px;padding:6px 8px}.roster .nr{width:64px}.roster td:last-child{width:48px}
 .hl{display:inline-flex;background:rgba(0,0,0,.22);border-radius:999px;padding:3px}
 .hl button{background:none;min-height:34px;padding:0 10px;border-radius:999px;font-size:13px}
 header .hl button[aria-pressed=true]{background:#fff;color:var(--blue)}
@@ -79,7 +80,7 @@ header .hl button[aria-pressed=true]{background:#fff;color:var(--blue)}
 <main id="app"><p class="muted">…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script src="../config.js?v=5"></script>
-<script src="admin.js?v=5"></script>
+<script src="admin.js?v=6"></script>
 </body>
 </html>
 
