@@ -410,7 +410,7 @@ function vGame() {
       <div class="sc"><div class="tm" style="text-align:right">${esc(h.name)}</div><div class="big">${s.home}:${s.away}</div><div class="tm" style="text-align:left">${esc(a.name)}</div></div>
       <div>${statusChip(g)}</div>
       <div class="seg" role="group" aria-label="${esc(t("period"))}">${[1, 2, 3, 4].map(per).join("")}</div>
-      ${g.status !== 0 && s.home === s.away ? `<div class="so"><div class="muted" style="color:#9fb3c8;margin-top:12px">${t("shootout")}</div><div class="seg" role="group" aria-label="${esc(t("shootout"))}">
+      ${g.status !== 0 && g.period === 4 && s.home === s.away ? `<div class="so"><div class="muted" style="color:#9fb3c8;margin-top:12px">${t("shootout")}</div><div class="seg" role="group" aria-label="${esc(t("shootout"))}">
         <button type="button" data-so="" aria-pressed="${!g.shootout}">${t("soNone")}</button><button type="button" data-so="home" aria-pressed="${g.shootout === "home"}">${esc(h.name)}</button><button type="button" data-so="away" aria-pressed="${g.shootout === "away"}">${esc(a.name)}</button></div></div>` : ""}
       <div class="row" style="justify-content:center;margin-top:12px">
         ${g.status !== 1 ? `<button class="btn" type="button" data-status="1">${g.status === 4 ? t("backLive") : t("start")}</button>` : ""}
