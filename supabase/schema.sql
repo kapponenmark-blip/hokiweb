@@ -100,3 +100,8 @@ end $$;
 -- notify_hook_not_callable. Tables push_subs and push_config; functions push_public_key(),
 -- push_subscribe(), push_unsubscribe(); triggers on games, kv (Schedule-*) and push_subs call
 -- the Edge Function "notify" through pg_net with the secret from push_config.
+
+-- Push: subscriptions to single games (migration push_game_subscriptions).
+-- push_subscribe(endpoint, keys, leagues, teams, lang, games text[] default '{}');
+-- the Edge Function source is in supabase/functions/notify/index.ts.
+alter table public.push_subs add column if not exists games text[] not null default '{}';

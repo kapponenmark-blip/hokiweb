@@ -6,9 +6,11 @@
 <title>Hokiweb · Sekretär</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2218%22 fill=%22%230072ce%22/%3E%3Cellipse cx=%2220%22 cy=%2224%22 rx=%228%22 ry=%223.5%22 fill=%22white%22/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var th=localStorage.getItem("eh-theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 <style>
 /* Secretary console: the scorer's bench sheet. Big targets, one column on a phone. */
 :root{color-scheme:light dark;--bg:light-dark(#f3f7fb,#0a1420);--card:light-dark(#fff,#122133);--ink:light-dark(#0b1b2b,#e8eef5);--mute:light-dark(#5a6b7d,#93a4b6);--line:light-dark(#dbe4ee,#1f3248);--blue:#0072ce;--red:#e8251a;--navy:#0b1b2b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -79,8 +81,8 @@ header .hl button[aria-pressed=true]{background:#fff;color:var(--blue)}
 </header>
 <main id="app"><p class="muted">…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
-<script src="../config.js?v=5"></script>
-<script src="admin.js?v=8"></script>
+<script src="../config.js?v=10"></script>
+<script src="admin.js?v=10"></script>
 </body>
 </html>
 

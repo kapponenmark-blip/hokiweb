@@ -15,6 +15,7 @@ const T = {
     goal: "Värav", penalty: "Karistus", shots: "Pealelöögid", lineupFor: "Mängu koosseis", of: "/", events: "Sündmused", noEvents: "Sündmusi veel pole.", confirmDelEv: "Kustutada sündmus?",
     periodF: "Kolmandik", timeInPeriod: "Aeg kolmandikus (mm:ss)", scorer: "Värava löönud", assist1: "Söödu 1", assist2: "Söödu 2", choose: "— vali —", strength: "Koosseis",
     eq: "Võrdsed koosseisud", pp: "Arvuline ülekaal", sh: "Arvuline vähemus", en: "Tühi värav", ps: "Karistusvise", player: "Mängija", offence: "Rikkumine", minutes: "Minutid", record: "Salvesta",
+    gChange: "Väravavahi vahetus", inNet: "Väravas", emptyNet: "Tühi värav (väravavaht välja)", newGoalie: "Uus väravavaht / tühi värav", goalieEv: "Väravavaht", netEmpty: "tühi värav", gChangeHelp: "Pealelöögid ja lastud väravad arvestatakse sellele väravavahile, kes on parajasti väravas.",
     startGoalie: "Alustav väravavaht", pickGoalie: "Vali alustav väravavaht – muidu ei arvestata tõrjeid.", noGoalie: "Koosseisus pole väravavahti.",
     coach: "Peatreener", coachPh: "Ees- ja perekonnanimi", rosterT: "Koosseis", nr: "Nr", first: "Eesnimi", last: "Perekonnanimi", pos: "Pos.", line: "Viisik",
     addPlayer: "+ Lisa mängija", pasteList: "Kleebi nimekiri", applyPaste: "Lisa nimekirjast", pasteHelp: "Üks mängija rea kohta: number; eesnimi; perekonnanimi; positsioon (G, D, F); viisik. Sobib ka kopeerimine Excelist.", posG: "Väravavaht", posD: "Kaitsja", posF: "Ründaja", delPlayer: "Eemalda mängija",
@@ -38,6 +39,7 @@ const T = {
     goal: "Goal", penalty: "Penalty", shots: "Shots", lineupFor: "Game lineup", of: "of", events: "Events", noEvents: "No events yet.", confirmDelEv: "Delete the event?",
     periodF: "Period", timeInPeriod: "Time in period (mm:ss)", scorer: "Scorer", assist1: "Assist 1", assist2: "Assist 2", choose: "— choose —", strength: "Strength",
     eq: "Even strength", pp: "Power play", sh: "Short-handed", en: "Empty net", ps: "Penalty shot", player: "Player", offence: "Offence", minutes: "Minutes", record: "Record",
+    gChange: "Goalie change", inNet: "In goal", emptyNet: "Empty net (goalie pulled)", newGoalie: "New goalie / empty net", goalieEv: "Goalie", netEmpty: "empty net", gChangeHelp: "Shots and goals against are counted for the goalie who is in goal at that moment.",
     startGoalie: "Starting goalie", pickGoalie: "Choose the starting goalie – otherwise saves are not counted.", noGoalie: "No goalie in the lineup.",
     coach: "Head coach", coachPh: "First and last name", rosterT: "Roster", nr: "No.", first: "First name", last: "Last name", pos: "Pos.", line: "Line",
     addPlayer: "+ Add player", pasteList: "Paste a list", applyPaste: "Add from list", pasteHelp: "One player per line: number; first name; last name; position (G, D, F); line. Copying from Excel works too.", posG: "Goalie", posD: "Defence", posF: "Forward", delPlayer: "Remove player",
@@ -120,14 +122,27 @@ async function runOp(o) {
     }
     case "deleteGame": chk(await sb.from("games").delete().eq("id", o.id)); break;
     case "status": { const g = game(); if ([0, 1, 4].includes(+o.status)) g.status = +o.status; if (o.period) g.period = Math.min(4, Math.max(1, +o.period)); await saveGame(g); break; }
-    case "shot": { const g = game(); g.shots = Object.assign({ home: 0, away: 0 }, g.shots); g.shots[o.side] = Math.max(0, (+g.shots[o.side] || 0) + (+o.delta)); await saveGame(g); break; }
+    case "shot": {
+      const g = game(), def = o.side === "home" ? "away" : "home";
+      g.shots = Object.assign({ home: 0, away: 0 }, g.shots);
+      const before = +g.shots[o.side] || 0;
+      g.shots[o.side] = Math.max(0, before + (+o.delta));
+      if (g.shots[o.side] !== before) { // per goalie: the one in the defending net ("EN" = empty net)
+        const by = g.shots.by = Object.assign({ home: {}, away: {} }, g.shots.by); const m = by[def] = Object.assign({}, by[def]);
+        const cur = inNetNow(g, def), k = cur ? cur.id : "EN";
+        if (+o.delta > 0) m[k] = (+m[k] || 0) + 1;
+        else { const from = (+m[k] || 0) > 0 ? k : Object.keys(m).find(x => +m[x] > 0); if (from) m[from] = +m[from] - 1; }
+      }
+      await saveGame(g); break;
+    }
     case "goalie": { const g = game(); g.lineup = Object.assign({}, g.lineup); g.lineup.goalie = Object.assign({}, g.lineup.goalie, { [o.side]: o.player || "" }); await saveGame(g); break; }
     case "lineup": { const g = game(); g.lineup = Object.assign({}, g.lineup, { [o.side]: o.players }); await saveGame(g); break; }
     case "addEvent": {
       const g = game(), e = o.event || {};
       if (!/^\d{1,2}:\d{2}$/.test(e.time || "")) fail("badTime");
-      const ev = { id: rid("e-"), type: e.type === "penalty" ? "penalty" : "goal", side: e.side, period: Math.min(4, Math.max(1, +e.period || 1)), time: e.time };
+      const ev = { id: rid("e-"), type: ["penalty", "goalie"].includes(e.type) ? e.type : "goal", side: e.side, period: Math.min(4, Math.max(1, +e.period || 1)), time: e.time };
       if (ev.type === "goal") { if (!e.scorer) fail("noScorer"); Object.assign(ev, { scorer: e.scorer, a1: e.a1 || "", a2: e.a2 || "", strength: ["PP", "SH"].includes(e.strength) ? e.strength : "EQ", en: !!e.en, ps: !!e.ps }); }
+      else if (ev.type === "goalie") Object.assign(ev, { player: lineup(g, ev.side).some(p => p.id === e.player && p.pos === "G") ? e.player : "" });
       else Object.assign(ev, { player: e.player, offence: OFFENCES.includes(e.offence) ? e.offence : "MISC", minutes: [2, 4, 5, 10, 20].includes(+e.minutes) ? +e.minutes : 2 });
       g.events = (g.events || []).concat([ev]);
       if (!g.status) g.status = 1;
@@ -261,12 +276,21 @@ function vTeams() {
 
 // starting goalie: chosen one, or the only goalie in the lineup
 const startGoalie = (g, side) => { const gs = lineup(g, side).filter(p => p.pos === "G"); const sel = ((g.lineup || {}).goalie || {})[side]; return gs.find(p => p.id === sel) || (gs.length === 1 ? gs[0] : null); };
+const evSecs = (e, g) => { const [m, x] = String(e.time).split(":").map(Number); return (e.period - 1) * (+g.periodLength || 20) * 60 + m * 60 + x; };
+// goalie in net now: the last goalie change, otherwise the starter (null = empty net)
+function inNetNow(g, side) {
+  const ch = (g.events || []).filter(e => e.type === "goalie" && e.side === side).sort((a, b) => evSecs(a, g) - evSecs(b, g));
+  if (!ch.length) return startGoalie(g, side);
+  const id = ch[ch.length - 1].player;
+  return id ? lineup(g, side).find(p => p.id === id) || null : null;
+}
 function goalieSel(g, sd) {
   const gs = lineup(g, sd).filter(p => p.pos === "G");
   if (!gs.length) return `<p class="muted">${t("noGoalie")}</p>`;
   const cur = startGoalie(g, sd);
   return `<label>${t("startGoalie")}<select data-goalie="${sd}">${cur ? "" : `<option value="">${esc(t("choose"))}</option>`}${gs.map(p => `<option value="${esc(p.id)}"${cur && cur.id === p.id ? " selected" : ""}>${esc(pname(p))}</option>`).join("")}</select></label>
-    ${cur ? "" : `<p class="err" style="margin:0">${t("pickGoalie")}</p>`}`;
+    ${cur ? "" : `<p class="err" style="margin:0">${t("pickGoalie")}</p>`}
+    ${cur && g.status === 1 ? (() => { const n = inNetNow(g, sd); return `<p class="muted" style="margin:0">${t("inNet")}: <b style="color:var(--ink)">${n ? esc(pname(n)) : esc(t("netEmpty"))}</b></p>`; })() : ""}`;
 }
 function vGame() {
   const g = A.doc.games[A.game];
@@ -279,7 +303,7 @@ function vGame() {
   const side = sd => {
     const tm = sd === "home" ? h : a;
     return `<div class="side card"><h3>${esc(tm.name)}</h3>
-      <div class="act"><button class="btn" type="button" data-ev="goal" data-side="${sd}">${t("goal")}</button><button class="btn dark" type="button" data-ev="penalty" data-side="${sd}">${t("penalty")}</button></div>
+      <div class="act"><button class="btn" type="button" data-ev="goal" data-side="${sd}">${t("goal")}</button><button class="btn dark" type="button" data-ev="penalty" data-side="${sd}">${t("penalty")}</button><button class="btn ghost" type="button" data-ev="goalie" data-side="${sd}">${t("gChange")}</button></div>
       ${goalieSel(g, sd)}
       <div class="shots"><span class="muted">${t("shots")}</span><button type="button" data-shot="${sd}" data-d="-1" aria-label="−1">−</button><b>${g.shots[sd] || 0}</b><button type="button" data-shot="${sd}" data-d="1" aria-label="+1">+</button></div>
       <details><summary class="muted">${t("lineupFor")} (${lineup(g, sd).length} ${t("of")} ${tm.players.length})</summary><div class="ck" data-lineup="${sd}">
@@ -288,10 +312,12 @@ function vGame() {
   let form = "";
   if (f) {
     const lu = lineup(g, f.side).filter(p => f.type === "penalty" || p.pos !== "G");
-    form = `<form id="evForm" class="card"><h3>${f.type === "goal" ? t("goal") : t("penalty")} — ${esc(team(g[f.side]).name)}</h3><div class="row">
+    const cg = f.type === "goalie" ? inNetNow(g, f.side) : null;
+    form = `<form id="evForm" class="card"><h3>${f.type === "goal" ? t("goal") : f.type === "goalie" ? t("gChange") : t("penalty")} — ${esc(team(g[f.side]).name)}</h3>${f.type === "goalie" ? `<p class="muted" style="margin:0 0 8px">${t("gChangeHelp")}</p>` : ""}<div class="row">
       <label>${t("periodF")}<select name="period">${[1, 2, 3, 4].map(n => `<option value="${n}"${n === g.period ? " selected" : ""}>${n === 4 ? t("ot") : n}</option>`).join("")}</select></label>
       <label>${t("timeInPeriod")}<input name="time" required inputmode="numeric" pattern="\\d{1,2}:\\d{2}" placeholder="07:45"></label>
-      ${f.type === "goal" ? `
+      ${f.type === "goalie" ? `
+      <label>${t("newGoalie")}<select name="player">${lineup(g, f.side).filter(p => p.pos === "G" && (!cg || p.id !== cg.id)).map(p => `<option value="${esc(p.id)}">${esc(pname(p))}</option>`).join("")}${cg ? `<option value="">${esc(t("emptyNet"))}</option>` : ""}</select></label>` : f.type === "goal" ? `
       <label>${t("scorer")}<select name="scorer" required>${opts(lu, "", t("choose"))}</select></label>
       <label>${t("assist1")}<select name="a1">${opts(lu, "", "—")}</select></label>
       <label>${t("assist2")}<select name="a2">${opts(lu, "", "—")}</select></label>
@@ -319,7 +345,7 @@ function vGame() {
     ${form}
     <div class="sides">${side("home")}${side("away")}</div>
     <div class="card"><h3>${t("events")}</h3>${evs.length ? evs.map(e => `<div class="ev ${e.side}"><span class="muted">${e.period === 4 ? t("ot") : e.period}</span><span>${esc(e.time)}</span>
-      <span class="who">${e.type === "goal" ? `<b>${t("goal")}</b> ${esc(pl(e.side, e.scorer))}${e.a1 ? `<br><span class="muted">${esc([pl(e.side, e.a1), pl(e.side, e.a2)].filter(Boolean).join(", "))}</span>` : ""}${e.strength !== "EQ" ? ` <span class="chip">${esc(e.strength)}</span>` : ""}`
+      <span class="who">${e.type === "goalie" ? `<b>${t("goalieEv")}</b> ${e.player ? esc(pl(e.side, e.player)) : esc(t("netEmpty"))}` : e.type === "goal" ? `<b>${t("goal")}</b> ${esc(pl(e.side, e.scorer))}${e.a1 ? `<br><span class="muted">${esc([pl(e.side, e.a1), pl(e.side, e.a2)].filter(Boolean).join(", "))}</span>` : ""}${e.strength !== "EQ" ? ` <span class="chip">${esc(e.strength)}</span>` : ""}`
         : `<b>${esc(e.minutes)}'</b> ${esc(pl(e.side, e.player))}<br><span class="muted">${esc(OFF[lang][e.offence] || e.offence)}</span>`} <span class="muted">· ${esc(team(g[e.side]).name)}</span></span>
       <button class="x" type="button" data-del="${esc(e.id)}" aria-label="×">×</button></div>`).join("") : `<p class="muted">${t("noEvents")}</p>`}</div>`;
 }

@@ -194,3 +194,17 @@ dialog::backdrop{background:rgba(5,12,20,.7)}
 .bell svg{width:18px;height:18px}
 .bell.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .g-head .bell{background:rgba(255,255,255,.1);border-color:#22405f;color:#fff}.g-head .bell.on{background:var(--blue);border-color:var(--blue)}
+
+/* theme button, game bells, install window */
+.theme-btn{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.22);color:#fff;cursor:pointer}
+.theme-btn svg{width:20px;height:20px}
+.g-bells{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:14px}
+.g-bells>span{font-size:13px;color:#9fb3c8;width:100%}
+.g-bells .bell{min-height:36px;font-size:13px;padding:0 12px;max-width:100%}
+.g-bells .bell span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gbell{display:inline-flex;vertical-align:-2px;margin-left:4px;color:var(--blue2)}.gbell svg{width:13px;height:13px}
+.install-btn{background:var(--blue);border-color:var(--blue)}
+.privacy ol{margin:0 0 14px;padding-left:22px;max-width:68ch}.privacy li{margin:4px 0}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:68ch}
+.feat li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+@media(max-width:600px){.theme-btn{width:40px;height:40px}}

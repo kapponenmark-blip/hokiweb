@@ -19,6 +19,13 @@ const T = {
     demo: "Demorežiim: näidisandmed seisuga 28.11.2026. Server töötab näidisallikaga; päris andmed tulevad pärast andmeallika ühendamist.",
     privacy: "Privaatsus ja andmed", privContact: "Küsimuste korral kirjuta:",
     privText: "<p>Hokiweb on mittetulunduslik fänniprojekt, mis koondab Eesti hoki tulemused, tabelid ja koosseisud ühte kohta eesti ja inglise keeles.</p><p>Liigade andmed pärinevad saidilt <a href=\"https://ehs.eestihoki.ee/\">ehs.eestihoki.ee</a> (Eesti Jäähokiliit, hockeydata) ja neid kasutatakse Eesti Jäähokiliidu loal. Otseülekanded on saadaval saidil <a href=\"https://www.eestihoki.tv/\">eestihoki.tv</a>.</p><p>Sait ei kogu külastajate isikuandmeid ega kasuta jälgimisküpsiseid. Mängijate nimed ja statistika on avalikud võistlusandmed.</p><p>Kui oled andmete omanik või soovid, et mõni andmestik või kogu sait eemaldataks, kirjuta meile – teeme seda viivitamata.</p>",
+notifyFor: "Teavita:", thisGame: "See mäng", themeDark: "Tume teema", themeLight: "Hele teema",
+install: "Lisa telefoni", appTitle: "Hokiweb rakendus", appSub: "Tasuta, ilma App Store'i ja Google Playta – lisa sait avakuvale.", installNow: "Paigalda Hokiweb",
+iosT: "iPhone ja iPad", iosSteps: "<ol><li>Ava see sait <b>Safaris</b>.</li><li>Vajuta allservas nuppu <b>Jaga</b> (ruut noolega üles).</li><li>Keri alla ja vali <b>Lisa avakuvale</b>, siis <b>Lisa</b>.</li><li>Ava Hokiweb avakuvalt. Teavituste jaoks vajuta kellukest (vaja iOS 16.4 või uuemat).</li></ol>",
+androidT: "Android", androidSteps: "<ol><li>Ava see sait <b>Chrome'is</b>.</li><li>Vajuta ülal paremal <b>⋮</b> menüüd.</li><li>Vali <b>Lisa avaekraanile</b> või <b>Installi rakendus</b>.</li><li>Ava Hokiweb avaekraanilt ja vajuta kellukest, et teavitused sisse lülitada.</li></ol>",
+pcT: "Arvuti", pcSteps: "<ol><li><b>Chrome / Edge:</b> vajuta aadressiribal paigaldamise ikooni (monitor noolega) või menüüs <b>Installi Hokiweb</b>.</li><li><b>Safari (Mac):</b> menüü <b>Fail → Lisa Docki</b>.</li></ol>",
+featT: "Mida rakendus oskab",
+feats: ["<b>Live-tulemused</b> – kõik liigad täiskasvanutest U16-ni, värskeneb ise.", "<b>Teavitused</b> – väravad, mängu algus ja lõpp: vali liiga, meeskond või üksik mäng kellukesega.", "<b>Protokollid</b> – väravad, söödud, karistused, pealelöögid ja koosseisud.", "<b>Tabelid ja statistika</b> – edetabelid, resultatiivsus ja väravavahid.", "<b>Meeskonnad ja mängijad</b> – koosseisud, logod ja mängijaprofiilid statistikaga.", "<b>Otseülekanded</b> – üks puudutus viib eestihoki.tv ülekandeni.", "<b>Tume ja hele teema</b> – vaheta ülal nupust.", "<b>Täisekraan</b> – avaneb nagu tavaline rakendus, ilma brauseri ribadeta."],
     bellOn: "Teavita", bellOff: "Lülita teavitused välja", bellActive: "Teavitused sees", notifTitle: "Teavitused",
     iosHint: "<p>iPhone'is töötavad teavitused ainult avakuvale lisatud rakenduses.</p><p>1. Vajuta Safaris nuppu <b>Jaga</b> (ruut noolega).<br>2. Vali <b>Lisa avakuvale</b>.<br>3. Ava Hokiweb avakuvalt ja vajuta kellukest uuesti.</p><p>Vajalik on iOS 16.4 või uuem.</p>",
     noPush: "<p>See brauser ei toeta teavitusi. Proovi Chrome'i, Edge'i, Firefoxi või Safarit (iPhone'is avakuvalt).</p>", pushDenied: "<p>Teavitused on keelatud. Luba need brauseri või telefoni seadetes (Seaded → Teavitused → Hokiweb) ja proovi uuesti.</p>", pushError: "<p>Teavituste sisselülitamine ei õnnestunud.</p>",
@@ -41,6 +48,13 @@ en: { brand: "Hokiweb", today: "Today & live", next: "Upcoming games", loading: 
   demo: "Demo mode: sample data as of 28.11.2026. The server runs on the demo source; live data appears once a data source is connected.",
   privacy: "Privacy and data", privContact: "For any questions write to:",
   privText: "<p>Hokiweb is a non-commercial fan project that brings Estonian hockey results, standings and lineups together in one place, in Estonian and English.</p><p>League data comes from <a href=\"https://ehs.eestihoki.ee/\">ehs.eestihoki.ee</a> (Estonian Ice Hockey Federation, hockeydata) and is used with the permission of the Estonian Ice Hockey Federation. Live streams are available at <a href=\"https://www.eestihoki.tv/\">eestihoki.tv</a>.</p><p>The site does not collect visitors' personal data and uses no tracking cookies. Player names and statistics are public competition data.</p><p>If you own the data or want any data set or the whole site removed, write to us – we will do it right away.</p>",
+notifyFor: "Notify:", thisGame: "This game", themeDark: "Dark theme", themeLight: "Light theme",
+install: "Get the app", appTitle: "Hokiweb app", appSub: "Free, no App Store or Google Play – add the site to your Home Screen.", installNow: "Install Hokiweb",
+iosT: "iPhone and iPad", iosSteps: "<ol><li>Open this site in <b>Safari</b>.</li><li>Tap <b>Share</b> at the bottom (the square with an arrow up).</li><li>Scroll down, choose <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Hokiweb from the Home Screen. For notifications tap a bell (iOS 16.4 or newer).</li></ol>",
+androidT: "Android", androidSteps: "<ol><li>Open this site in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu at the top right.</li><li>Choose <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Open Hokiweb from the Home screen and tap a bell to turn notifications on.</li></ol>",
+pcT: "Computer", pcSteps: "<ol><li><b>Chrome / Edge:</b> click the install icon in the address bar (a monitor with an arrow) or <b>Install Hokiweb</b> in the menu.</li><li><b>Safari (Mac):</b> menu <b>File → Add to Dock</b>.</li></ol>",
+featT: "What the app does",
+feats: ["<b>Live scores</b> – every league from seniors down to U16, updates by itself.", "<b>Notifications</b> – goals, game starts and final scores: pick a league, a team or a single game with the bell.", "<b>Game sheets</b> – goals, assists, penalties, shots and lineups.", "<b>Standings and stats</b> – tables, scoring leaders and goaltenders.", "<b>Teams and players</b> – rosters, logos and player profiles with stats.", "<b>Live streams</b> – one tap opens the eestihoki.tv stream.", "<b>Dark and light theme</b> – switch with the button at the top.", "<b>Full screen</b> – opens like a normal app, without browser bars."],
   bellOn: "Notify me", bellOff: "Turn notifications off", bellActive: "Notifications on", notifTitle: "Notifications",
   iosHint: "<p>On iPhone notifications work only in the app added to the Home Screen.</p><p>1. In Safari tap <b>Share</b> (the square with an arrow).<br>2. Choose <b>Add to Home Screen</b>.<br>3. Open Hokiweb from the Home Screen and tap the bell again.</p><p>iOS 16.4 or newer is needed.</p>",
   noPush: "<p>This browser does not support notifications. Try Chrome, Edge, Firefox or Safari (on iPhone from the Home Screen).</p>", pushDenied: "<p>Notifications are blocked. Allow them in the browser or phone settings (Settings → Notifications → Hokiweb) and try again.</p>", pushError: "<p>Could not turn notifications on.</p>",
@@ -113,6 +127,8 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t(el.dataset.i); });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  if (typeof paintTheme === "function") paintTheme();
+  const il = $("#installLink"); if (il && typeof standalone === "function") il.hidden = standalone();
   $("#demoBar").hidden = !DEMO; if (DEMO) $("#demoBar").textContent = t("demo");
 }
 function renderNav() {
@@ -169,7 +185,7 @@ function schedRow(g) {
   const live = isLive(g), fin = isFinal(g);
   const res = live || fin ? `${esc(g.homeTeamScore)}:${esc(g.awayTeamScore)}<small>${live ? esc(liveLabel(g)) : t("final") + esc(suffix(g))}</small>` : `<small>–</small>`;
   return `<div class="gm${live ? " live" : ""}" role="button" tabindex="0" data-game="${esc(g.id)}" data-div="${esc(g.divisionId || S.league)}">
-    <span class="time">${esc(g.scheduledTime)}</span><span class="h">${esc(g.homeTeamLongName)}${logo(g.homeTeamId, g.homeTeamLongName)}</span><span class="res">${res}</span><span class="a">${logo(g.awayTeamId, g.awayTeamLongName)}${esc(g.awayTeamLongName)}</span>
+    <span class="time">${esc(g.scheduledTime)}${bellOn("game", g.id) ? `<i class="gbell" title="${esc(t("bellActive"))}">${bellIcon(true)}</i>` : ""}</span><span class="h">${esc(g.homeTeamLongName)}${logo(g.homeTeamId, g.homeTeamLongName)}</span><span class="res">${res}</span><span class="a">${logo(g.awayTeamId, g.awayTeamLongName)}${esc(g.awayTeamLongName)}</span>
     ${tvLink(g, "tvs") || "<span></span>"}<span class="loc">${esc((g.location && g.location.longname) || "")}</span></div>`;
 }
 async function renderSchedule() {
@@ -256,7 +272,8 @@ function sheet(d, g) {
   const started = gd.gameStatus > 0;
   return `<div class="g-head"><div class="g-meta">${meta}</div>
     <div class="g-score"><div class="tm" id="gTitle">${logo(sg.homeTeamId, gd.homeTeamLongname || sg.homeTeamLongName, "big-lg")}${esc(gd.homeTeamLongname || sg.homeTeamLongName)}</div><div class="big">${started ? esc(gd.homeTeamScore) + ":" + esc(gd.awayTeamScore) : "–:–"}</div><div class="tm">${esc(gd.awayTeamLongname || sg.awayTeamLongName)}${logo(sg.awayTeamId, gd.awayTeamLongname || sg.awayTeamLongName, "big-lg")}</div></div>
-    <div class="g-per">${status}${per.map(x => `<span>${esc(x)}</span>`).join("")}</div>${tv}</div>
+    <div class="g-per">${status}${per.map(x => `<span>${esc(x)}</span>`).join("")}</div>${tv}
+    ${G.id ? (() => { const dv = sg.divisionId || G.div; return `<div class="g-bells"><span>${t("notifyFor")}</span>${gd.gameStatus !== 4 ? bellBtn("game", G.id, t("thisGame")) : ""}${sg.homeTeamId != null ? bellBtn("team", dv + ":" + sg.homeTeamId, sg.homeTeamLongName || gd.homeTeamLongname) : ""}${sg.awayTeamId != null ? bellBtn("team", dv + ":" + sg.awayTeamId, sg.awayTeamLongName || gd.awayTeamLongname) : ""}</div>`; })() : ""}</div>
     ${DEMO && !sg.manual ? `<div class="g-sec note">${t("demoGame")}</div>` : ""}
     ${started ? `<div class="g-sec"><h3>${t("goalsH")}</h3>${events(d, "Goals")}</div>
     <div class="g-sec"><h3>${t("stats")}</h3><div class="tstat">
@@ -355,10 +372,12 @@ function openGame(id, div) {
 }
 
 /* ---------- notifications: bells next to leagues and teams ---------- */
-const PUSH = { prefs: (() => { try { return JSON.parse(localStorage.getItem("eh-push")) || { leagues: [], teams: [] }; } catch (e) { return { leagues: [], teams: [] }; } })() };
+const PUSH = { prefs: (() => { try { return JSON.parse(localStorage.getItem("eh-push")) || {}; } catch (e) { return {}; } })() };
+["leagues", "teams", "games"].forEach(k => { if (!Array.isArray(PUSH.prefs[k])) PUSH.prefs[k] = []; });
+const bellList = kind => kind === "league" ? PUSH.prefs.leagues : kind === "team" ? PUSH.prefs.teams : PUSH.prefs.games;
 const bellIcon = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 21h4"/></svg>`;
-const bellOn = (kind, key) => (kind === "league" ? PUSH.prefs.leagues : PUSH.prefs.teams).map(String).includes(String(key));
-const bellBtn = (kind, key) => { const on = bellOn(kind, key); return `<button type="button" class="bell${on ? " on" : ""}" data-bell="${kind}" data-key="${esc(key)}" aria-pressed="${on}" title="${esc(t(on ? "bellOff" : "bellOn"))}">${bellIcon(on)}<span>${t(on ? "bellActive" : "bellOn")}</span></button>`; };
+const bellOn = (kind, key) => bellList(kind).map(String).includes(String(key));
+const bellBtn = (kind, key, label) => { const on = bellOn(kind, key); return `<button type="button" class="bell${on ? " on" : ""}" data-bell="${kind}" data-key="${esc(key)}"${label ? ` data-label="${esc(label)}"` : ""} aria-pressed="${on}" title="${esc(t(on ? "bellOff" : "bellOn"))}">${bellIcon(on)}<span>${label ? esc(label) : t(on ? "bellActive" : "bellOn")}</span></button>`; };
 const standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 function pushHelp(msg) {
@@ -370,7 +389,7 @@ const b64u = s => { const p = "=".repeat((4 - s.length % 4) % 4); const r = atob
 async function savePush(sub) {
   try { localStorage.setItem("eh-push", JSON.stringify(PUSH.prefs)); } catch (e) {}
   const j = sub.toJSON();
-  const r = await window.DATA.client.rpc("push_subscribe", { p_endpoint: j.endpoint, p_keys: j.keys, p_leagues: PUSH.prefs.leagues.map(Number), p_teams: PUSH.prefs.teams, p_lang: lang });
+  const r = await window.DATA.client.rpc("push_subscribe", { p_endpoint: j.endpoint, p_keys: j.keys, p_leagues: PUSH.prefs.leagues.map(Number), p_teams: PUSH.prefs.teams, p_lang: lang, p_games: PUSH.prefs.games.slice(-300) });
   if (r.error) throw new Error(r.error.message);
 }
 async function toggleBell(kind, key) {
@@ -387,17 +406,49 @@ async function toggleBell(kind, key) {
       if (k.error || !k.data) throw new Error(k.error ? k.error.message : "no key");
       sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(k.data) });
     }
-    const list = kind === "league" ? PUSH.prefs.leagues : PUSH.prefs.teams;
+    const list = bellList(kind);
     const i = list.map(String).indexOf(String(key));
     if (i >= 0) list.splice(i, 1); else list.push(kind === "league" ? +key : String(key));
     await savePush(sub);
   } catch (e) { pushHelp(t("pushError") + " (" + esc(e.message) + ")"); }
-  document.querySelectorAll(`[data-bell]`).forEach(b => { b.outerHTML = bellBtn(b.dataset.bell, b.dataset.key); });
+  document.querySelectorAll(`[data-bell]`).forEach(b => { b.outerHTML = bellBtn(b.dataset.bell, b.dataset.key, b.dataset.label); });
+  if (kind === "game") renderLeague();
 }
 // language changed: send the new language with the subscription
 async function refreshPushLang() {
-  if (!("serviceWorker" in navigator) || !(PUSH.prefs.leagues.length || PUSH.prefs.teams.length)) return;
+  if (!("serviceWorker" in navigator) || !(PUSH.prefs.leagues.length || PUSH.prefs.teams.length || PUSH.prefs.games.length)) return;
   try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) await savePush(sub); } catch (e) {}
+}
+
+/* ---------- theme: light / dark (default follows the device) ---------- */
+const themeNow = () => document.documentElement.dataset.theme || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const sunIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+const moonIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+function paintTheme() {
+  const dark = themeNow() === "dark", b = $("#themeBtn");
+  if (b) { b.innerHTML = dark ? sunIcon : moonIcon; const l = t(dark ? "themeLight" : "themeDark"); b.setAttribute("aria-label", l); b.title = l; }
+}
+function toggleTheme() {
+  const next = themeNow() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("eh-theme", next); } catch (e) {}
+  paintTheme();
+}
+
+/* ---------- install the app: instructions and what it can do ---------- */
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
+window.addEventListener("appinstalled", () => { installEvt = null; const l = $("#installLink"); if (l) l.hidden = true; });
+function openInstall() {
+  TM.id = null; G.id = null; PL.id = null; clearTimeout(G.timer);
+  const ios = isIOS(), android = /Android/i.test(navigator.userAgent);
+  const steps = [["iosT", "iosSteps"], ["androidT", "androidSteps"], ["pcT", "pcSteps"]];
+  if (android) steps.unshift(steps.splice(1, 1)[0]);
+  const btn = installEvt ? `<button type="button" class="tv" id="installNow" style="margin-top:14px">${t("installNow")}</button>` : "";
+  $("#gBody").innerHTML = `<div class="g-head"><img src="icons/icon-192.png" alt="" width="72" height="72" style="border-radius:16px"><div class="tteam" id="gTitle" style="margin-top:8px">${t("appTitle")}</div><div class="g-meta">${t("appSub")}</div>${btn}</div>
+    <div class="g-sec privacy">${steps.map(([h, b]) => `<h3>${t(h)}</h3>${t(b)}`).join("")}</div>
+    <div class="g-sec privacy"><h3>${t("featT")}</h3><ul class="feat">${t("feats").map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+  if (!$("#game").open) $("#game").showModal();
 }
 
 /* ---------- refresh loop ---------- */
@@ -416,12 +467,15 @@ async function refreshAll() {
 
 /* ---------- events ---------- */
 document.addEventListener("click", e => {
-  const lb = e.target.closest("[data-lang]"); if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("eh-lang", lang); } catch (x) {} refreshPushLang(); applyLang(); renderNav(); renderStrip(); renderLeague(); if ($("#game").open) { if (TM.id) $("#gBody").innerHTML = teamView(); else loadGame(); } return; }
+  const lb = e.target.closest("[data-lang]"); if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("eh-lang", lang); } catch (x) {} refreshPushLang(); applyLang(); renderNav(); renderStrip(); renderLeague(); if ($("#game").open) { if (TM.id) $("#gBody").innerHTML = teamView(); else if (G.id) loadGame(); else if ($("#installNow") || $(".feat")) openInstall(); } return; }
   if (e.target.closest("a.tv")) return;
   const lg = e.target.closest("[data-league]"); if (lg) { e.preventDefault(); S.league = +lg.dataset.league; S.team = ""; writeHash(); renderNav(); $("#view").innerHTML = ""; renderLeague(); return; }
   const tb = e.target.closest("[data-tab]"); if (tb) { S.tab = tb.dataset.tab; writeHash(); renderNav(); renderLeague(); return; }
   const fb = e.target.closest("[data-filter]"); if (fb) { S.filter = fb.dataset.filter; renderLeague(); return; }
   const tt = e.target.closest("[data-ttab]"); if (tt) { TM.tab = tt.dataset.ttab; $("#gBody").innerHTML = teamView(); return; }
+  if (e.target.closest("#themeBtn")) { toggleTheme(); return; }
+  if (e.target.closest("#installLink")) { e.preventDefault(); openInstall(); return; }
+  if (e.target.closest("#installNow")) { if (installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; $("#game").close(); }); } return; }
   const bb = e.target.closest("[data-bell]"); if (bb) { toggleBell(bb.dataset.bell, bb.dataset.key); return; }
   const pl = e.target.closest("[data-player]"); if (pl) { openPlayer(pl.dataset.player, pl.dataset.pteam, pl.closest("#view") ? S.league : TM.id ? TM.div : (G.div || S.league)); return; }
   const bt = e.target.closest("[data-backteam]"); if (bt) { PL.id = null; $("#gBody").innerHTML = teamView(); return; }
