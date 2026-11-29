@@ -32,6 +32,7 @@ async function main() {
   const div = +m[1], id = decodeURIComponent(m[2]);
   await window.DATA.init();
   const leagues = window.DATA.leagues(), lg = leagues.find(l => +l.id === div);
+  if (!lg || lg.source !== "manual") { box.innerHTML = `<p>${t("notFound")}</p>`; return; } // only own tournaments
   const sch = await window.DATA.api("Schedule", { divisionId: div });
   const g = ((sch && sch.data && sch.data.rows) || []).find(x => String(x.id) === String(id)) || {};
   const rep = await window.DATA.api("GetGameReport", { divisionId: div, gameId: id });
