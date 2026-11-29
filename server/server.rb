@@ -9,7 +9,6 @@
 ENV["TZ"] ||= "Europe/Tallinn"
 Encoding.default_external = Encoding::UTF_8
 Encoding.default_internal = Encoding::UTF_8
-require "webrick"
 require "json"
 require "net/http"
 require "uri"
@@ -176,6 +175,8 @@ if ENV["COLLECT_ONCE"] == "1"
 end
 
 # ---------- HTTP ----------
+# WEBrick is needed only for the web server (not part of Ruby 3+, so not loaded for COLLECT_ONCE).
+require "webrick"
 SERVICES = %w[Schedule Standings LeaderFieldPlayers LeaderGoalkeepers GetGameReport GetTeamDetails].freeze
 
 # Team page: roster, player stats, games. Cached for an hour.

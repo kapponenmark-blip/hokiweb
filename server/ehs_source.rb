@@ -82,6 +82,7 @@ class EhsSource
   # Static site has no server to load things on click: fetch game sheets of
   # finished games and team pages in advance, a few per pass.
   def prefetch(max_reports, max_teams, ended)
+    return unless SINK # backfill only makes sense when sending to Supabase
     @have ||= SINK.existing("GetGameReport-").map { |k| k.sub("GetGameReport-", "") }.to_h { |id| [id, true] }
     @team_at ||= {}
     todo = ended.map { |g| g["id"] } # just finished: fetch the final sheet
