@@ -13,8 +13,8 @@ const LEAGUES: Record<string, { et: string; en: string }> = {
   "21594": { et: "U16", en: "U16" },
 };
 const T = {
-  et: { goal: "Värav!", start: "Mäng algas", final: "Lõpp", ot: "LA", welcome: "Teavitused on sisse lülitatud", welcomeBody: "Saad teate väravatest, mängude algusest ja lõpust." },
-  en: { goal: "Goal!", start: "Game started", final: "Final", ot: "OT", welcome: "Notifications are on", welcomeBody: "You will get goals, game starts and final scores." },
+  et: { goal: "Värav!", start: "Mäng algas", final: "Lõpp", ot: "LA", so: "KV", welcome: "Teavitused on sisse lülitatud", welcomeBody: "Saad teate väravatest, mängude algusest ja lõpust." },
+  en: { goal: "Goal!", start: "Game started", final: "Final", ot: "OT", so: "SO", welcome: "Notifications are on", welcomeBody: "You will get goals, game starts and final scores." },
 };
 type Lang = "et" | "en";
 
@@ -35,7 +35,7 @@ async function leagueName(div: string, lang: Lang) {
   return data ? (lang === "en" && data.en ? data.en : data.et) : "";
 }
 
-type Ev = { kind: "goal" | "start" | "final"; div: string; home: string; away: string; homeId: string; awayId: string; hs: number; as: number; ot?: boolean; extra?: string; gameId: string };
+type Ev = { kind: "goal" | "start" | "final"; div: string; home: string; away: string; homeId: string; awayId: string; hs: number; as: number; ot?: boolean; so?: boolean; extra?: string; gameId: string };
 const q = (s: string) => `"${String(s).replace(/["\\]/g, "")}"`;
 
 async function send(ev: Ev) {
@@ -47,7 +47,7 @@ async function send(ev: Ev) {
     const lang: Lang = s.lang === "en" ? "en" : "et";
     const t = T[lang], ln = await leagueName(ev.div, lang);
     const score = `${ev.home} ${ev.hs}:${ev.as} ${ev.away}`;
-    const title = ev.kind === "goal" ? `🚨 ${t.goal} ${score}` : ev.kind === "start" ? `🏒 ${t.start}: ${ev.home} – ${ev.away}` : `${t.final}: ${score}${ev.ot ? " " + t.ot : ""}`;
+    const title = ev.kind === "goal" ? `🚨 ${t.goal} ${score}` : ev.kind === "start" ? `🏒 ${t.start}: ${ev.home} – ${ev.away}` : `${t.final}: ${score}${ev.so ? " " + t.so : ev.ot ? " " + t.ot : ""}`;
     const body = [ln, ev.extra].filter(Boolean).join(" · ");
     const ok = await push(s, { title, body, tag: `g-${ev.gameId}`, url: `./#g${ev.div}-${encodeURIComponent(ev.gameId)}` });
     if (ok) sent++;
@@ -73,7 +73,10 @@ async function fromGames(o: any, n: any) {
   const { data: tm } = await sb.from("teams").select("id,name,players").in("id", [n.home, n.away]);
   const team = (id: string) => (tm || []).find((x: any) => x.id === id) || { name: "?", players: [] };
   const goals = (n.events || []).filter((e: any) => e.type === "goal");
-  const hs = goals.filter((e: any) => e.side === "home").length, as = goals.length - hs;
+  let hs = goals.filter((e: any) => e.side === "home").length, as = goals.length - hs;
+  const so = hs === as && (n.shootout === "home" || n.shootout === "away");
+  const goalsOnly = { hs, as }; // goal alerts show the score without the shootout goal
+  if (so) { if (n.shootout === "home") hs++; else as++; }
   const base = { div: String(n.league), home: team(n.home).name, away: team(n.away).name, homeId: n.home, awayId: n.away, hs, as, gameId: n.id };
   const out: Ev[] = [];
   if ((o.status || 0) === 0 && n.status === 1) out.push({ ...base, kind: "start" });
@@ -81,9 +84,9 @@ async function fromGames(o: any, n: any) {
   for (const e of goals.filter((e: any) => !oldIds.has(e.id))) {
     const p = (team(n[e.side]).players || []).find((x: any) => x.id === e.scorer);
     const per = e.period === 4 ? "OT" : `P${e.period}`;
-    out.push({ ...base, kind: "goal", extra: [p ? `#${p.nr} ${p.first} ${p.last}` : "", `${per} ${e.time}`].filter(Boolean).join(", ") });
+    out.push({ ...base, hs: goalsOnly.hs, as: goalsOnly.as, kind: "goal", extra: [p ? `#${p.nr} ${p.first} ${p.last}` : "", `${per} ${e.time}`].filter(Boolean).join(", ") });
   }
-  if (o.status !== 4 && n.status === 4) out.push({ ...base, kind: "final", ot: n.period === 4 || goals.some((e: any) => e.period === 4) });
+  if (o.status !== 4 && n.status === 4) out.push({ ...base, kind: "final", so, ot: n.period === 4 || goals.some((e: any) => e.period === 4) });
   return out;
 }
 
@@ -105,7 +108,7 @@ function fromSchedule(o: any, n: any) {
       const min = g.liveTime ? `${Math.floor(+g.liveTime / 60)}:${String(+g.liveTime % 60).padStart(2, "0")}` : "";
       out.push({ ...base, kind: "goal", extra: min });
     }
-    if (!wasFinal && isFinal && wasOn) out.push({ ...base, kind: "final", ot: !!(g.isOvertime || g.isShootOut) });
+    if (!wasFinal && isFinal && wasOn) out.push({ ...base, kind: "final", so: !!g.isShootOut, ot: !!g.isOvertime });
   }
   return out;
 }

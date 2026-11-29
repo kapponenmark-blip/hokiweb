@@ -345,6 +345,7 @@ function sheet(d, g) {
   const sg = g || {};
   const live = g ? isLive(g) : (gd.gameStatus > 0 && gd.gameStatus !== 4);
   const per = [sg.periodResults1, sg.periodResults2, sg.periodResults3, sg.periodResultsOT].filter(x => x && x !== "");
+  if (sg.shootout) per.push(t("so2") + ": " + (sg.shootout === "home" ? sg.homeTeamLongName : sg.awayTeamLongName));
   const lg = leagueById(sg.divisionId || G.div);
   const meta = [lg ? lname(lg) : gd.divisionLongname, sg.stage ? stageName(sg.stage) : "", sg.scheduledDate ? dayLabel(dKey(sg)) : "", sg.scheduledTime, (sg.location && sg.location.longname) || (gd.location && gd.location.longname)].filter(Boolean).map(esc).join(" · ");
   const status = live ? `<span class="badge live">${esc(liveLabel(sg))}</span>` : gd.gameStatus === 4 ? `<span class="badge fin">${t("final")}${esc(suffix(sg))}</span>` : "";

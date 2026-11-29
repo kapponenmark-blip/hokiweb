@@ -19,6 +19,7 @@ const T = {
     byGroup: "Igaüks igaühega alagrupi sees", poTitle: "Play-off", poTeams: "Play-off meeskondi", poSeed: "Paigutus tabeli järgi (alagruppide puhul ristamisi)", poDate: "Kuupäev", poMake: "Näita paare", poSave: "Salvesta play-off mängud", poNext: "Loo järgmine ring", poNotDone: "Praeguse ringi kõik mängud pole veel lõppenud (või mõni lõppes viigiga).", poDone: "Play-off on valmis – finaal on mängitud.", poExists: "Play-off on juba alustatud:", poNeed: "Play-off jaoks on vaja vähemalt kahte meeskonda tabelis.", poSaved: "Play-off mängud salvestatud.",
     brand: "Turniiri kujundus", color: "Turniiri värv", logo: "Logo", upload: "Laadi pilt üles", removeImg: "Eemalda", sponsors: "Toetajad", spName: "Nimi", spUrl: "Veebileht (https://…)", addSponsor: "+ Lisa toetaja", brandHelp: "Logo ja toetajad on näha turniiri lehel ja mängude protokollides. Pilt kuni 1 MB (PNG, JPG, WEBP).", uploadErr: "Pildi üleslaadimine ei õnnestunud.",
     secs: "Sekretärid", secsHelp: "Sekretär saab sisse logida ja hallata ainult seda turniiri: meeskonnad, mängud, protokollid.", secEmail: "E-post", secPw: "Parool (vähemalt 8 märki, uuele kasutajale)", secAdd: "Lisa sekretär", secNone: "Sekretäre pole.", secRemove: "Eemalda", confirmSecRemove: "Eemaldada sekretär sellest turniirist?", secAdded: "Sekretär lisatud.", secCreated: "Uus kasutaja loodud – anna sekretärile e-post ja parool.",
+    shootout: "Karistusvisete seeria – võitja", soNone: "Pole", confirmTie: "Seis on viigis. Kas karistusvisete seeria võitja on valitud? Play-offis ja tabelis on vaja võitjat.", soWin: "KV võitja",
     gChange: "Väravavahi vahetus", inNet: "Väravas", emptyNet: "Tühi värav (väravavaht välja)", newGoalie: "Uus väravavaht / tühi värav", goalieEv: "Väravavaht", netEmpty: "tühi värav", gChangeHelp: "Pealelöögid ja lastud väravad arvestatakse sellele väravavahile, kes on parajasti väravas.",
     startGoalie: "Alustav väravavaht", pickGoalie: "Vali alustav väravavaht – muidu ei arvestata tõrjeid.", noGoalie: "Koosseisus pole väravavahti.",
     coach: "Peatreener", coachPh: "Ees- ja perekonnanimi", rosterT: "Koosseis", nr: "Nr", first: "Eesnimi", last: "Perekonnanimi", pos: "Pos.", line: "Viisik",
@@ -47,6 +48,7 @@ const T = {
     byGroup: "Round robin inside each group", poTitle: "Playoffs", poTeams: "Playoff teams", poSeed: "Seeded by the standings (crossed between groups)", poDate: "Date", poMake: "Show pairs", poSave: "Save playoff games", poNext: "Create next round", poNotDone: "Not all games of the current round are finished yet (or one ended in a tie).", poDone: "The playoffs are complete – the final has been played.", poExists: "The playoffs have started:", poNeed: "The playoffs need at least two teams in the standings.", poSaved: "Playoff games saved.",
     brand: "Tournament design", color: "Tournament colour", logo: "Logo", upload: "Upload image", removeImg: "Remove", sponsors: "Sponsors", spName: "Name", spUrl: "Website (https://…)", addSponsor: "+ Add sponsor", brandHelp: "The logo and sponsors show on the tournament page and in the game sheets. Image up to 1 MB (PNG, JPG, WEBP).", uploadErr: "The image could not be uploaded.",
     secs: "Secretaries", secsHelp: "A secretary can sign in and manage only this tournament: teams, games, game sheets.", secEmail: "E-mail", secPw: "Password (at least 8 characters, for a new user)", secAdd: "Add secretary", secNone: "No secretaries.", secRemove: "Remove", confirmSecRemove: "Remove the secretary from this tournament?", secAdded: "Secretary added.", secCreated: "New user created – give the secretary the e-mail and password.",
+    shootout: "Shootout – winner", soNone: "None", confirmTie: "The score is tied. Has the shootout winner been chosen? The standings and playoffs need a winner.", soWin: "SO winner",
     gChange: "Goalie change", inNet: "In goal", emptyNet: "Empty net (goalie pulled)", newGoalie: "New goalie / empty net", goalieEv: "Goalie", netEmpty: "empty net", gChangeHelp: "Shots and goals against are counted for the goalie who is in goal at that moment.",
     startGoalie: "Starting goalie", pickGoalie: "Choose the starting goalie – otherwise saves are not counted.", noGoalie: "No goalie in the lineup.",
     coach: "Head coach", coachPh: "First and last name", rosterT: "Roster", nr: "No.", first: "First name", last: "Last name", pos: "Pos.", line: "Line",
@@ -87,7 +89,7 @@ async function load() {
   A.doc = {
     tournaments: Object.fromEntries(tours.filter(x => mayEdit(x.id)).map(x => [String(x.id), { id: String(x.id), et: x.et, en: x.en || "", created: Date.parse(x.created_at), logo: x.logo || "", color: x.color || "", sponsors: Array.isArray(x.sponsors) ? x.sponsors : [] }])),
     teams: Object.fromEntries(teams.filter(x => A.role.admin || mayEdit(x.tournament)).map(x => [x.id, { id: x.id, name: x.name, tournament: x.tournament == null ? "" : String(x.tournament), coach: x.coach || "", grp: x.grp || "", players: x.players || [] }])),
-    games: Object.fromEntries(games.filter(x => A.role.admin || mayEdit(x.league)).map(x => [x.id, { id: x.id, league: x.league, stage: x.stage || "", officials: x.officials || "", date: x.date, time: x.time, venue: x.venue || "", home: x.home, away: x.away, periodLength: x.period_length, status: x.status, period: x.period, shots: x.shots || { home: 0, away: 0 }, lineup: x.lineup || {}, events: x.events || [] }]))
+    games: Object.fromEntries(games.filter(x => A.role.admin || mayEdit(x.league)).map(x => [x.id, { id: x.id, league: x.league, stage: x.stage || "", officials: x.officials || "", shootout: x.shootout || "", date: x.date, time: x.time, venue: x.venue || "", home: x.home, away: x.away, periodLength: x.period_length, status: x.status, period: x.period, shots: x.shots || { home: 0, away: 0 }, lineup: x.lineup || {}, events: x.events || [] }]))
   };
   A.leagues = (A.role.admin ? C.leagues : []).concat(tours.filter(x => mayEdit(x.id)).map(x => ({ id: x.id, et: x.et, en: x.en || x.et })));
 }
@@ -95,7 +97,7 @@ async function load() {
 // role: admin sees everything; a secretary only the tournaments given to them
 A.role = { admin: false, tournaments: [] };
 const mayEdit = id => A.role.admin || (id != null && id !== "" && A.role.tournaments.map(String).includes(String(id)));
-const gameRow = g => ({ id: g.id, stage: g.stage || null, officials: g.officials || null, league: +g.league, date: g.date, time: g.time, venue: g.venue, home: g.home, away: g.away, period_length: +g.periodLength || 20, status: g.status, period: g.period, shots: g.shots, lineup: g.lineup, events: g.events, updated_at: new Date().toISOString() });
+const gameRow = g => ({ id: g.id, stage: g.stage || null, officials: g.officials || null, shootout: g.shootout === "home" || g.shootout === "away" ? g.shootout : null, league: +g.league, date: g.date, time: g.time, venue: g.venue, home: g.home, away: g.away, period_length: +g.periodLength || 20, status: g.status, period: g.period, shots: g.shots, lineup: g.lineup, events: g.events, updated_at: new Date().toISOString() });
 async function saveGame(g) { chk(await sb.from("games").upsert(gameRow(g))); }
 
 async function runOp(o) {
@@ -154,6 +156,7 @@ async function runOp(o) {
       }
       await saveGame(g); break;
     }
+    case "shootout": { const g = game(); g.shootout = o.side === "home" || o.side === "away" ? o.side : ""; await saveGame(g); break; }
     case "goalie": { const g = game(); g.lineup = Object.assign({}, g.lineup); g.lineup.goalie = Object.assign({}, g.lineup.goalie, { [o.side]: o.player || "" }); await saveGame(g); break; }
     case "lineup": { const g = game(); g.lineup = Object.assign({}, g.lineup, { [o.side]: o.players }); await saveGame(g); break; }
     case "addEvent": {
@@ -308,7 +311,7 @@ function vGames() {
   <div class="card list">${games.length ? games.map(g => { const s = score(g); return `<button class="item" type="button" data-open="${esc(g.id)}">
       <span class="muted">${esc(g.date)}<br>${esc(g.time)}</span>
       <span><b>${esc(team(g.home).name)} – ${esc(team(g.away).name)}</b><br><span class="muted">${esc(leagueName(g.league))}${g.stage ? " · " + esc(stageLabel(g.stage)) : ""}${g.venue ? " · " + esc(g.venue) : ""}</span></span>
-      <span>${g.status ? `<b>${s.home}:${s.away}</b> ` : ""}${statusChip(g)}</span></button>`; }).join("") : `<p class="muted">${t("noGames")}</p>`}</div>`;
+      <span>${g.status ? `<b>${s.home}:${s.away}</b>${g.shootout && s.home === s.away ? ` <span class="muted">(${t("soWin")}: ${esc(team(g[g.shootout]).name)})</span>` : ""} ` : ""}${statusChip(g)}</span></button>`; }).join("") : `<p class="muted">${t("noGames")}</p>`}</div>`;
 }
 
 function vTeams() {
@@ -407,6 +410,8 @@ function vGame() {
       <div class="sc"><div class="tm" style="text-align:right">${esc(h.name)}</div><div class="big">${s.home}:${s.away}</div><div class="tm" style="text-align:left">${esc(a.name)}</div></div>
       <div>${statusChip(g)}</div>
       <div class="seg" role="group" aria-label="${esc(t("period"))}">${[1, 2, 3, 4].map(per).join("")}</div>
+      ${g.status !== 0 && s.home === s.away ? `<div class="so"><div class="muted" style="color:#9fb3c8;margin-top:12px">${t("shootout")}</div><div class="seg" role="group" aria-label="${esc(t("shootout"))}">
+        <button type="button" data-so="" aria-pressed="${!g.shootout}">${t("soNone")}</button><button type="button" data-so="home" aria-pressed="${g.shootout === "home"}">${esc(h.name)}</button><button type="button" data-so="away" aria-pressed="${g.shootout === "away"}">${esc(a.name)}</button></div></div>` : ""}
       <div class="row" style="justify-content:center;margin-top:12px">
         ${g.status !== 1 ? `<button class="btn" type="button" data-status="1">${g.status === 4 ? t("backLive") : t("start")}</button>` : ""}
         ${g.status === 1 ? `<button class="btn red" type="button" data-status="4">${t("finish")}</button>` : ""}
@@ -466,14 +471,15 @@ function vGen() {
 /* ---------- playoffs: seeded bracket from the standings, next round from the winners ---------- */
 const PO = ["R16", "QF", "SF", "F"];
 const stageLabel = st => { const [k, n] = String(st || "").split(":"); return t("st" + k) + (n && k !== "F" && k !== "3P" ? " " + n : ""); };
-const winnerOf = g => { if (!g || g.status !== 4) return null; const s = score(g); return s.home > s.away ? g.home : s.away > s.home ? g.away : null; };
+const winnerOf = g => { if (!g || g.status !== 4) return null; const s = score(g); return s.home > s.away ? g.home : s.away > s.home ? g.away : g.shootout === "home" ? g.home : g.shootout === "away" ? g.away : null; };
 const loserOf = g => { const w = winnerOf(g); return w ? (w === g.home ? g.away : g.home) : null; };
 // standings of the regular / group games: [[group, [teamId…]]…]
 function poTable(tour) {
   const tab = {};
   allTeams().filter(x => String(x.tournament) === String(tour)).forEach(x => { tab[x.id] = { id: x.id, grp: x.grp || "", p: 0, gd: 0, gf: 0 }; });
   Object.values(A.doc.games).filter(g => String(g.league) === String(tour) && g.status === 4 && !g.stage).forEach(g => {
-    const s = score(g), ot = g.events.some(e => e.type === "goal" && e.period === 4) || g.period === 4;
+    const s = Object.assign({}, score(g)), ot = g.events.some(e => e.type === "goal" && e.period === 4) || g.period === 4 || (s.home === s.away && !!g.shootout);
+    if (s.home === s.away && g.shootout) s[g.shootout]++;
     [[g.home, s.home, s.away], [g.away, s.away, s.home]].forEach(([id, f, a]) => { const x = tab[id]; if (!x) return; x.gf += f; x.gd += f - a; x.p += f > a ? 2 : (f < a && ot ? 1 : 0); });
   });
   const by = {}; Object.values(tab).forEach(x => (by[x.grp] = by[x.grp] || []).push(x));
@@ -678,8 +684,9 @@ document.addEventListener("click", async e => {
   else if (d.act === "deleteGame") { if (confirm(t("confirmDelGame")) && await op({ op: "deleteGame", id: g.id })) { A.view = "games"; render(); } }
   else if (d.act === "cancelEv") { A.form = null; render(); }
   else if (d.ev) { A.form = { gameId: g.id, type: d.ev, side: d.side }; render(); }
+  else if (d.so !== undefined && g) op({ op: "shootout", id: g.id, side: d.so });
   else if (d.period) op({ op: "status", id: g.id, status: g.status, period: +d.period });
-  else if (d.status) { if (d.status === "4" && !confirm(t("confirmFinish"))) return; op({ op: "status", id: g.id, status: +d.status }); }
+  else if (d.status) { if (d.status === "4") { const sc = score(g); if (sc.home === sc.away && !g.shootout ? !confirm(t("confirmTie")) : !confirm(t("confirmFinish"))) return; } op({ op: "status", id: g.id, status: +d.status }); }
   else if (d.shot) op({ op: "shot", id: g.id, side: d.shot, delta: +d.d });
   else if (d.del) { if (confirm(t("confirmDelEv"))) op({ op: "deleteEvent", id: g.id, eventId: d.del }); }
 });

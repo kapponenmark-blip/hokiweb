@@ -3,7 +3,7 @@
 const C = window.CONFIG;
 const lang = (() => { try { const l = localStorage.getItem("eh-lang"); return l === "en" ? "en" : "et"; } catch (e) { return "et"; } })();
 const T = {
-  et: { sheet: "Mängu protokoll", final: "Lõpptulemus", live: "Mäng käib", notStarted: "Pole alanud", periods: "Kolmandikud", ot: "LA", so: "VV", venue: "Areen", date: "Kuupäev", officials: "Kohtunikud",
+  et: { sheet: "Mängu protokoll", final: "Lõpptulemus", live: "Mäng käib", notStarted: "Pole alanud", periods: "Kolmandikud", ot: "LA", so: "KV", venue: "Areen", date: "Kuupäev", officials: "Kohtunikud",
     lineup: "Koosseis", nr: "Nr", player: "Mängija", pos: "Pos", g: "V", a: "S", pim: "KM", goalies: "Väravavahid", sa: "Pealelöögid", ga: "LV", sv: "T%",
     goals: "Väravad", time: "Aeg", team: "Meeskond", score: "Seis", scorer: "Värava autor", assists: "Söödud", str: "Koosseis", pens: "Karistused", min: "Min", offence: "Rikkumine",
     stats: "Statistika", shots: "Pealelöögid", pp: "Arvuline ülekaal", none: "—", sign: "Allkirjad", ref: "Peakohtunik", sec: "Sekretär", coachH: "Kodumeeskonna treener", coachA: "Võõrsil meeskonna treener",

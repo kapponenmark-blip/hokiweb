@@ -113,3 +113,4 @@ alter table public.push_subs add column if not exists games text[] not null defa
 --   can_edit(tournament) and my_role(); write policies use can_edit;
 --   public storage bucket "brand" (folder = tournament id).
 -- Secretary sign-ins are created by the Edge Function supabase/functions/secretaries.
+-- games.shootout ('home' | 'away'): winner of a tied game's shootout, adds one goal to the final score (migration games_shootout).

@@ -66,15 +66,18 @@ function row(g) {
   const h = team(g.home), a = team(g.away);
   const per = [[0, 0], [0, 0], [0, 0], [0, 0]];
   (g.events || []).forEach(e => { if (e.type === "goal") per[e.period - 1][e.side === "home" ? 0 : 1]++; });
-  const hs = per.reduce((x, p) => x + p[0], 0), as = per.reduce((x, p) => x + p[1], 0);
-  const ot = per[3][0] + per[3][1] > 0 || g.period === 4;
+  let hs = per.reduce((x, p) => x + p[0], 0), as = per.reduce((x, p) => x + p[1], 0);
+  // shootout: tied after overtime, the winner gets one goal in the final score
+  const so = hs === as && (g.shootout === "home" || g.shootout === "away") ? g.shootout : "";
+  if (so === "home") hs++; else if (so === "away") as++;
+  const ot = per[3][0] + per[3][1] > 0 || g.period === 4 || !!so;
   const live = g.status === 1;
   const plen = (g.period_length || 20) * 60;
   const last = Math.max(0, ...(g.events || []).map(e => secs(e, g)));
   return { id: g.id, divisionId: +g.league, scheduledDate: { value: g.date }, scheduledTime: g.time, location: { longname: g.venue },
     homeTeamId: g.home, homeTeamLongName: h.name, awayTeamId: g.away, awayTeamLongName: a.name,
     homeTeamScore: g.status > 0 ? hs : null, awayTeamScore: g.status > 0 ? as : null, gameStatus: g.status,
-    isOvertime: ot, isShootOut: false, periodResults1: per[0].join(":"), periodResults2: per[1].join(":"), periodResults3: per[2].join(":"), periodResultsOT: ot ? per[3].join(":") : "",
+    isOvertime: ot, isShootOut: !!so, shootout: so, periodResults1: per[0].join(":"), periodResults2: per[1].join(":"), periodResults3: per[2].join(":"), periodResultsOT: ot ? per[3].join(":") : "",
     liveTime: live ? Math.max(last, (g.period - 1) * plen + 1) : 0, liveTimeGamePhase: live ? "P" + g.period : null,
     labels: live ? ["LIVE"] : g.status === 4 ? ["FINISHED"] : [], manual: true, stage: g.stage || "", officials: g.officials || "" };
 }
@@ -132,7 +135,8 @@ const gk = (side, t) => { const G = goalieStats(g, side, t);
   const net = (side, t) => { const G = goalieStats(g, side, t); if (G.now === null) return null; if (!G.now) return { empty: true }; const p = (t.players || []).find(x => x.id === G.now); return p ? { id: p.id, nr: p.nr, first: p.first, last: p.last } : null; };
   const ts = side => { const opp = side === "home" ? "away" : "home"; return { shotsOnGoal: +(g.shots || {})[side] || 0, penaltyMinutes: pens[side].reduce((x, p) => x + p.penaltyLength / 60, 0),
     powerplayGoals: goals[side].filter(x => x.gameStrength === "PP").length, powerplayOpportunities: pens[opp].filter(x => x.penaltyLength <= 240).length }; };
-  return ok({ gameData: { id: g.id, homeTeamLongname: h.name, awayTeamLongname: a.name, homeTeamScore: score.home, awayTeamScore: score.away, gameStatus: g.status, location: { longname: g.venue }, inNet: { home: net("home", h), away: net("away", a) } },
+  const rw = row(g);
+  return ok({ gameData: { id: g.id, homeTeamLongname: h.name, awayTeamLongname: a.name, homeTeamScore: g.status > 0 ? rw.homeTeamScore : score.home, awayTeamScore: g.status > 0 ? rw.awayTeamScore : score.away, shootout: rw.shootout, gameStatus: g.status, location: { longname: g.venue }, inNet: { home: net("home", h), away: net("away", a) } },
     homeGoals: goals.home, awayGoals: goals.away, homePenalties: pens.home, awayPenalties: pens.away,
     homeFieldPlayers: fp("home", h), awayFieldPlayers: fp("away", a), homeGoalKeepers: gk("home", h), awayGoalKeepers: gk("away", a),
     homeTeamStats: ts("home"), awayTeamStats: ts("away") });
@@ -195,7 +199,7 @@ function teamDetails(id, div) {
   const games = Object.values(M.games).filter(g => g.home === id || g.away === id).sort((a, b) => (a.date.split(".").reverse().join("") + a.time).localeCompare(b.date.split(".").reverse().join("") + b.time)).map(g => {
     const r = row(g), home = g.home === id; const my = home ? r.homeTeamScore : r.awayTeamScore, op = home ? r.awayTeamScore : r.homeTeamScore;
     return { id: g.id, isHomeGame: home ? 1 : 0, opponentTeamLongname: team(home ? g.away : g.home).name, scheduledDate: { value: g.date }, scheduledTime: g.time, status: g.status,
-      score: g.status > 0 ? my + ":" + op : "", gameVictoryState: g.status === 4 ? (my > op ? "W" : my < op ? "L" : "") : "", isOvertime: r.isOvertime ? 1 : 0 };
+      score: g.status > 0 ? my + ":" + op : "", gameVictoryState: g.status === 4 ? (my > op ? "W" : my < op ? "L" : "") + (r.isShootOut ? "SO" : "") : "", isOvertime: r.isOvertime ? 1 : 0, isShootout: r.isShootOut ? 1 : 0 };
   });
   return ok({ teamData: { id, teamLongname: t.name, coach: t.coach || "" }, teamRoster: t.players.map(p => ({ id: p.id, playerJerseyNr: p.nr, playerFirstname: p.first, playerLastname: p.last, position: p.pos === "D" || p.pos === "G" ? p.pos : "F", nation: "" })),
     playerStats: leaders(div, id), goalkeeperStats: goalieLeaders(div, id), games });
