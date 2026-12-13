@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuu parim – hääleta | Hokiweb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var th=localStorage.getItem("eh-theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=19">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="description" content="Kuu parim: vali iga Eesti hokiliiga kuu parim mängija. Unibet Hokiliiga, Naiste Hokiliiga, U19 ja U16.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hokiweb">
+<meta property="og:title" content="Kuu parim – hääleta | Hokiweb">
+<meta property="og:description" content="Vali iga liiga kuu parim mängija.">
+<meta property="og:url" content="https://hokiweb.eu/haaleta/">
+<link rel="canonical" href="https://hokiweb.eu/haaleta/">
+<meta property="og:image" content="https://hokiweb.eu/icons/og.png">
+<meta name="theme-color" content="#0072ce">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2218%22 fill=%22%230072ce%22/%3E%3Cellipse cx=%2220%22 cy=%2224%22 rx=%228%22 ry=%223.5%22 fill=%22white%22/%3E%3C/svg%3E">
+<style>
+  .vote-hero{background:var(--blue);color:#fff;padding-block:28px 34px}
+  .vote-hero h1{font-size:clamp(34px,7vw,56px);margin:0;line-height:1}
+  .vote-hero p{margin:10px 0 0;opacity:.9;max-width:640px}
+  .vtabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+  .vtabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:600;min-height:40px}
+  .vtabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .poll{margin-top:20px}
+  .poll h2{margin:0 0 4px;font-size:28px}
+  .poll .meta{color:var(--mute);font-size:14px;margin:0 0 14px}
+  .cands{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+  .cand{position:relative;display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;overflow:hidden}
+  .cand:hover:not(:disabled){border-color:var(--blue2)}
+  .cand:disabled{cursor:default}
+  .cand.mine{border-color:var(--blue)}
+  .cand .bar{position:absolute;inset:0 auto 0 0;background:light-dark(rgba(0,114,206,.10),rgba(61,155,233,.16));z-index:0;transition:width .6s}
+  .cand > *:not(.bar){position:relative;z-index:1}
+  .cand .pos{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font:700 15px "Roboto Condensed",sans-serif}
+  .cand .pos.g{background:var(--navy)}
+  .cand .nm{font:700 20px/1.15 "Roboto Condensed",sans-serif}
+  .cand .tm{color:var(--mute);font-size:14px}
+  .cand .st{font-size:14px;margin-top:2px}
+  .cand .pct{margin-left:auto;font:700 22px "Roboto Condensed",sans-serif;padding-left:8px}
+  .cand .tick{margin-left:auto;color:var(--blue2);font-weight:700}
+  .msg{margin:14px 0 0;font-weight:600}
+  .msg.err{color:var(--red)}
+  .note{color:var(--mute);font-size:13px;margin-top:22px;max-width:720px}
+  .back{display:inline-block;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 26 L24 10 M24 10 l4 0 0 4" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="27" rx="5" ry="2.2" fill="currentColor"/></svg>
+      <span>Hokiweb</span>
+    </a>
+    <div class="lang" role="group" aria-label="Keel / Language">
+      <button type="button" data-lang="et">EST</button>
+      <button type="button" data-lang="en">ENG</button>
+    </div>
+  </div>
+</header>
+
+<section class="vote-hero">
+  <div class="wrap">
+    <h1 id="vTitle">Kuu parim</h1>
+    <p id="vLead"></p>
+  </div>
+</section>
+
+<main class="band">
+  <div class="wrap">
+    <div class="vtabs" id="vTabs" role="group"></div>
+    <div id="vBody"><p class="empty" id="vLoading">Laadin…</p></div>
+    <p class="note" id="vNote"></p>
+    <a class="back" href="./" id="vBack">← hokiweb.eu</a>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="config.js?v=19"></script>
+<script>
+{
+const C = window.CONFIG;
+const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { auth: { persistSession: false } });
+const T = {
+  et: { title: "Kuu parim", lead: "Vali iga liiga kuu parim mängija. Kandidaadid on kuu resultatiivseimad mängijad ja parim väravavaht.",
+        months: ["jaanuari", "veebruari", "märtsi", "aprilli", "mai", "juuni", "juuli", "augusti", "septembri", "oktoobri", "novembri", "detsembri"],
+        best: m => `${m[0].toUpperCase() + m.slice(1)} parim`, open: d => `Hääletus on avatud kuni ${d}`, closed: "Hääletus on lõppenud",
+        games: n => `${n} ${n === 1 ? "mäng" : "mängu"}`, pts: "p", gk: "VV", f: "RÜ", saves: "tõrjet",
+        tap: "Vajuta mängijale, et hääletada.", ok: "Aitäh! Sinu hääl on arvesse võetud. Tulemused avalikustame pärast hääletuse lõppu.", counted: "Sinu hääl on arvesse võetud. Tulemused avalikustame pärast hääletuse lõppu.", already: "Sellest seadmest on selles liigas juba hääletatud.",
+        limit: "Sellest võrgust on selles liigas antud juba mitu häält.", closedMsg: "Hääletus on lõppenud.", fail: "Hääletamine ei õnnestunud. Proovi uuesti.",
+        votes: n => `${n} ${n === 1 ? "hääl" : "häält"}`, winner: "Fännide valik", none: "Praegu ei ole avatud hääletust. Uus algab iga kuu esimesel päeval.",
+        note: "Igast seadmest saab igas liigas hääletada ühe korra. Hääletuse ajal hoiame ainult anonüümset seadme- ja võrgutunnust (räsi), et vältida korduvat hääletamist; pärast hääletuse lõppu jäävad alles ainult kogusummad.",
+        loading: "Laadin…" },
+  en: { title: "Player of the month", lead: "Pick each league's player of the month. The candidates are the month's top scorers and the best goalkeeper.",
+        months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        best: m => `${m}: best player`, open: d => `Voting is open until ${d}`, closed: "Voting has ended",
+        games: n => `${n} ${n === 1 ? "game" : "games"}`, pts: "pts", gk: "G", f: "F", saves: "saves",
+        tap: "Tap a player to vote.", ok: "Thank you! Your vote has been counted. Results will be published when voting closes.", counted: "Your vote has been counted. Results will be published when voting closes.", already: "This device has already voted in this league.",
+        limit: "Several votes have already come from this network in this league.", closedMsg: "Voting has ended.", fail: "Voting failed. Please try again.",
+        votes: n => `${n} ${n === 1 ? "vote" : "votes"}`, winner: "Fans' choice", none: "There is no open vote right now. A new one starts on the first day of every month.",
+        note: "Each device can vote once per league. While voting is open we keep only an anonymous device and network identifier (hashed) to prevent repeat voting; after it closes only the totals remain.",
+        loading: "Loading…" }
+};
+const LEAGUES = Object.fromEntries(C.leagues.map(l => [l.id, l]));
+let lang = (() => { try { return localStorage.getItem("eh-lang") || C.defaultLang; } catch (e) { return C.defaultLang; } })();
+if (!T[lang]) lang = "et";
+const t = k => T[lang][k];
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const device = (() => {
+  try {
+    let d = localStorage.getItem("eh-voter");
+    if (!d) { const b = new Uint8Array(16); crypto.getRandomValues(b); d = Array.from(b, x => x.toString(16).padStart(2, "0")).join(""); localStorage.setItem("eh-voter", d); }
+    return d;
+  } catch (e) { return null; }
+})();
+
+let polls = [], cur = null;
+const state = {}; // poll id -> { mine, results, msg, err }
+
+function fmtDate(iso) {
+  const d = new Date(iso);
+  return d.toLocaleString(lang === "et" ? "et-EE" : "en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Tallinn" });
+}
+function monthName(m) { const d = new Date(m + "T12:00:00Z"); return t("months")[d.getUTCMonth()]; }
+const isOpen = p => !p.results && new Date(p.closes_at) > new Date() && new Date(p.opens_at) <= new Date();
+const leagueName = id => (LEAGUES[id] || {})[lang] || (LEAGUES[id] || {}).et || id;
+
+function statLine(c) {
+  if (c.pos === "G") {
+    const pct = c.sa ? (100 * c.sv / c.sa).toFixed(1).replace(".", lang === "et" ? "," : ".") : "–";
+    return `${t("games")(c.gp)} · ${pct}% · ${c.sv}/${c.sa} ${t("saves")}`;
+  }
+  return `${t("games")(c.gp)} · ${c.g}+${c.a} = <b>${c.pts} ${t("pts")}</b>`;
+}
+
+function render() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $("#vTitle").textContent = t("title");
+  $("#vLead").textContent = t("lead");
+  $("#vNote").textContent = t("note");
+  if (!polls.length) { $("#vTabs").innerHTML = ""; $("#vBody").innerHTML = `<p class="empty">${esc(t("none"))}</p>`; return; }
+  $("#vTabs").innerHTML = polls.map(p => `<button type="button" data-poll="${p.id}" aria-pressed="${p.id === cur.id}">${esc(leagueName(p.division))}</button>`).join("");
+  const p = cur, s = state[p.id] || {}, open = isOpen(p);
+  const res = s.results || [];
+  const total = res.reduce((x, r) => x + r.votes, 0);
+  const votesOf = id => (res.find(r => r.id === id) || { votes: 0 }).votes;
+  const showRes = !open;
+  const top = showRes && total ? Math.max(...res.map(r => r.votes)) : -1;
+  const cands = p.candidates.map(c => {
+    const v = votesOf(c.id), pct = total ? Math.round(100 * v / total) : 0;
+    const mine = s.mine === c.id;
+    const win = !open && v === top && v > 0;
+    return `<button type="button" class="cand${mine ? " mine" : ""}" data-player="${c.id}" ${open && s.mine == null ? "" : "disabled"}>
+      ${showRes ? `<span class="bar" style="width:${pct}%"></span>` : ""}
+      <span class="pos${c.pos === "G" ? " g" : ""}">${c.pos === "G" ? t("gk") : t("f")}</span>
+      <span><span class="nm">${esc(c.first)} ${esc(c.last)}</span><span class="tm"> · ${esc(c.team)}</span>
+      <span class="st" style="display:block">${statLine(c)}</span>${win ? `<span class="st" style="display:block;color:var(--blue2);font-weight:700">🏆 ${esc(t("winner"))}</span>` : ""}</span>
+      ${showRes ? `<span class="pct">${pct}%</span>` : mine ? `<span class="tick">✓</span>` : ""}
+    </button>`;
+  }).join("");
+  const meta = open ? `${t("open")(fmtDate(p.closes_at))}${s.mine == null ? " · " + t("tap") : ""}` : t("closed");
+  $("#vBody").innerHTML = `<div class="poll">
+    <h2>${esc(t("best")(monthName(p.month)))}: ${esc(leagueName(p.division))}</h2>
+    <p class="meta">${esc(meta)}${showRes && total ? " · " + esc(t("votes")(total)) : ""}</p>
+    <div class="cands">${cands}</div>
+    ${s.msg ? `<p class="msg${s.err ? " err" : ""}">${esc(s.msg)}</p>` : open && s.mine != null ? `<p class="msg">${esc(t("counted"))}</p>` : ""}
+  </div>`;
+}
+
+async function loadState(p) {
+  const st = state[p.id] = state[p.id] || {};
+  if (device && isOpen(p)) {
+    const { data } = await sb.rpc("fan_my_vote", { p_poll: p.id, p_device: device });
+    st.mine = data == null ? null : data;
+  }
+  if (!isOpen(p)) {
+    const { data } = await sb.rpc("fan_results", { p_poll: p.id });
+    st.results = data || [];
+  }
+}
+
+async function vote(playerId) {
+  const p = cur, st = state[p.id] = state[p.id] || {};
+  if (!device) { st.msg = t("fail"); st.err = true; render(); return; }
+  document.querySelectorAll(".cand").forEach(b => b.disabled = true);
+  const { data, error } = await sb.rpc("fan_vote", { p_poll: p.id, p_player: playerId, p_device: device });
+  const r = error ? "fail" : data;
+  st.err = r !== "ok";
+  st.msg = { ok: t("ok"), already: t("already"), limit: t("limit"), closed: t("closedMsg") }[r] || t("fail");
+  if (r === "ok") st.mine = playerId;
+  await loadState(p);
+  if (r === "limit") st.mine = st.mine ?? null;
+  render();
+}
+
+async function start() {
+  $("#vLoading").textContent = t("loading");
+  // Latest month that has polls; open polls first.
+  const { data, error } = await sb.from("fan_polls").select("id,month,division,candidates,opens_at,closes_at,results").order("month", { ascending: false });
+  if (error) { $("#vBody").innerHTML = `<p class="empty">${esc(t("fail"))}</p>`; return; }
+  const latest = (data || [])[0] && data[0].month;
+  const order = C.leagues.map(l => l.id);
+  polls = (data || []).filter(p => p.month === latest).sort((a, b) => order.indexOf(a.division) - order.indexOf(b.division));
+  const want = +(new URLSearchParams(location.search).get("liiga") || 0);
+  cur = polls.find(p => p.division === want) || polls[0] || null;
+  if (cur) await loadState(cur);
+  render();
+}
+
+document.addEventListener("click", async e => {
+  const lb = e.target.closest(".lang button");
+  if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("eh-lang", lang); } catch (x) {} render(); return; }
+  const tb = e.target.closest("[data-poll]");
+  if (tb) {
+    cur = polls.find(p => p.id === +tb.dataset.poll); render();
+    await loadState(cur); render();
+    const u = new URL(location.href); u.searchParams.set("liiga", cur.division); history.replaceState(null, "", u);
+    return;
+  }
+  const cb = e.target.closest(".cand");
+  if (cb && !cb.disabled) vote(+cb.dataset.player);
+});
+start();
+}
+</script>
+</body>
+</html>
