@@ -14,7 +14,7 @@ MONTHS = %w[jaanuari veebruari märtsi aprilli mai juuni juuli augusti septembri
 NOM = %w[Jaanuar Veebruar Märts Aprill Mai Juuni Juuli August September Oktoober November Detsember]
 
 def polls
-  uri = URI("https://rznoiubjbcjivrzveumr.supabase.co/rest/v1/fan_polls?select=*&order=month.desc")
+  uri = URI("https://rznoiubjbcjivrzveumr.supabase.co/rest/v1/fan_polls?select=*&test=eq.false&order=month.desc")
   req = Net::HTTP::Get.new(uri)
   req["apikey"] = Story::SB_KEY; req["Authorization"] = "Bearer #{Story::SB_KEY}"; req["Accept-Encoding"] = "identity"
   res = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { |h| h.request(req) }

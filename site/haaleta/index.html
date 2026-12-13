@@ -122,6 +122,8 @@ const device = (() => {
   } catch (e) { return null; }
 })();
 
+// ?test in the link shows the hidden test polls instead of the real ones.
+const TEST = new URLSearchParams(location.search).has("test");
 let polls = [], cur = null;
 const state = {}; // poll id -> { mine, results, msg, err }
 
@@ -144,7 +146,7 @@ function statLine(c) {
 function render() {
   document.documentElement.lang = lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  $("#vTitle").textContent = t("title");
+  $("#vTitle").textContent = (TEST ? "TEST · " : "") + t("title");
   $("#vLead").textContent = t("lead");
   $("#vNote").textContent = t("note");
   if (!polls.length) { $("#vTabs").innerHTML = ""; $("#vBody").innerHTML = `<p class="empty">${esc(t("none"))}</p>`; return; }
@@ -205,7 +207,7 @@ async function vote(playerId) {
 async function start() {
   $("#vLoading").textContent = t("loading");
   // Latest month that has polls; open polls first.
-  const { data, error } = await sb.from("fan_polls").select("id,month,division,candidates,opens_at,closes_at,results").order("month", { ascending: false });
+  const { data, error } = await sb.from("fan_polls").select("id,month,division,candidates,opens_at,closes_at,results").eq("test", TEST).order("month", { ascending: false });
   if (error) { $("#vBody").innerHTML = `<p class="empty">${esc(t("fail"))}</p>`; return; }
   const latest = (data || [])[0] && data[0].month;
   const order = C.leagues.map(l => l.id);
