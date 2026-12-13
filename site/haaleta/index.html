@@ -44,7 +44,8 @@
   .cand .nm{font:700 20px/1.15 "Roboto Condensed",sans-serif}
   .cand .tm{color:var(--mute);font-size:14px}
   .cand .st{font-size:14px;margin-top:2px}
-  .cand .pct{margin-left:auto;font:700 22px "Roboto Condensed",sans-serif;padding-left:8px}
+  .cand .txt{flex:1;min-width:0}
+  .cand .pct{flex:none;margin-left:auto;font:700 22px "Roboto Condensed",sans-serif;padding-left:8px}
   .cand .tick{margin-left:auto;color:var(--blue2);font-weight:700}
   .msg{margin:14px 0 0;font-weight:600}
   .msg.err{color:var(--red)}
@@ -164,7 +165,7 @@ function render() {
     return `<button type="button" class="cand${mine ? " mine" : ""}" data-player="${c.id}" ${open && s.mine == null ? "" : "disabled"}>
       ${showRes ? `<span class="bar" style="width:${pct}%"></span>` : ""}
       <span class="pos${c.pos === "G" ? " g" : ""}">${c.pos === "G" ? t("gk") : t("f")}</span>
-      <span><span class="nm">${esc(c.first)} ${esc(c.last)}</span><span class="tm"> · ${esc(c.team)}</span>
+      <span class="txt"><span class="nm">${esc(c.first)} ${esc(c.last)}</span><span class="tm"> · ${esc(c.team)}</span>
       <span class="st" style="display:block">${statLine(c)}</span>${win ? `<span class="st" style="display:block;color:var(--blue2);font-weight:700">🏆 ${esc(t("winner"))}</span>` : ""}</span>
       ${showRes ? `<span class="pct">${pct}%</span>` : mine ? `<span class="tick">✓</span>` : ""}
     </button>`;
